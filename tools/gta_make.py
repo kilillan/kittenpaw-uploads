@@ -1,0 +1,218 @@
+"""GTA6-themed (neon sunset) error-fix video: long-form, Short, thumbnail. Usage: gta_make.py <key> <JA|EN>"""
+import sys, os, json, subprocess, math
+sys.path.insert(0, "/home/claude/tts")
+import numpy as np, soundfile as sf
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from gta_specs import SPECS
+key, lang = sys.argv[1], sys.argv[2]
+S = SPECS[key][lang]
+B = "/home/claude/tts"; O = f"{B}/gta_{key}_{lang}"; T = f"{O}/tmp"; os.makedirs(T, exist_ok=True)
+FD = "/usr/share/fonts/opentype/noto/"
+def black(s): return ImageFont.truetype(FD + "NotoSansCJK-Black.ttc", s, index=0)
+def bold(s): return ImageFont.truetype(FD + "NotoSansCJK-Bold.ttc", s, index=0)
+def med(s): return ImageFont.truetype(FD + "NotoSansCJK-Medium.ttc", s, index=0)
+PINK = (255, 79, 163); CYAN = (62, 242, 255); ORANGE = (255, 150, 70); WHITE = (255, 255, 255); NIGHT = (22, 10, 42)
+SR = 24000
+
+# ---------- background: neon sunset with sun, sea grid and palms ----------
+def palm(d, x, y, h, flip=1, col=(18, 6, 30)):
+    pts = []
+    for i in range(21):
+        t = i / 20; pts.append((x + flip * 40 * math.sin(t * 1.6) * t, y - h * t))
+    for i in range(len(pts) - 1):
+        w = int(22 - 12 * i / 20); d.line([pts[i], pts[i + 1]], fill=col, width=w)
+    tx, ty = pts[-1]
+    for ang in (-160, -130, -100, -70, -40, -15, 15, 200, 230):
+        a = math.radians(ang); L = h * 0.42
+        p = [(tx, ty)]
+        for k in range(1, 13):
+            s = k / 12; droop = s * s * L * 0.55
+            p.append((tx + math.cos(a) * L * s, ty + math.sin(a) * L * s * 0.6 + droop))
+        for k in range(len(p) - 1):
+            d.line([p[k], p[k + 1]], fill=col, width=max(3, int(16 * (1 - k / 12))))
+
+def sunset(W, H, horizon, sun_r, sun_x, palms=True, dim=0.0):
+    im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
+    top, mid, low = (24, 8, 48), (120, 30, 110), (255, 120, 80)
+    for y in range(horizon):
+        t = y / horizon
+        c = [int(top[i] + (mid[i] - top[i]) * min(1, t * 1.4)) if t < 0.7 else int(mid[i] + (low[i] - mid[i]) * ((t - 0.7) / 0.3)) for i in range(3)]
+        d.line([(0, y), (W, y)], fill=tuple(c))
+    for y in range(horizon, H):
+        t = (y - horizon) / (H - horizon); d.line([(0, y), (W, y)], fill=(int(40 - 25 * t), int(12 - 6 * t), int(60 - 30 * t)))
+    # sun with stripes
+    sun = Image.new("L", (W, H), 0); sd = ImageDraw.Draw(sun)
+    sd.ellipse((sun_x - sun_r, horizon - sun_r * 1.15, sun_x + sun_r, horizon + sun_r * 0.85), fill=255)
+    for k in range(6):
+        yy = int(horizon - sun_r * 0.05 - k * sun_r * 0.13); sd.rectangle((0, yy, W, yy + 4 + k * 2), fill=0)
+    sd.rectangle((0, horizon, W, H), fill=0)
+    grad = Image.new("RGB", (W, H)); gd = ImageDraw.Draw(grad)
+    for y in range(H):
+        t = max(0, min(1, (y - (horizon - sun_r * 1.15)) / (sun_r * 1.15)))
+        gd.line([(0, y), (W, y)], fill=(255, int(220 - 120 * t), int(90 - 10 * t)))
+    glow = sun.filter(ImageFilter.GaussianBlur(40))
+    im = Image.composite(Image.new("RGB", (W, H), (255, 110, 150)), im, glow.point(lambda v: v * 0.5))
+    im = Image.composite(grad, im, sun); d = ImageDraw.Draw(im)
+    # perspective grid
+    for i in range(-30, 31):
+        d.line([(W / 2 + i * 18, horizon), (W / 2 + i * W * 0.12, H)], fill=(255, 79, 163), width=2)
+    y = horizon; step = 6
+    while y < H:
+        d.line([(0, y), (W, y)], fill=(255, 79, 163), width=2); step *= 1.28; y += step
+    d.line([(0, horizon), (W, horizon)], fill=(255, 200, 220), width=3)
+    if palms:
+        palm(d, int(W * 0.06), horizon + 40, int(H * 0.62), 1); palm(d, int(W * 0.14), horizon + 60, int(H * 0.45), -1)
+        palm(d, int(W * 0.95), horizon + 50, int(H * 0.58), -1)
+    if dim: im = Image.blend(im, Image.new("RGB", (W, H), NIGHT), dim)
+    return im
+
+def neon_text(im, xy, text, font, color, anchor="ls", glow=14):
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    ld.text(xy, text, font=font, fill=color + (255,), anchor=anchor)
+    g = lay.filter(ImageFilter.GaussianBlur(glow)); im.paste(g, (0, 0), g); im.paste(g, (0, 0), g)
+    ImageDraw.Draw(im).text(xy, text, font=font, fill=WHITE if color != WHITE else color, anchor=anchor)
+    lay2 = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(lay2).text(xy, text, font=font, fill=color + (120,), anchor=anchor)
+    im.paste(lay2, (0, 0), lay2)
+
+def fit(text, ff, size, maxw):
+    d = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    while size > 18 and d.textlength(text, font=ff(size)) > maxw: size -= 2
+    return ff(size)
+
+def panel(im, box, r=26, border=PINK):
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    ld.rounded_rectangle(box, r, fill=(16, 8, 34, 225))
+    g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).rounded_rectangle(box, r, outline=border + (255,), width=6)
+    gb = g.filter(ImageFilter.GaussianBlur(10))
+    im.paste(lay, (0, 0), lay); im.paste(gb, (0, 0), gb)
+    ImageDraw.Draw(im).rounded_rectangle(box, r, outline=border, width=3)
+
+def caption(im, segs, y0=930):
+    d = ImageDraw.Draw(im); f = bold(40); total = sum(d.textlength(s, font=f) for s in segs)
+    x0, x1 = 100, 100 + total + 70
+    panel(im, (x0, y0, x1, y0 + 92), 18, CYAN)
+    cx = x0 + 35
+    for i, s in enumerate(segs):
+        d.text((cx, y0 + 46), s, font=f, fill=WHITE if i % 2 == 0 else (255, 220, 120), anchor="lm"); cx += d.textlength(s, font=f)
+
+W, H = 1920, 1080
+BG = sunset(W, H, 700, 300, 1450, True, dim=0.45)
+n = len(S["steps"])
+
+def header(im, idx):
+    d = ImageDraw.Draw(im)
+    neon_text(im, (126, 96), ("GTA6 " if lang == "JA" else "GTA 6 ") + S["hook"]["code"], black(58), CYAN, anchor="lm", glow=8)
+    for i in range(n):
+        x = 1800 - n * 120 + 22 + i * 120
+        col = CYAN if i == idx else (255, 79, 163) if i < idx else (90, 60, 120)
+        d.rounded_rectangle((x, 63, x + 98, 81), 9, fill=col)
+
+def step_frame(i, s):
+    im = BG.copy(); header(im, i)
+    neon_text(im, (120, 350), f"FIX {i+1:02d}" if lang == "EN" else f"その{i+1}", black(150 if lang == "EN" else 140), CYAN)
+    neon_text(im, (128, 470), s["title"], fit(s["title"], black, 80, 840), PINK, glow=10)
+    ImageDraw.Draw(im).text((132, 560), s["sub"], font=med(36), fill=(255, 220, 240), anchor="lm")
+    x0, y0, x1, y1 = 1000, 300, 1790, 650
+    panel(im, (x0, y0, x1, y1), 28, ORANGE if "公式" in s["card"][0] or "Official" in s["card"][0] else PINK)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((x0 + 40, y0 + 36, x0 + 40 + d.textlength(s["card"][0], font=bold(32)) + 40, y0 + 92), 28, fill=ORANGE)
+    d.text((x0 + 60, y0 + 64), s["card"][0], font=bold(32), fill=NIGHT, anchor="lm")
+    d.text((x0 + 44, y0 + 160), s["card"][1], font=fit(s["card"][1], med, 34, 700), fill=(220, 200, 240), anchor="lm")
+    neon_text(im, (x0 + 44, y0 + 250), s["card"][2], fit(s["card"][2], black, 56, 700), WHITE, anchor="lm", glow=6)
+    caption(im, list(s["cap"]))
+    return im
+
+def hook_frame():
+    im = sunset(W, H, 700, 300, 1450, True, dim=0.15); h = S["hook"]
+    neon_text(im, (120, 300), "GTA6" if lang == "JA" else "GTA 6", black(120), PINK)
+    neon_text(im, (120, 470), h["code"], black(150), CYAN)
+    neon_text(im, (126, 580), h["sub"], fit(h["sub"], black, 64, 1100), WHITE, glow=8)
+    st = Image.new("RGBA", (560, 160), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+    sd.rounded_rectangle((8, 8, 552, 152), 20, fill=(255, 220, 60), outline=NIGHT, width=6)
+    sd.text((280, 80), h["stamp"], font=black(76), fill=NIGHT, anchor="mm")
+    st = st.rotate(-7, expand=True, resample=Image.BICUBIC); im.paste(st, (120, 690), st)
+    return im
+
+def outro_frame():
+    im = BG.copy()
+    neon_text(im, (130, 230), S["outro"]["title"], fit(S["outro"]["title"], black, 96, 1600), PINK)
+    for i, s in enumerate(S["steps"]):
+        y = 360 + i * 120
+        neon_text(im, (140, y), f"{i+1:02d}", black(64), CYAN, anchor="lm", glow=8)
+        ImageDraw.Draw(im).text((280, y), s["title"], font=black(58), fill=WHITE, anchor="lm")
+    return im
+
+# ---------- TTS ----------
+from kokoro_onnx import Kokoro
+K = Kokoro(f"{B}/kokoro-v1.0.fp16.onnx", f"{B}/voices-v1.0.bin")
+G = None
+if lang == "JA":
+    from misaki import ja; G = ja.JAG2P()
+def say(t):
+    if G:
+        r = G(t); ph = r[0] if isinstance(r, tuple) else r
+        a, _ = K.create(ph, voice=S["voice"], speed=S["speed"], is_phonemes=True)
+    else:
+        a, _ = K.create(t, voice=S["voice"], speed=S["speed"], lang="en-us")
+    return a
+
+def run(c): subprocess.run(c, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def clip(png, dur, out, fade=True):
+    vf = f"format=yuv420p,loop=-1:1,trim=duration={dur:.4f}" + (",fade=t=in:st=0:d=0.25" if fade else "")
+    run(["ffmpeg", "-y", "-framerate", "30", "-i", png, "-vf", vf, "-r", "30", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", out + ".part.mp4"])
+    os.replace(out + ".part.mp4", out)
+
+def assemble(parts, name, music_db=-32):
+    lst = open(f"{T}/{name}.txt", "w"); aud = []; marks = []; t = 0
+    for j, (img, a, lead, tail, fade) in enumerate(parts):
+        seg = np.concatenate([np.zeros(int(lead * SR)), a, np.zeros(int(tail * SR))]); aud.append(seg)
+        p = f"{T}/{name}_{j}.png"; img.save(p); dur = len(seg) / SR; clip(p, dur, f"{T}/{name}_{j}.mp4", fade)
+        lst.write(f"file '{T}/{name}_{j}.mp4'\n"); marks.append(t); t += dur
+    lst.close()
+    v = np.concatenate(aud); tt = np.arange(len(v)) / SR
+    pad = sum(np.sin(2 * np.pi * f * tt) for f in (98, 146.83, 196, 246.94)) / 4 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.1 * tt)) * 10 ** (music_db / 20)
+    env = np.minimum(1, np.minimum(tt / 1.2, (tt[-1] - tt) / 1.2)); m = v * 0.95 + pad * env; m = m / np.abs(m).max() * 0.89
+    sf.write(f"{T}/{name}.wav", m, SR)
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", f"{T}/{name}.txt", "-c", "copy", f"{T}/{name}_v.mp4"])
+    out = f"{O}/{name}.mp4"
+    run(["ffmpeg", "-y", "-i", f"{T}/{name}_v.mp4", "-i", f"{T}/{name}.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", out + ".part.mp4"])
+    os.replace(out + ".part.mp4", out); return out, t, marks
+
+# long-form
+parts = []
+for i, s in enumerate(S["steps"]):
+    txt = (S["hook"]["say"] + " " + s["say"]) if i == 0 else s["say"]
+    parts.append((step_frame(i, s), say(txt), 0.05 if i == 0 else 0.25, 0.35, i != 0))
+parts.append((outro_frame(), say(S["outro"]["say"]), 0.2, 0.7, True))
+lo, ltot, lmarks = assemble(parts, f"gta6_{key}_{lang}")
+hook_frame().resize((1280, 720), Image.LANCZOS).save(f"{O}/gta6_{key}_{lang}_thumb.jpg", quality=92)
+
+# Short (vertical)
+SW, SH = 1080, 1920
+SBG = sunset(SW, SH, 1450, 260, 540, True, dim=0.55)
+sh = S["short"]
+def short_frame(k, cta=False):
+    im = SBG.copy(); d = ImageDraw.Draw(im)
+    neon_text(im, (SW // 2, 200), "GTA6" if lang == "JA" else "GTA 6", black(100), PINK, anchor="mm")
+    neon_text(im, (SW // 2, 340), S["hook"]["code"], fit(S["hook"]["code"], black, 120, 980), CYAN, anchor="mm")
+    d.text((SW // 2, 450), S["hook"]["sub"], font=fit(S["hook"]["sub"], bold, 54, 980), fill=WHITE, anchor="mm")
+    y = 640
+    for i in range(k):
+        panel(im, (80, y - 70, SW - 80, y + 70), 30, CYAN if i == k - 1 and not cta else PINK)
+        neon_text(im, (150, y), str(i + 1), black(70), CYAN, anchor="mm", glow=6)
+        lab = sh["items"][i][0]; ImageDraw.Draw(im).text((220, y), lab, font=fit(lab, black, 56, 740), fill=WHITE, anchor="lm")
+        y += 175
+    if cta:
+        st = Image.new("RGBA", (920, 260), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+        sd.rounded_rectangle((6, 6, 914, 254), 30, fill=(255, 220, 60))
+        sd.text((460, 62), sh["cta"][0], font=bold(44), fill=NIGHT, anchor="mm")
+        sd.text((460, 140), sh["cta"][1], font=fit(sh["cta"][1], black, 92, 860), fill=(200, 20, 90), anchor="mm")
+        sd.text((460, 215), sh["cta"][2], font=bold(36), fill=NIGHT, anchor="mm")
+        im.paste(st, (80, 1340 if len(sh["items"]) < 4 else 1420), st)
+    return im
+sp = [(short_frame(0), say(sh["intro"]), 0.05, 0.2, False)]
+for i, it in enumerate(sh["items"]): sp.append((short_frame(i + 1), say(it[1]), 0.05, 0.2, False))
+sp.append((short_frame(len(sh["items"]), True), say(sh["end"]), 0.05, 0.9, False))
+so, stot, _ = assemble(sp, f"short_gta6_{key}_{lang}", music_db=-30)
+json.dump({"long": lo, "long_dur": round(ltot, 1), "marks": [round(x, 1) for x in lmarks], "short": so, "short_dur": round(stot, 1)}, open(f"{O}/info.json", "w"))
+print(key, lang, round(ltot, 1), [f"{int(x//60)}:{int(x%60):02d}" for x in lmarks], "short", round(stot, 1))
