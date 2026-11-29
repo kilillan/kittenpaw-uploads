@@ -20,3 +20,13 @@ The scripts expect to run from /home/claude/tts (model files there) and write to
 - Error code stays on screen; exact error code in the title.
 - Japanese narration: write numbers/codes/PS5 as katakana readings (ピーエスファイブ, シーイー、イチゼロ...) so the G2P reads them right. English: spell codes digit by digit.
 - Voice: jf_alpha (JA), am_michael (EN). No cat voice.
+
+## Variety (required, to avoid "generic or repetitive / template-based" demonetization)
+Every video must look and feel different from the last few on the channel, and its vibe must fit the topic:
+- Theme: background, palette, motifs and fonts chosen for the subject (game genre, device, mood). Never reuse the exact look of the previous 5 videos; even for the same game, change at least the layout and accent colors.
+- Layout: rotate between layouts (number + title left / card right; full-width step banner; checklist that fills in; big menu-path "breadcrumb" with highlighted step; split screen symptom vs fix). Change where the error code sits.
+- Motion: vary how steps appear (fade, slide, typewriter path text, checkmark tick, zoom on the key menu item). Add light motion (slow pan/zoom, pulsing highlight) so it is not a static slideshow.
+- Pacing and script: vary sentence structure and openings; never paste the same narration lines across videos. Explain WHY a fix works in one short phrase where useful.
+- Merge near-duplicate errors (same fixes) into one stronger video instead of separate near-copies.
+- Accuracy: official or widely confirmed fixes only; skip topics without a clear fix.
+- Real footage: if clips exist in footage/ (Sam's own recordings of PS5/PC screens), cut the matching clip into the step it shows.
