@@ -116,7 +116,7 @@ def step_frames(i, s):
     out = []
     for tk in (False, True):
         im = BG.copy(); header(im)
-        outlined(im, (90, 330), (f"FIX {i+1}" if lang == "EN" else f"その{i+1}"), black(150), WHITE, NAVY, 10)
+        outlined(im, (90, 330), S.get("num", "FIX {n}" if lang == "EN" else "その{n}").format(n=i + 1), black(150), WHITE, NAVY, 10)
         outlined(im, (96, 450), s["title"], fit(s["title"], black, 74, 780), CORAL, WHITE, 8)
         dd = ImageDraw.Draw(im); wsub = dd.textlength(s["sub"], font=bold(36))
         shadow_box(im, (92, 500, 92 + wsub + 48, 560), 30, WHITE, 5, 50); dd.text((116, 530), s["sub"], font=bold(36), fill=NAVY, anchor="lm")
