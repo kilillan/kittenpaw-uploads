@@ -1,0 +1,26 @@
+SPECS = {
+ "eday_clock_errors": {
+  "EN": {"voice": "am_michael", "speed": 1.08, "fixword": "FIX {}", "whyword": "WHY:", "out_sync": "OUT OF SYNC", "in_sync": "IN SYNC",
+   "hook": {"code": "gill-gutpuncher / bryce-vigil", "tag": "GEARS OF WAR: E-DAY  //  PC ERROR",
+            "say": "Gears of War E Day throwing gill gutpuncher, or bryce vigil? Both point to one thing: your PC clock doesn't match the game servers. Fix one."},
+   "steps": [
+    {"title": "Sync your PC clock", "path": ["Settings", "Time & language", "Date & time", "Sync now"], "key": 3,
+     "toggles": ["Set time automatically", "Set time zone automatically"], "path_start": 1.2, "path_span": 5.5, "sync_at": 0.78,
+     "why": "The servers refuse a sign-in when your clock disagrees with theirs.",
+     "say": "Open Settings, then Time and language, then Date and time. Switch on Set time automatically, and Set time zone automatically, then hit Sync now. The servers refuse a sign-in when your clock disagrees with theirs, so this alone fixes it for most players."},
+    {"title": "Restart, then relaunch", "path": ["Close E-Day completely", "Restart the PC", "Open Steam or the Xbox app", "Launch E-Day"], "key": 1,
+     "path_start": 0.6, "path_span": 5.0,
+     "why": "A clean boot makes every background service pick up the corrected time.",
+     "say": "Fix two. Error still there? Quit the game fully and restart your PC, not just the launcher. Then open Steam or the Xbox app and launch E Day again. A clean boot makes every background service pick up the corrected time."},
+    {"title": "Sign out of the Xbox app", "path": ["Xbox app", "Your profile picture", "Sign out", "Sign back in"], "key": 2,
+     "path_start": 0.6, "path_span": 4.0,
+     "why": "You get a brand new login session, issued on the right time.",
+     "say": "Fix three is for Game Pass on PC. In the Xbox app, click your profile picture, pick Sign out, then sign straight back in. That hands you a brand new login session, issued on the right time."}],
+   "outro": {"title": "Which fix got you in?", "say": "Which fix got you back in? Let me know in the comments."},
+   "thumb": {"game": "GEARS OF WAR: E-DAY  ·  PC", "codes": ["GILL-GUTPUNCHER", "BRYCE-VIGIL"], "stamp": "SYNC NOW", "sub": "CLOCK ERROR FIX"},
+   "short": {"head": "PC CLOCK ERROR FIX", "intro": "Gears of War E Day error, gill gutpuncher or bryce vigil? It's your PC clock.",
+             "items": [("Settings › Date & time", "Open Settings, Time and language, Date and time."),
+                       ("Auto time + zone ON", "Turn on automatic time and time zone."),
+                       ("Press Sync now", "Press Sync now, then restart the PC.")],
+             "cta": ("STILL STUCK ON GAME PASS?", "Sign out of the Xbox app and back in"), "end": "Still stuck on Game Pass? Sign out of the Xbox app and back in. Full video on the channel."}}},
+}
