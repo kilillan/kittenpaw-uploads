@@ -31,7 +31,14 @@ def call(method, path, params, body=None):
     try:
         return json.load(urllib.request.urlopen(req))
     except urllib.error.HTTPError as e:
-        raise SystemExit(f"{method} {path} failed {e.code}: {e.read().decode()[:500]}")
+        msg = e.read().decode()[:500]
+        if "quotaExceeded" in msg or "rateLimitExceeded" in msg:
+            raise Quota()
+        raise SystemExit(f"{method} {path} failed {e.code}: {msg}")
+
+
+class Quota(Exception):
+    pass
 
 
 def save(path, obj):
@@ -90,9 +97,89 @@ def apply(plan_path):
     print("Updated this run:", n, "Total done:", len(done))
 
 
+def localize(path):
+    plan = json.load(open(path))
+    done_path = "yt/out/localized.json"
+    done = json.load(open(done_path)) if os.path.exists(done_path) else []
+    for item in plan:
+        vid = item["id"]
+        if vid in done: continue
+        cur = call("GET", "videos", {"part": "snippet,localizations", "id": vid})["items"]
+        if not cur: print("SKIP (not found):", vid); continue
+        sn = cur[0]["snippet"]
+        locs = cur[0].get("localizations", {})
+        bk = f"yt/backup/loc_{vid}.json"
+        if not os.path.exists(bk): save(bk, {"snippet": sn, "localizations": locs})
+        base = sn.get("defaultLanguage") or "en"
+        if base in item["localizations"]: print("SKIP (default language clash):", vid); continue
+        locs.update(item["localizations"])
+        body = {"id": vid, "snippet": {"title": sn["title"], "categoryId": sn["categoryId"], "description": sn.get("description", ""),
+                                       "defaultLanguage": base, **{k: sn[k] for k in ("tags", "defaultAudioLanguage") if k in sn}},
+                "localizations": locs}
+        call("PUT", "videos", {"part": "snippet,localizations"}, body)
+        done.append(vid); save(done_path, done)
+        print("Localized:", vid, sn["title"][:60])
+    print("Localized total:", len(done))
+
+
+def list_playlists():
+    out, page = [], None
+    while True:
+        p = {"part": "snippet,contentDetails,status", "mine": "true", "maxResults": 50}
+        if page: p["pageToken"] = page
+        r = call("GET", "playlists", p)
+        out += [{"id": x["id"], "title": x["snippet"]["title"], "count": x["contentDetails"]["itemCount"], "privacy": x["status"]["privacyStatus"]} for x in r["items"]]
+        page = r.get("nextPageToken")
+        if not page: break
+    save("yt/out/playlists.json", out)
+    print("Playlists:", len(out))
+
+
+def playlists(path):
+    plan = json.load(open(path))
+    existing = {}
+    page = None
+    while True:
+        p = {"part": "snippet", "mine": "true", "maxResults": 50}
+        if page: p["pageToken"] = page
+        r = call("GET", "playlists", p)
+        for x in r["items"]: existing[x["snippet"]["title"]] = x["id"]
+        page = r.get("nextPageToken")
+        if not page: break
+    for pl in plan:
+        pid = pl.get("id") or existing.get(pl["title"])
+        if not pid:
+            r = call("POST", "playlists", {"part": "snippet,status"}, {"snippet": {"title": pl["title"], "description": pl.get("description", ""),
+                     **({"defaultLanguage": pl["lang"]} if pl.get("lang") else {})}, "status": {"privacyStatus": "public"}})
+            pid = r["id"]; existing[pl["title"]] = pid
+            print("Created playlist:", pl["title"])
+        have, page = set(), None
+        while True:
+            p = {"part": "contentDetails", "playlistId": pid, "maxResults": 50}
+            if page: p["pageToken"] = page
+            r = call("GET", "playlistItems", p)
+            have |= {i["contentDetails"]["videoId"] for i in r["items"]}
+            page = r.get("nextPageToken")
+            if not page: break
+        n = 0
+        for vid in pl["videos"]:
+            if vid in have: continue
+            call("POST", "playlistItems", {"part": "snippet"}, {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}})
+            have.add(vid); n += 1
+        print(f"{pl['title']}: +{n} (now {len(have)})")
+
+
 if __name__ == "__main__":
     TOK = token()
     job = json.load(open("yt/job.json"))
-    if job["action"] == "export": export()
-    elif job["action"] == "apply": apply(job["plan"])
-    else: sys.exit("unknown action")
+    acts = job.get("actions") or [job]
+    try:
+        for a in acts:
+            if a["action"] == "export": export()
+            elif a["action"] == "apply": apply(a["plan"])
+            elif a["action"] == "localize": localize(a["plan"])
+            elif a["action"] == "list_playlists": list_playlists()
+            elif a["action"] == "playlists": playlists(a["plan"])
+            else: sys.exit("unknown action")
+    except Quota:
+        print("YouTube daily quota used up. The daily scheduled run will continue where this stopped.")

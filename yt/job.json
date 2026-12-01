@@ -1,1 +1,1 @@
-{"action": "export", "run": 3}
+{"actions": [{"action": "localize", "plan": "yt/localize.json"}, {"action": "list_playlists"}], "run": 4}
