@@ -1,0 +1,25 @@
+name: YouTube descriptions
+on:
+  push:
+    paths: ["yt/job.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: yt
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "yt\n.github" }
+      - run: python3 yt/yt.py 2>&1 | tee yt/out-log.txt
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - if: always()
+        run: |
+          mkdir -p yt/out && mv yt/out-log.txt yt/out/log.txt || true
+          git config user.name "kittenpaw-bot"; git config user.email "actions@users.noreply.github.com"
+          git add yt/out yt/backup 2>/dev/null || git add yt/out
+          git commit -m "YouTube job results [skip ci]" && git push || echo "nothing to commit"
