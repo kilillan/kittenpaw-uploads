@@ -114,6 +114,7 @@ def test_upload():
         if "quotaExceeded" in msg: raise Quota()
         save(out, {"error": msg}); print("Upload failed:", msg); return
     vid = r["id"]; print("Uploaded test video:", vid, "requested unlisted, got", r["status"]["privacyStatus"])
+    save(out, {"id": vid, "first": r["status"]})
     checks = []
     for wait in (30, 60, 120):
         time.sleep(wait)
