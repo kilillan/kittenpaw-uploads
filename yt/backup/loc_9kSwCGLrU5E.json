@@ -1,0 +1,55 @@
+{
+ "snippet": {
+  "publishedAt": "2024-10-25T05:31:24Z",
+  "channelId": "UCmqBViCbHVO3VVQsvNC_8jw",
+  "title": "How to Fix Call of Duty Black Ops 6 0x9 Error Crash on XBOX GAME PASS",
+  "description": "This description contains affiliate links. As an Amazon Associate I earn from qualifying purchases.\n▼NVMe SSD 1TB (faster loading, fewer stutters)\nhttps://www.amazon.com/s?k=nvme+ssd+1tb+gen4&tag=kittenpaw23-20\n▼Thermal paste (helps with overheating crashes)\nhttps://www.amazon.com/s?k=thermal+paste+cpu+gpu&tag=kittenpaw23-20\n\nFacing the dreaded 0x9 error crash in Call of Duty: Black Ops 6? You're not alone! In this video, I’ll guide you through simple steps to fix error code 0x9 and other related issues. Whether the game keeps crashing or refuses to load properly, these troubleshooting tips will help you get back in the fight. Say goodbye to frustrating interruptions and enjoy a smooth gaming experience once again!\n\n#BlackOps6Fix #ErrorCode0x9 #CallOfDutyCrashFix\n\nPowershell:\nget-appxpackage Microsoft.GamingServices | remove-AppxPackage -allusers\n\nstart ms-windows-store://pdp/?productid=9MWPM2CQNLHN",
+  "thumbnails": {
+   "default": {
+    "url": "https://i.ytimg.com/vi/9kSwCGLrU5E/default.jpg",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i.ytimg.com/vi/9kSwCGLrU5E/mqdefault.jpg",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i.ytimg.com/vi/9kSwCGLrU5E/hqdefault.jpg",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i.ytimg.com/vi/9kSwCGLrU5E/sddefault.jpg",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i.ytimg.com/vi/9kSwCGLrU5E/maxresdefault.jpg",
+    "width": 1280,
+    "height": 720
+   }
+  },
+  "channelTitle": "Kitten Paw Tutorials",
+  "tags": [
+   "call of duty black ops 6 0x9 error crash",
+   "call of duty black ops 6 error code 0x9",
+   "fix call of duty black ops 6 error code"
+  ],
+  "categoryId": "26",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "How to Fix Call of Duty Black Ops 6 0x9 Error Crash on XBOX GAME PASS",
+   "description": "This description contains affiliate links. As an Amazon Associate I earn from qualifying purchases.\n▼NVMe SSD 1TB (faster loading, fewer stutters)\nhttps://www.amazon.com/s?k=nvme+ssd+1tb+gen4&tag=kittenpaw23-20\n▼Thermal paste (helps with overheating crashes)\nhttps://www.amazon.com/s?k=thermal+paste+cpu+gpu&tag=kittenpaw23-20\n\nFacing the dreaded 0x9 error crash in Call of Duty: Black Ops 6? You're not alone! In this video, I’ll guide you through simple steps to fix error code 0x9 and other related issues. Whether the game keeps crashing or refuses to load properly, these troubleshooting tips will help you get back in the fight. Say goodbye to frustrating interruptions and enjoy a smooth gaming experience once again!\n\n#BlackOps6Fix #ErrorCode0x9 #CallOfDutyCrashFix\n\nPowershell:\nget-appxpackage Microsoft.GamingServices | remove-AppxPackage -allusers\n\nstart ms-windows-store://pdp/?productid=9MWPM2CQNLHN"
+  },
+  "defaultAudioLanguage": "en"
+ },
+ "localizations": {
+  "en": {
+   "title": "How to Fix Call of Duty Black Ops 6 0x9 Error Crash on XBOX GAME PASS",
+   "description": "This description contains affiliate links. As an Amazon Associate I earn from qualifying purchases.\n▼NVMe SSD 1TB (faster loading, fewer stutters)\nhttps://www.amazon.com/s?k=nvme+ssd+1tb+gen4&tag=kittenpaw23-20\n▼Thermal paste (helps with overheating crashes)\nhttps://www.amazon.com/s?k=thermal+paste+cpu+gpu&tag=kittenpaw23-20\n\nFacing the dreaded 0x9 error crash in Call of Duty: Black Ops 6? You're not alone! In this video, I’ll guide you through simple steps to fix error code 0x9 and other related issues. Whether the game keeps crashing or refuses to load properly, these troubleshooting tips will help you get back in the fight. Say goodbye to frustrating interruptions and enjoy a smooth gaming experience once again!\n\n#BlackOps6Fix #ErrorCode0x9 #CallOfDutyCrashFix\n\nPowershell:\nget-appxpackage Microsoft.GamingServices | remove-AppxPackage -allusers\n\nstart ms-windows-store://pdp/?productid=9MWPM2CQNLHN"
+  }
+ }
+}
