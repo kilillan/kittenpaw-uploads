@@ -153,8 +153,11 @@ def playlists(path):
                      **({"defaultLanguage": pl["lang"]} if pl.get("lang") else {})}, "status": {"privacyStatus": "public"}})
             pid = r["id"]; existing[pl["title"]] = pid
             print("Created playlist:", pl["title"])
+            fresh = True
+        else:
+            fresh = False
         have, page = set(), None
-        while True:
+        while not fresh:
             p = {"part": "contentDetails", "playlistId": pid, "maxResults": 50}
             if page: p["pageToken"] = page
             r = call("GET", "playlistItems", p)
