@@ -101,13 +101,10 @@ def test_upload():
     """One-time check: does YouTube lock videos uploaded through this (unverified) project to private?"""
     out = "yt/out/test_upload.json"
     if os.path.exists(out): print("Test upload already done."); return
-    import subprocess
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=gray:s=1280x720:d=5", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
-                    "-shortest", "-c:v", "libx264", "-c:a", "aac", "-y", "/tmp/test.mp4"], check=True)
     meta = {"snippet": {"title": "API upload test (please ignore)", "description": "Test upload. This video will be deleted.", "categoryId": "20"},
             "status": {"privacyStatus": "unlisted", "selfDeclaredMadeForKids": False}}
     b = "kp_boundary_123"
-    body = (f"--{b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{json.dumps(meta)}\r\n--{b}\r\nContent-Type: video/mp4\r\n\r\n").encode() + open("/tmp/test.mp4", "rb").read() + f"\r\n--{b}--\r\n".encode()
+    body = (f"--{b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{json.dumps(meta)}\r\n--{b}\r\nContent-Type: video/mp4\r\n\r\n").encode() + open("yt/test.mp4", "rb").read() + f"\r\n--{b}--\r\n".encode()
     url = "https://www.googleapis.com/upload/youtube/v3/videos?" + urllib.parse.urlencode({"uploadType": "multipart", "part": "snippet,status", "notifySubscribers": "false"})
     req = urllib.request.Request(url, data=body, method="POST", headers={"Authorization": "Bearer " + TOK, "Content-Type": f"multipart/related; boundary={b}"})
     try:
