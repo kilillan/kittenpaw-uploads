@@ -1,0 +1,5 @@
+{
+ "id": "9kSwCGLrU5E",
+ "title": "How to Fix Call of Duty Black Ops 6 0x9 Error Crash on XBOX GAME PASS",
+ "description": "Facing the dreaded 0x9 error crash in Call of Duty: Black Ops 6? You're not alone! In this video, I’ll guide you through simple steps to fix error code 0x9 and other related issues. Whether the game keeps crashing or refuses to load properly, these troubleshooting tips will help you get back in the fight. Say goodbye to frustrating interruptions and enjoy a smooth gaming experience once again!\n\n#BlackOps6Fix #ErrorCode0x9 #CallOfDutyCrashFix\n\nPowershell:\nget-appxpackage Microsoft.GamingServices | remove-AppxPackage -allusers\n\nstart ms-windows-store://pdp/?productid=9MWPM2CQNLHN"
+}

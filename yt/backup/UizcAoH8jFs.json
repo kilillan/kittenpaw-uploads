@@ -1,0 +1,5 @@
+{
+ "id": "UizcAoH8jFs",
+ "title": "How to Fix Black Ops 6 'the game has crashed code(0x3)' on PC (XBOX GAME PASS)",
+ "description": "Having trouble with error code (0x3) in Call of Duty: Black Ops 6? This video walks you through easy solutions to fix the \"The Game Has Crashed\" error on PC. Whether you're stuck with the (0x3) error or other codes like (0x0), (0x1), and (0x9), we’ve got you covered. Follow these steps to troubleshoot and fix these issues so you can get back to playing without crashes or interruptions. Say goodbye to frustrating errors in Black Ops 6 and jump back into the action!\n\n#BlackOps6ErrorFix #CallOfDutyCrashFix #ErrorCode0x3\n\nPowershell:\nget-appxpackage Microsoft.GamingServices | remove-AppxPackage -allusers\n\nstart ms-windows-store://pdp/?productid=9MWPM2CQNLHN"
+}
