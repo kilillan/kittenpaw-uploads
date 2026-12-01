@@ -97,6 +97,34 @@ def apply(plan_path):
     print("Updated this run:", n, "Total done:", len(done))
 
 
+def test_upload():
+    """One-time check: does YouTube lock videos uploaded through this (unverified) project to private?"""
+    out = "yt/out/test_upload.json"
+    if os.path.exists(out): print("Test upload already done."); return
+    import subprocess
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=gray:s=1280x720:d=5", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                    "-shortest", "-c:v", "libx264", "-c:a", "aac", "-y", "/tmp/test.mp4"], check=True)
+    meta = {"snippet": {"title": "API upload test (please ignore)", "description": "Test upload. This video will be deleted.", "categoryId": "20"},
+            "status": {"privacyStatus": "unlisted", "selfDeclaredMadeForKids": False}}
+    b = "kp_boundary_123"
+    body = (f"--{b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{json.dumps(meta)}\r\n--{b}\r\nContent-Type: video/mp4\r\n\r\n").encode() + open("/tmp/test.mp4", "rb").read() + f"\r\n--{b}--\r\n".encode()
+    url = "https://www.googleapis.com/upload/youtube/v3/videos?" + urllib.parse.urlencode({"uploadType": "multipart", "part": "snippet,status", "notifySubscribers": "false"})
+    req = urllib.request.Request(url, data=body, method="POST", headers={"Authorization": "Bearer " + TOK, "Content-Type": f"multipart/related; boundary={b}"})
+    try:
+        r = json.load(urllib.request.urlopen(req))
+    except urllib.error.HTTPError as e:
+        msg = e.read().decode()[:600]
+        if "quotaExceeded" in msg: raise Quota()
+        save(out, {"error": msg}); print("Upload failed:", msg); return
+    vid = r["id"]; print("Uploaded test video:", vid, "requested unlisted, got", r["status"]["privacyStatus"])
+    checks = []
+    for wait in (30, 60, 120):
+        time.sleep(wait)
+        st = call("GET", "videos", {"part": "status", "id": vid})["items"][0]["status"]
+        checks.append(st); print("Status after wait:", st)
+    save(out, {"id": vid, "first": r["status"], "checks": checks})
+
+
 def localize(path):
     plan = json.load(open(path))
     done_path = "yt/out/localized.json"
@@ -179,6 +207,7 @@ if __name__ == "__main__":
     try:
         for a in acts:
             if a["action"] == "export": export()
+            elif a["action"] == "test_upload": test_upload()
             elif a["action"] == "apply": apply(a["plan"])
             elif a["action"] == "localize": localize(a["plan"])
             elif a["action"] == "list_playlists": list_playlists()
