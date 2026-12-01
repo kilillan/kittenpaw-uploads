@@ -1,52 +1,17 @@
-Localized: PnpG-zQtN_g Discord Error 3002 - Fix Microphone Not Working on Windows 1
-Localized: TW2f9T0J_hg How To Fix Lag and Stuttering in Path of Exile 2
-Localized: GVGsMf1h7wk How to Fix Fatal Error Crash in Clair Obscur: Expedition 33 
-Localized: X1JQ_KUDou0 How to Fix Stuttering & Lag in Marvel's Spider-Man 2 for PC
-Localized: bPg1E0ZE2tY How to Fix Steam VR Error 451 (Quest 2/Quest 3) (2025)
-Localized: ZClwgEhyGjo GTA 5 Enhanced Edition - RUNE 64.dll ERROR FIX - EASY/FAST!
-Localized: AXjHzUXoRmU 0xc00007b Error Fix Assetto Corsa - (2025 Update!)
-Localized: HxUQ8m2nLsI How to Fix "can't trade" Problem on Steam (2025)
-Localized: XoF68LZK7J4 How to Fix Delta Force Login Error 'Login failed, please try
-Localized: 92-YsQcRLzU How to Fix COD: Black Ops 6 CRASHING on Gamepass (UPDATED WO
-Localized: E-sN1-2xtd0 How to Fix Black Ops 6 Error Code '(0x0)/(0x1)/(0x9)/(0x3) (
-Localized: klZCmYF13iw How To Fix Schedule 1 Crashing/Not Loading on PC (STEAM)
-Localized: CnmJGgNxi_M How To Stop Marvel Rivals from Compiling Shaders on Start-up
-Localized: 9kSwCGLrU5E How to Fix Call of Duty Black Ops 6 0x9 Error Crash on XBOX 
-Localized: G3178Sd3ZSg How to Stop POE 2 Freezing on Loading Screens
-Localized: 3pRx024Wgjo How to Fix Warzone DirectX 'Encountered an Unrecoverable Err
-Localized: YkNDWkFgfiA How To Fix Lag Spikes in Path of Exile 2 (POE 2)
-Localized: 6AeN74TmEmg How to Fix Steam Validation Loop (2025)
-Localized: x5SoCxtD27k How to Fix Crashing in Delta Force on PC
-Localized: 3Jm9tg43-dw How to Fix COD: Black Ops 6 Crashing on PC - XBOX GAMEPASS -
-Localized: qiJDVbUcp-0 How to Fix 'content failed to load' Xbox Game Pass (PC)
-Localized: MzfRqF-YvWA How To Fix SteamVR Error Code 450 - 2025 Update!
-Localized: usJjAqLPrfQ How to Stop Marvel Rivals: Shaders Compiling Every Time
-Localized: YQlfFVlWJpI How to Get a Boat in Roblox Fisch (EASY!)
-Localized: eewpz-iFa6I How To Fix  'gpu crash dump triggered' on PC (Marvel Rivals)
-Localized: m2-ous5c-yM How To Fix Fatal Error in Wuthering Waves on Windows 10/11 (
-Localized: DT7NocYkYWI How to Fix Error Code 2503 or 2502 in Windows 10/11
-Localized: MSaA8BQJ30E How to Fix Black Screen in Indiana Jones and the Great Circl
-Localized: w_-sAVArhjw How to Fix The Isle Evrima DX12 Error (Quick & Easy Guide)
-Localized: OnBHng_GaIM How to Stop Path of Exile 2 Crashing on PC - Full Guide!
-Localized: kpZfiZrIpEw How to Fix Stuttering in Delta Force: Hawk Ops - Full Guide!
-Localized: nPz_CCUo3wE Fix Lag in POE2 - Optimized Settings for FPS Boost - WORKING
-Localized: S0omofD1090 How to Fix SteamVR Error 301: "A key component of SteamVR is
-Localized: KH7E6ok2YBg How to Fix Spider-Man 2 Crashing on PC (for Nvidia GPUs)
-Localized: 3v6DOI2UjNA Path of Exile 2 Early Access Error: How to Fix “Your Account
-Localized: XhQODgYu9lw How to Fix Error (0x1) for XBOX GamePass for Call Of Duty Bl
-Localized: uDIOg3XxWPs 0x803FA067 Windows 11 Error - Easy Fix - 2025 Update!
-Localized: 6EiAKfDy5qY How to Fix SteamVR Error 108 (HTC Vive/Pico 4)
-Localized: 3HyCknaK4yQ How to Fix Lag & Stuttering in Clair Obscur: Expedition 33
-Localized: XfMa11Stp3Q Fix Controller Issues in Clair Obscur: Expedition 33 on PC
-Localized: LJ3qJ-pr9JQ How to Fix Black Ops 6 and MW3 Error Code (0x00001338) - on 
-Localized: wfRMyFivVi0 How to fix Indiana Jones and The Great Circle not launching 
-Localized: 6j2E0KrV2UI How to Fix Shaders Crashing in Marvel Rivals *2025
-Localized: iW8AipZOInQ How to Fix Final Fantasy VII Rebirth DX12 Is Not Supported o
-Localized: eTNKUwxmXuY How to Fix Black Ops 6 Error Code 0x0 0x1 0x9 0x3 on XBOX GA
-Localized: depxiw52kOg How to Flight Simulator DX12 Error - Windows 10/11
-Localized: xFEnbLqd9YQ How to Fix Clair Obscur: Expedition 33 Crashing at Cutscene 
-Localized: Pn1v4e_e2Bc How to Fix Wuthering Waves Stuck on Loading Screen for PC
-Localized: v8QJfvBA_C4 How To Fix POE 2 Not Launching on PC (STEAM) - FULL GUIDE
-Localized: dfh5OTM9ryY How to Create Apple ID Without Phone Mumber in PC (2025 meth
-Localized total: 50
-Playlists: 42
+Created playlist: Windows 10/11 Fixes & Guides
+GET playlistItems failed 404: {
+  "error": {
+    "code": 404,
+    "message": "The playlist identified with the request's \u003ccode\u003eplaylistId\u003c/code\u003e parameter cannot be found.",
+    "errors": [
+      {
+        "message": "The playlist identified with the request's \u003ccode\u003eplaylistId\u003c/code\u003e parameter cannot be found.",
+        "domain": "youtube.playlistItem",
+        "reason": "playlistNotFound",
+        "location": "playlistId",
+        "locationType": "parameter"
+      }
+    ]
+  }
+}
+
