@@ -3,6 +3,8 @@ on:
   push:
     paths: ["yt/job.json"]
   workflow_dispatch:
+  schedule:
+    - cron: "40 8 * * *"  # 17:40 JST, just after the YouTube quota resets; resumes the playlist job. Remove when playlists are done.
 permissions:
   contents: write
 concurrency: yt
