@@ -1,4 +1,21 @@
-Uploaded test video: RSHzO4QqWYQ requested unlisted, got unlisted
-Status after wait: {'uploadStatus': 'processed', 'privacyStatus': 'unlisted', 'license': 'youtube', 'embeddable': True, 'publicStatsViewable': True, 'madeForKids': False, 'selfDeclaredMadeForKids': False}
-Status after wait: {'uploadStatus': 'processed', 'privacyStatus': 'unlisted', 'license': 'youtube', 'embeddable': True, 'publicStatsViewable': True, 'madeForKids': False, 'selfDeclaredMadeForKids': False}
-YouTube daily quota used up. The daily scheduled run will continue where this stopped.
+Test upload already done.
+Windows 10/11 Fixes & Guides: +47 (now 103)
+Path of Exile 2: +1 (now 26)
+Clair Obscur Expedition 33: +0 (now 8)
+Spider-man 2: +0 (now 6)
+SteamVR: +2 (now 14)
+Created playlist: 0xc00007b Error Fixes
+POST playlistItems failed 409: {
+  "error": {
+    "code": 409,
+    "message": "The operation was aborted.",
+    "errors": [
+      {
+        "domain": "youtube.CoreErrorDomain",
+        "reason": "SERVICE_UNAVAILABLE"
+      }
+    ],
+    "status": "ABORTED"
+  }
+}
+
