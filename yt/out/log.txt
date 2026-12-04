@@ -1,10 +1,20 @@
 Test upload already done.
-Windows 10/11 Fixes & Guides: +47 (now 103)
-Path of Exile 2: +1 (now 26)
+Windows 10/11 Fixes & Guides: +0 (now 103)
+Path of Exile 2: +0 (now 26)
 Clair Obscur Expedition 33: +0 (now 8)
 Spider-man 2: +0 (now 6)
-SteamVR: +2 (now 14)
-Created playlist: 0xc00007b Error Fixes
+SteamVR: +0 (now 14)
+0xc00007b Error Fixes: +22 (now 22)
+Steam: +12 (now 19)
+deltaforce: +1 (now 9)
+Call of Duty: +15 (now 26)
+Schedule 1: +0 (now 3)
+Marvel Rivals: +2 (now 38)
+XBOX GAMEPASS: +24 (now 33)
+Roblox: +4 (now 26)
+Wuthering Waves: +0 (now 6)
+Indiana Jones and the Great Circle: +0 (now 5)
+Created playlist: Stalker 2
 POST playlistItems failed 409: {
   "error": {
     "code": 409,
