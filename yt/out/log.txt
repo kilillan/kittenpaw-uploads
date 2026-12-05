@@ -4,28 +4,18 @@ Path of Exile 2: +0 (now 26)
 Clair Obscur Expedition 33: +0 (now 8)
 Spider-man 2: +0 (now 6)
 SteamVR: +0 (now 14)
-0xc00007b Error Fixes: +22 (now 22)
-Steam: +12 (now 19)
-deltaforce: +1 (now 9)
-Call of Duty: +15 (now 26)
+0xc00007b Error Fixes: +0 (now 22)
+Steam: +0 (now 19)
+deltaforce: +0 (now 9)
+Call of Duty: +0 (now 26)
 Schedule 1: +0 (now 3)
-Marvel Rivals: +2 (now 38)
-XBOX GAMEPASS: +24 (now 33)
-Roblox: +4 (now 26)
+Marvel Rivals: +0 (now 38)
+XBOX GAMEPASS: +0 (now 33)
+Roblox: +0 (now 26)
 Wuthering Waves: +0 (now 6)
 Indiana Jones and the Great Circle: +0 (now 5)
-Created playlist: Stalker 2
-POST playlistItems failed 409: {
-  "error": {
-    "code": 409,
-    "message": "The operation was aborted.",
-    "errors": [
-      {
-        "domain": "youtube.CoreErrorDomain",
-        "reason": "SERVICE_UNAVAILABLE"
-      }
-    ],
-    "status": "ABORTED"
-  }
-}
-
+Stalker 2: +5 (now 5)
+inZOI: +0 (now 6)
+Created playlist: GTA6 エラー・不具合の直し方
+GTA6 エラー・不具合の直し方: +11 (now 11)
+Japanese RayBan Meta: +4 (now 6)
