@@ -8,9 +8,13 @@ Every Short ends with the free job board: https://gaishikeigateway.com (link in 
 - Metricool brand: "Nature is Lit", blogId 8393196, timezone Asia/Tokyo.
 - YouTube settings: type short, category EDUCATION, madeForKids false, isAiGeneratedContent true, notifySubscribers false.
 - Never put the characters < or > in a description.
+- Links in Shorts descriptions and comments are NOT clickable, so every Short must lead viewers to the site on screen and out loud:
+  - show gaishikeigateway.com on screen for the whole video (e.g. in a header bar), not only at the end;
+  - say "gaishikeigateway dot com" in the narration near the end;
+  - the end card says "Link on the channel page" (the clickable link is in the Nature is Lit channel profile), never "link in description".
 
 ## Published topics (newest last; never repeat one)
-1. 2026-12-05 - 5 jobs in Japan that need zero Japanese (not teaching) - gg_short1.mp4
+1. 2026-12-05 - 5 jobs in Japan that need zero Japanese (not teaching) - gg_short1b.mp4
 
 ## Topic ideas not used yet
 - ALT salary vs entry-level sales salary in Tokyo

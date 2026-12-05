@@ -27,7 +27,7 @@ ITEMS=[
   say="And number one. Software engineering. If you can code, this is where Japanese matters the least."),
 ]
 HOOK_SAY="Teaching English in Japan and want out? Here are five jobs that need zero Japanese."
-OUT_SAY="I keep a free board of jobs like these, filtered by Japanese level. Gaishikei gateway dot com."
+OUT_SAY="I keep a free board of jobs like these, filtered by Japanese level. Gaishikei gateway dot com. The link is on the channel page."
 
 # ---------- audio ----------
 from kokoro_onnx import Kokoro
@@ -103,12 +103,11 @@ base=Image.new("RGB",(W,H),BG); bd=ImageDraw.Draw(base)
 for yy in range(0,H,6): bd.line([0,yy,W,yy],fill=(22,24,29))
 bd.rectangle([0,0,W,150],fill=(10,11,13)); bd.rectangle([0,150,W,156],fill=AMBER)
 bd.text((60,46),"DEPARTURES",font=fnt(ANT,64),fill=AMBER)
-bd.text((W-60-330,62),"OUT OF TEACHING",font=fnt(MONO,44),fill=WHITE)
+bd.text((W-60-490,58),"gaishikeigateway.com",font=fnt(MONO,46),fill=WHITE)
 
 def frame(t):
     im=base.copy(); d=ImageDraw.Draw(im)
     # clock in header
-    d.text((W//2-40,60),f"{int(7+t//60):02d}:{int(42+t)%60:02d}",font=fnt(MONO,40),fill=DIM)
     idx=max(i for i,(st,_) in enumerate(bounds) if st<=t); st,en=bounds[idx]; p=(t-st)/(en-st); lp=t-st
     kind,it=segs[idx][0],segs[idx][1]
     # departed list (bottom)
@@ -154,7 +153,7 @@ def frame(t):
         tiles(d,flap("GATEWAY",max(0,lp-0.15),6),(W-w2)//2,610,s2,AMBER)
         ctext(d,"gaishikeigateway.com",880-int(20*(1-a)),fnt(FB,74),WHITE)
         ctext(d,"Non-teaching jobs in Japan\nfiltered by Japanese level",1000,fnt(FR,48),DIM)
-        if lp>1.0: ctext(d,"Link in description",1130,fnt(FB,52),AMBER)
+        if lp>1.0: ctext(d,"Link on the channel page",1130,fnt(FB,52),AMBER)
     return im
 
 N=int(TOT*FPS)
