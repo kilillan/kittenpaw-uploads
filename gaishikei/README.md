@@ -15,11 +15,11 @@ Every Short ends with the free job board: https://gaishikeigateway.com (link in 
 
 ## Published topics (newest last; never repeat one)
 1. 2026-12-05 - 5 jobs in Japan that need zero Japanese (not teaching) - gg_short1b.mp4
+2. 2026-12-06 - Can you change jobs on an Instructor visa? (ALT to office job: change of status, 14-day notification) - gg_short2.mp4 (theme: immigration paperwork, cream form, red stamps, typewriter checklist)
 
 ## Topic ideas not used yet
 - ALT salary vs entry-level sales salary in Tokyo
 - 3 things on an ALT CV that recruiters skip
-- Can you change jobs on an Instructor visa? (visa change to Engineer/Specialist in Humanities)
 - Eikaiwa to tech sales: what the interview actually asks
 - Best months to quit teaching and job hunt (March and July contract ends)
 - What "gaishikei" means and why it matters for foreigners
