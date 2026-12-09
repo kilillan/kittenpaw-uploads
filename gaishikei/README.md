@@ -4,7 +4,7 @@ One Short a day for people who want to move from English teaching in Japan into 
 Every Short sends viewers to the free job board English Jobs Japan: https://englishjobsjapan.com (also written in the description, but Shorts description links are not clickable, so the video must do the work).
 
 SITE NAME (since 2026-12-07): the board was renamed from its old name to "English Jobs Japan" and moved to englishjobsjapan.com (the old domain only redirects). Never show, say or write the old name or old domain in any new Short, title, description, tag or on-screen text. Older scripts (gg_short1.py, gg_short2.py) and earlier videos still use the old name: replace it in anything you copy.
-- Link rules: site name is always "English Jobs Japan", domain always englishjobsjapan.com (on screen, in narration as "English Jobs Japan dot com", in titles, descriptions and tags). The old name and old domain are never used.
+- Link rules (current, keep using): site name is always "English Jobs Japan", domain always englishjobsjapan.com (on screen, in narration as "English Jobs Japan dot com", in titles, descriptions and tags). The old name and old domain are never used.
 The board lists English-speaking jobs in Japan with no teaching jobs, filterable by Japanese level and visa sponsorship, and includes part-time jobs and internships.
 
 - Maker scripts live in tools/ (use the newest tools/gg_short*.py as reference; give each new Short a new theme).
@@ -23,11 +23,11 @@ The board lists English-speaking jobs in Japan with no teaching jobs, filterable
 2. 2026-12-06 - Can you change jobs on an Instructor visa? (ALT to office job: change of status, 14-day notification) - gg_short2.mp4 (theme: immigration paperwork, cream form, red stamps, typewriter checklist)
 3. 2026-12-07 - Which jobs open at each Japanese level (zero, N3, N2, N1) - gg_short3.mp4 (theme: office elevator, steel doors open on each level, amber LED floor indicator, brass header plate; first Short under the English Jobs Japan name)
 4. 2026-12-08 - How to put ALT experience on a business CV (rewrite "Taught English" and 3 more lines) - gg_short4.mp4 (theme: dark code editor diff, red struck-out before lines, green typed after lines, yellow why chips, green terminal header)
+5. 2026-12-09 - What "gaishikei" (foreign-affiliated company) means and how it differs from a Japanese company (hiring, promotion, language) - gg_short5.mp4 (theme: teal chalkboard on drifting genkouyoushi grid, kanji flashcards 外資系 flip to OUTSIDE/CAPITAL/AFFILIATED, two-column chalk table, koto-style pluck music)
 
 ## Topic ideas not used yet
 - ALT salary vs entry-level sales salary in Tokyo
 - Eikaiwa to tech sales: what the interview actually asks
 - Best months to quit teaching and job hunt (March and July contract ends)
-- What "gaishikei" (foreign-affiliated company) means and why it matters for foreigners
 - 3 jobs this week that need no Japanese (pull real listings from englishjobsjapan.com)
 - Recruitment: the most common first job after teaching
