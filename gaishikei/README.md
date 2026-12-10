@@ -24,10 +24,10 @@ The board lists English-speaking jobs in Japan with no teaching jobs, filterable
 3. 2026-12-07 - Which jobs open at each Japanese level (zero, N3, N2, N1) - gg_short3.mp4 (theme: office elevator, steel doors open on each level, amber LED floor indicator, brass header plate; first Short under the English Jobs Japan name)
 4. 2026-12-08 - How to put ALT experience on a business CV (rewrite "Taught English" and 3 more lines) - gg_short4.mp4 (theme: dark code editor diff, red struck-out before lines, green typed after lines, yellow why chips, green terminal header)
 5. 2026-12-09 - What "gaishikei" (foreign-affiliated company) means and how it differs from a Japanese company (hiring, promotion, language) - gg_short5.mp4 (theme: teal chalkboard on drifting genkouyoushi grid, kanji flashcards 外資系 flip to OUTSIDE/CAPITAL/AFFILIATED, two-column chalk table, koto-style pluck music)
+6. 2026-12-10 - How to quit a teaching job in Japan: notice rules by contract type (no end date: 2 weeks under Civil Code; fixed term: only unavoidable reasons, finish or agree in writing; over 1 year: resign any time after year one) - gg_short6.mp4 (theme: tear-off himekuri calendar on plaster wall with window-blind light, vermilion spiral-binding header, month grid with red crosses, one-year timeline bar, e-piano and clock-tick music)
 
 ## Topic ideas not used yet
 - ALT salary vs entry-level sales salary in Tokyo
 - Eikaiwa to tech sales: what the interview actually asks
-- Best months to quit teaching and job hunt (March and July contract ends)
 - 3 jobs this week that need no Japanese (pull real listings from englishjobsjapan.com)
 - Recruitment: the most common first job after teaching
