@@ -5,7 +5,7 @@
     python3 ejj_video.py SPEC.json --stills   only a few preview frames (fast layout check)
 
 The spec is a list of scenes; each scene has a type (see tools/ejj/stage.html), its data, a short "chapter" name and
-"beats". A beat is one narrated sentence: "say" is what the voice reads (write numbers and symbols the way they
+"beats". A beat is one narrated sentence (optional "hl": N puts the spotlight on item N of the scene while it is read): "say" is what the voice reads (write numbers and symbols the way they
 should be spoken), optional "cap" is what the caption shows (use digits and yen signs there), and "show" is how many
 of the scene's items are visible from that sentence on. Narration is Kokoro TTS; visuals are drawn by stage.html in
 headless Chrome and captured frame by frame, so everything moves with the voice.
@@ -16,6 +16,10 @@ import numpy as np, soundfile as sf
 
 HERE = pathlib.Path(__file__).resolve().parent
 TTS = "/home/claude/tts"; SR = 24000; FPS = 30
+# Pace (Sam, 2026-12-11: "more fast paced so people don't click away"). Defaults are brisk; a spec may override them.
+VOICE, SPEED = "af_heart", 1.08       # default voice and speaking rate
+GAP, SCENE_GAP, TAIL = .12, .26, 1.8  # silence after a sentence, after a scene, and after the last line (seconds)
+MAX_STILL = 4.5                        # longest the picture may go without something new appearing (seconds)
 spec = json.load(open(sys.argv[1], encoding="utf-8")); STILLS = "--stills" in sys.argv
 slug = spec["slug"]; OUT = f"{TTS}/ejj_{slug}"; os.makedirs(OUT, exist_ok=True)
 
@@ -27,7 +31,7 @@ def trim(a, th=0.012):
     return a if not len(idx) else a[max(0, idx[0] - int(.02 * SR)): min(len(a), idx[-1] + int(.06 * SR))]
 import hashlib
 def say(t):
-    v, sp = spec.get("voice", "am_michael"), spec.get("speed", 1.08)
+    v, sp = spec.get("voice", VOICE), spec.get("speed", SPEED)
     f = f"{OUT}/tts_{hashlib.md5(f'{v}|{sp}|{t}'.encode()).hexdigest()[:12]}.npy"      # cache, so re-renders after a layout fix are quick
     if os.path.exists(f): return np.load(f)
     a, _ = K.create(t, voice=v, speed=sp, lang="en-us"); a = trim(a.astype(np.float32)); np.save(f, a); return a
@@ -49,11 +53,11 @@ for si, sc in enumerate(spec["scenes"]):
         w = [len(c) + 3 for c in cs]; c0 = t; ch = []
         for c, wt in zip(cs, w): c1 = c0 + d * wt / sum(w); ch.append(dict(t0=round(c0, 3), t1=round(c1, 3), text=c)); c0 = c1
         last = bi == len(sc["beats"]) - 1
-        gap = b.get("gap", .55 if last else .3)
-        beats.append(dict(scene=si, show=b.get("show", 99), t0=round(t, 3), t1=round(t + d, 3), tEnd=round(t + d + gap, 3), chunks=ch))
+        gap = b.get("gap", spec.get("scene_gap", SCENE_GAP) if last else spec.get("gap", GAP))
+        beats.append(dict(scene=si, show=b.get("show", 99), hl=b.get("hl", 0), t0=round(t, 3), t1=round(t + d, 3), tEnd=round(t + d + gap, 3), chunks=ch))
         parts += [a, np.zeros(int(gap * SR), np.float32)]; t += d + gap
     scenes.append(dict(t0=round(t0, 3), t1=round(t, 3)))
-tail = spec.get("tail", 2.6); parts.append(np.zeros(int(tail * SR), np.float32)); t += tail
+tail = spec.get("tail", TAIL); parts.append(np.zeros(int(tail * SR), np.float32)); t += tail
 scenes[-1]["t1"] = round(t, 3); beats[-1]["tEnd"] = round(t, 3)
 TOTAL = round(t, 3); voice = np.concatenate(parts); N = len(voice)
 TL = dict(total=TOTAL, beats=beats, scenes=scenes)
@@ -63,6 +67,19 @@ chap = "\n".join(f"{mmss(s['t0'] if i else 0)} {spec['scenes'][i].get('chapter_t
 open(f"{OUT}/chapters.txt", "w").write(chap + "\n")
 print("duration", mmss(TOTAL), f"({TOTAL}s)", "| words", sum(len(b["say"].split()) for s in spec["scenes"] for b in s["beats"]))
 print(chap)
+# pace report: how fast it talks, how long each scene lasts, and every stretch where nothing new appears on screen
+words = sum(len(b["say"].split()) for s in spec["scenes"] for b in s["beats"]); talk = sum(b["t1"] - b["t0"] for b in beats)
+print(f"pace: {words / talk * 60:.0f} words a minute while speaking, {words / TOTAL * 60:.0f} overall | scenes average {TOTAL / len(scenes):.1f}s, longest {max(s['t1'] - s['t0'] for s in scenes):.1f}s")
+chg, prev = [], None
+for b in beats:
+    k = (b["scene"], b["show"], b["hl"])
+    if prev is None or k[0] != prev[0] or k[1] > prev[1] or (k[2] and k[2] != prev[2]): chg.append(b["t0"])
+    prev = k
+chg.append(TOTAL - tail); slow = [(a, z) for a, z in zip(chg, chg[1:]) if z - a > MAX_STILL]
+print(f"pace: something new on screen every {(TOTAL - tail) / (len(chg) - 1):.1f}s on average, longest wait {max(z - a for a, z in zip(chg, chg[1:])):.1f}s")
+for a, z in slow: print(f"  PACE WARNING: nothing new on screen from {mmss(a)} to {mmss(z)} ({z - a:.1f}s). Split the sentence, reveal an item, or add \"hl\".")
+long_ = [b for s in spec["scenes"] for b in s["beats"] if len(b["say"].split()) > 18]
+for b in long_: print(f"  PACE WARNING: sentence over 18 words: {b['say'][:70]}...")
 
 # ---------- music and mix ----------
 def music(n, seed):

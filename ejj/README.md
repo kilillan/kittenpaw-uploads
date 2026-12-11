@@ -1,6 +1,6 @@
 # English Jobs Japan long-form videos (YouTube channel "English Jobs Japan", @englishjobsjapan)
 
-One long-form video a day (16:9, about 3 to 5 minutes). The only purpose is to send the right viewers to the free job board
+One long-form video a day (16:9, about 2 to 3 minutes, fast paced, see Pace). The only purpose is to send the right viewers to the free job board
 https://englishjobsjapan.com: people in Japan, or planning to come, who want English-speaking jobs that are not teaching.
 The channel was renamed from "Tech How-to" on 2026-12-11. Its Metricool brand is still called "Nature is Lit", blogId 8393196, timezone Asia/Tokyo.
 The old career Shorts live in gaishikei/ (see gaishikei/README.md for their topic log); do not repeat their topics word for word.
@@ -32,11 +32,26 @@ it labels a stop on the progress line), an optional longer "chapter_title" for t
 The first scene must be the answer itself (no intro, no greeting, no "in this video"); it is on screen from the first frame.
 Reference: ejj/specs/2026-12-11-no-japanese-jobs.json (Sam's first video).
 
+## Pace (Sam, 2026-12-11: "make the video more fast paced so people don't click away")
+Video 1 was too slow: long sentences, 20 seconds a scene, the picture sitting still for up to 8 seconds. From video 2 on:
+- Length 2:00 to 3:00, 350 to 500 spoken words. Cut anything that does not earn its seconds. Keep the honesty notes, but say them in one short sentence.
+- One idea per sentence, 12 words or fewer where possible, never over 18. Write the way people talk: contractions (it's, here's, don't), short fragments ("Marriott, eleven."), a question now and then.
+- Every sentence puts something new on screen: raise "show" to reveal the next item, or set "hl": N to spotlight item N (it lifts, the rest dim). Never two sentences in a row with the same picture.
+- A scene lasts 8 to 14 seconds, so 12 to 16 scenes. Split a long scene into two different scene types instead of talking over one.
+- First 10 seconds: the answer (scene 1), then one line that says what is coming and why it is worth staying for. It must be true and paid off later.
+- Do not turn the speed above 1.1 to save time; fast speech sounds robotic. Pace comes from short sentences and quick reveals.
+- ejj_video.py prints a pace report. Fix every "PACE WARNING" before rendering, except where a number list truly needs it. Target: something new on screen every 3 seconds or less on average, never more than 4.5.
+The defaults in ejj_video.py (speed 1.08, short gaps) and stage.html (quick cuts, pop-in, spotlight) already do the rest. Reference for the feel: /home/claude/pace/pace-preview.json is not in the repo, so follow the rules above.
+
+## Voice
+Default voice is af_heart, the model's best-graded voice (am_michael, used in video 1, sounded robotic to Sam). If Sam names another voice, set it as VOICE in ejj_video.py and note it here.
+Write "say" text for the ear: spell out numbers and letters ("S A P", "N two"), avoid brackets and slashes, and keep commas where a person would breathe.
+
 ## Variety (YouTube demonetizes repetitive, template-looking channels)
 The brand frame (logo, URL pill, caption bar, route-line progress) stays. Everything else must change from video to video:
 - accent and accent2 colours, light or dark mode, the mix and order of scene types, chart colours, sentence rhythm, the hook.
 - Add a new scene type to stage.html when the topic needs one (a map, a timeline, a before/after, a checklist, a ladder). Aim for one new or reworked scene type every few videos.
-- Never reuse narration lines. Vary voice now and then (am_michael default; see tools/README.md).
+- Never reuse narration lines. Keep one voice (see Voice) so the channel sounds like one presenter.
 
 ## Published (newest last; never repeat a topic within 30 days, except the weekly "new jobs this week")
 1. 2026-12-11 - 261 Jobs in Japan That Need No Japanese (Not Teaching) - spec 2026-12-11-no-japanese-jobs.json - light mode, teal with orange, scenes: stat, split, bars, tiles, bars, tiles, tiles, bars, jobs, cta - link /no-japanese-jobs-japan?ref=yt-nojp-dec

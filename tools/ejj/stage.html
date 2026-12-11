@@ -92,7 +92,7 @@ const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3),fmt=n=>Math.
 const R=(i,html,cls="",kind="fade",extra="")=>`<div class="rv ${cls}" data-i="${i}" data-k="${kind}" ${extra}>${html}</div>`;
 // Each scene type returns HTML. Elements with class rv and data-i=N appear when the current beat's "show" reaches N.
 const SCENES={
- stat:s=>`<div class="stat"><div class="num rv" data-i="1" data-k="count" data-v="${s.number}" data-dur="1.1">0</div><div>${R(1,esc(s.label),"lab")}<div class="chips">${(s.chips||[]).map((c,i)=>R(i+2,esc(c),"chip"+(i==0?" on":""))).join("")}</div></div></div>`,
+ stat:s=>`<div class="stat"><div class="num rv" data-i="1" data-k="count" data-v="${s.number}" data-dur="0.8">0</div><div>${R(1,esc(s.label),"lab")}<div class="chips">${(s.chips||[]).map((c,i)=>R(i+2,esc(c),"chip"+(i==0?" on":""))).join("")}</div></div></div>`,
  bars:s=>{const mx=Math.max(...s.rows.map(r=>r.value));return `<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="rows${s.rows.length<=5?" few":""}">${s.rows.map((r,i)=>`<div class="row rv" data-i="${r.at||i+1}"><div class="lb">${esc(r.label)}</div><div class="tr"><div class="br rv" data-i="${r.at||i+1}" data-k="bar" data-w="${r.value/mx*78}" style="background:${r.color||LC[i%LC.length]}"></div><div class="vl rv" data-i="${r.at||i+1}" data-k="val" data-w="${r.value/mx*78}" data-v="${r.value}">${r.value}${r.note?`<small>${esc(r.note)}</small>`:""}</div></div></div>`).join("")}</div>`},
  split:s=>{const tot=s.parts.reduce((a,p)=>a+p.value,0);return `<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="splitbar">${s.parts.map((p,i)=>`<div class="rv" data-i="${i+1}" data-k="seg" data-w="${p.value/tot*100}" style="background:${p.color||[`var(--acc)`,LC[0]][i]}"></div>`).join("")}</div><div class="legend">${s.parts.map((p,i)=>R(i+1,`<b><i style="background:${p.color||[`var(--acc)`,LC[0]][i]}"></i><span class="rv" data-i="${i+1}" data-k="count" data-v="${p.value}" style="display:inline;font-size:inherit;margin:0">0</span></b><span>${esc(p.label)}</span><em>${esc(p.note||"")}</em>`,"leg card")).join("")}</div>`},
  tiles:s=>`<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="tiles" style="grid-template-columns:repeat(${s.cols||s.tiles.length},1fr)">${s.tiles.map((t,i)=>R(i+1,`<b><span class="rv" data-i="${i+1}" data-k="${t.text?"fade":"count"}" data-v="${t.value||0}" style="display:inline;font-size:inherit;margin:0;color:inherit">${t.text?esc(t.text):0}</span>${t.unit?`<small>${esc(t.unit)}</small>`:""}</b><span>${esc(t.label)}</span><em>${esc(t.note||"")}</em>`,"tile card")).join("")}</div>`.replace(/<b><span class="rv" data-i="(\d+)" data-k="fade"/g,'<b class="tx"><span class="rv" data-i="$1" data-k="fade"'),
@@ -114,18 +114,20 @@ window.STAGE={
   return document.fonts.ready.then(()=>true)},
  seek(t){const key=[];const si=TL.scenes.findIndex(s=>t<s.t1);const S=si<0?TL.scenes.length-1:si;
   TL.scenes.forEach((sc,i)=>{const el=document.getElementById("sc"+i);let o=0,ty=0;
-   if(i===S){const e=ease((t-sc.t0)/.45),x=i<TL.scenes.length-1?cl((sc.t1-t)/.22):1;o=Math.min(i===0?1:e,x);ty=(1-e)*(i===0?0:26)}
+   if(i===S){const e=ease((t-sc.t0)/.26),x=i<TL.scenes.length-1?cl((sc.t1-t)/.12):1;o=Math.min(i===0?1:e,x);ty=(1-e)*(i===0?0:34)}
    el.style.opacity=o.toFixed(3);el.style.transform=`translateY(${ty.toFixed(1)}px)`;el.style.visibility=o>0?"visible":"hidden";
    if(i!==S)return;key.push(i,o.toFixed(2));
    // when does reveal index n start? at the start of the first beat in this scene whose show >= n
    const bs=TL.beats.filter(b=>b.scene===i);
-   for(const el2 of els[i]){const n=+el2.dataset.i,b=bs.find(b=>b.show>=n);const t0=b?b.t0+(b.show>n?0:0):1e9;const dur=+(el2.dataset.dur||.55);const p=(i===0&&n===1)?1:ease((t-t0)/dur),k=el2.dataset.k;   /* the opening answer is on screen from the first frame */key.push(p.toFixed(2));
+   // spotlight: a beat with "hl":N lifts item N and dims the rest while that sentence is read
+   const cb=bs.find(b=>t>=b.t0&&t<b.tEnd),hl=cb&&cb.hl?cb.hl:0,hf=hl?Math.min(ease((t-cb.t0)/.22),cb===bs[bs.length-1]?1:cl((cb.tEnd-t)/.12)):0;key.push(hl,hf.toFixed(2));
+   for(const el2 of els[i]){const n=+el2.dataset.i,b=bs.find(b=>b.show>=n);const t0=b?b.t0+(b.show>n?0:0):1e9;const dur=+(el2.dataset.dur||.34);const top=!el2.parentElement.closest(".rv"),dim=top&&hl?(n===hl?1:1-.55*hf):1,sc2=top&&hl&&n===hl?1+.035*hf:1;const p=(i===0&&n===1)?1:ease((t-t0)/dur),k=el2.dataset.k;   /* the opening answer is on screen from the first frame */key.push(p.toFixed(2));
     if(k==="bar"){el2.style.width=(+el2.dataset.w*p)+"%";el2.style.opacity=p>0?1:0}
     else if(k==="val"){el2.style.left=(+el2.dataset.w*p)+"%";el2.style.opacity=cl(p*2);const sm=el2.querySelector("small");el2.firstChild.nodeValue=fmt(+el2.dataset.v*p);}
-    else if(k==="seg"){el2.style.width=(+el2.dataset.w*p)+"%"}
+    else if(k==="seg"){el2.style.width=(+el2.dataset.w*p)+"%";el2.style.opacity=dim}
     else if(k==="count"){el2.textContent=fmt(+el2.dataset.v*p);el2.style.opacity=cl(p*3)}
-    else if(k==="slide"){el2.style.opacity=p;el2.style.transform=`translateX(${((1-p)*70).toFixed(1)}px)`}
-    else{el2.style.opacity=p;el2.style.transform=`translateY(${((1-p)*18).toFixed(1)}px)`}}});
+    else if(k==="slide"){el2.style.opacity=p*dim;el2.style.transform=`translateX(${((1-p)*90).toFixed(1)}px) scale(${sc2.toFixed(4)})`}
+    else{el2.style.opacity=p*dim;el2.style.transform=`translateY(${((1-p)*22).toFixed(1)}px) scale(${((.94+.06*p)*sc2).toFixed(4)})`}}});
   // caption: current chunk, words light up as they are spoken
   const cap=document.getElementById("capin");const b=TL.beats.find(b=>t>=b.t0&&t<b.tEnd);let html="",ck="-";
   if(b){const c=b.chunks.find(c=>t<c.t1)||b.chunks[b.chunks.length-1];if(t<b.t1+.5){const ws=c.text.split(" ");let tot=ws.reduce((a,w)=>a+w.length+1,0),acc=0,cur=-1;const f=cl((t-c.t0)/Math.max(.01,c.t1-c.t0));
