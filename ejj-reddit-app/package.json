@@ -1,0 +1,21 @@
+{
+  "name": "ejj-jobs-post",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Posts a weekly roundup of new jobs from englishjobsjapan.com to r/EnglishJobsJapan.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/roundup.test.mjs",
+    "login": "devvit login",
+    "upload": "npm run build && devvit upload",
+    "install-app": "devvit install EnglishJobsJapan"
+  },
+  "dependencies": {
+    "@devvit/web": "0.15.7"
+  },
+  "devDependencies": {
+    "devvit": "0.15.7",
+    "esbuild": "0.28.2"
+  }
+}

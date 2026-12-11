@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "ejj-jobs-post",
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "scheduler": {
+    "tasks": {
+      "weekly-jobs": {
+        "endpoint": "/internal/cron/weekly-jobs",
+        "cron": "10 0 * * 1"
+      }
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Post this week's jobs now",
+        "description": "Posts the weekly roundup from englishjobsjapan.com, even if one was already posted this week.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-now"
+      }
+    ]
+  },
+  "permissions": {
+    "http": {
+      "enable": true,
+      "domains": ["englishjobsjapan.com"]
+    },
+    "redis": true,
+    "reddit": true
+  },
+  "scripts": {
+    "build": "node tools/build.mjs"
+  },
+  "dev": {
+    "subreddit": "EnglishJobsJapan"
+  }
+}
