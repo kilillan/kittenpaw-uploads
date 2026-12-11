@@ -17,7 +17,7 @@ The old career Shorts live in gaishikei/ (see gaishikei/README.md for their topi
 ## Funnel rules (every video)
 - englishjobsjapan.com is on screen the whole time (the stage does this) and is said out loud at the end as "English Jobs Japan dot com".
 - One spoken reason to visit that the video cannot replace (the full list, today's status, the filters).
-- Description: FIRST line is the tracked link to the matching page, e.g. https://englishjobsjapan.com/no-japanese-jobs-japan?ref=yt-SLUGTAG (ref tag: lowercase letters, digits and hyphens, 30 characters or less, starts with yt-). Then chapters, then the method note, then the Amazon block.
+- Description: FIRST line is the tracked link to the matching page, e.g. https://englishjobsjapan.com/no-japanese-jobs-japan?ref=yt-SLUGTAG (ref tag: lowercase letters, digits and hyphens, 30 characters or less, starts with yt-). Then one line pointing to the subreddit, https://www.reddit.com/r/EnglishJobsJapan/ (Sam, Dec 11, 2026: every video on this channel links to it, in the description and in the first comment), then chapters, then the method note, then the Amazon block.
 - The same tracked link goes in firstCommentText. The end card says "Link in the description" (links are clickable on long-form videos).
 - Board pages to link: /no-japanese-jobs-japan, /visa-sponsorship-jobs-japan, /new-jobs-japan-this-week, /high-paying-jobs-japan, /remote-jobs-japan, /english-jobs-tokyo, /part-time-jobs-japan-english, /guides/visa, /guides/gaishikei, /salary/5-million-yen, /companies/, or / when nothing closer fits. Check the page returns 200.
 - See what worked: https://englishjobsjapan.com/api/click?days=28 lists visits and apply clicks by source (tag:yt-...).
