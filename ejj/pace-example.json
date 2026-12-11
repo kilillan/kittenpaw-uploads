@@ -1,0 +1,147 @@
+{
+ "slug": "pace-preview",
+ "title": "261 Jobs in Japan That Need No Japanese (Not Teaching)",
+ "accent": "#128387",
+ "accent2": "#f39700",
+ "mode": "light",
+ "scenes": [
+  {
+   "type": "stat",
+   "chapter": "261 jobs",
+   "chapter_title": "261 jobs listed as needing no Japanese",
+   "number": 261,
+   "label": "open jobs in Japan listed as needing no Japanese",
+   "chips": [
+    "No teaching jobs",
+    "Data: 10 Dec 2026"
+   ],
+   "beats": [
+    {
+     "say": "Two hundred sixty one jobs in Japan need no Japanese right now.",
+     "cap": "261 jobs in Japan need no Japanese right now.",
+     "show": 1
+    },
+    {
+     "say": "And none of them are teaching.",
+     "show": 2
+    },
+    {
+     "say": "That's our full count as of December tenth.",
+     "cap": "That's our full count as of December 10.",
+     "show": 3
+    },
+    {
+     "say": "Here's who's hiring.",
+     "show": 3,
+     "hl": 1
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "chapter": "Hiring",
+   "chapter_title": "Who is hiring",
+   "title": "Who is hiring",
+   "sub": "Companies with the most no-Japanese listings",
+   "rows": [
+    {
+     "label": "Keywords Studios",
+     "value": 17,
+     "color": "#b6007a"
+    },
+    {
+     "label": "Bjak",
+     "value": 14,
+     "color": "#00a7db"
+    },
+    {
+     "label": "Marriott",
+     "value": 11,
+     "color": "#e60012"
+    },
+    {
+     "label": "SAP",
+     "value": 7,
+     "color": "#0079c2"
+    },
+    {
+     "label": "Point72",
+     "value": 6,
+     "color": "#009944"
+    }
+   ],
+   "beats": [
+    {
+     "say": "One company stands out.",
+     "show": 0
+    },
+    {
+     "say": "Keywords Studios has seventeen openings.",
+     "cap": "Keywords Studios has 17 openings.",
+     "show": 1
+    },
+    {
+     "say": "Most are language testers for games.",
+     "show": 1,
+     "hl": 1
+    },
+    {
+     "say": "Then Bee jak, with fourteen.",
+     "cap": "Then Bjak, with 14.",
+     "show": 2
+    },
+    {
+     "say": "Marriott, eleven.",
+     "cap": "Marriott, 11.",
+     "show": 3
+    },
+    {
+     "say": "S A P, seven.",
+     "cap": "SAP, 7.",
+     "show": 4
+    },
+    {
+     "say": "And Point seventy two, six.",
+     "cap": "And Point72, 6.",
+     "show": 5
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chapter": "Full list",
+   "chapter_title": "Where to see all 261",
+   "url": "englishjobsjapan.com",
+   "why": "All 261, free, no sign-up",
+   "checks": [
+    "Filter by Japanese level",
+    "Filter by visa sponsorship",
+    "Checked every day"
+   ],
+   "button": "Link in the description",
+   "beats": [
+    {
+     "say": "The full list is free at English Jobs Japan dot com.",
+     "cap": "The full list is free at englishjobsjapan.com.",
+     "show": 1
+    },
+    {
+     "say": "Filter by Japanese level.",
+     "show": 2
+    },
+    {
+     "say": "Filter by visa sponsorship.",
+     "show": 3
+    },
+    {
+     "say": "It's checked every day, so closed jobs drop off.",
+     "show": 4
+    },
+    {
+     "say": "The link's in the description.",
+     "show": 5
+    }
+   ]
+  }
+ ]
+}

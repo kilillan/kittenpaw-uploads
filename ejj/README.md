@@ -41,7 +41,7 @@ Video 1 was too slow: long sentences, 20 seconds a scene, the picture sitting st
 - First 10 seconds: the answer (scene 1), then one line that says what is coming and why it is worth staying for. It must be true and paid off later.
 - Do not turn the speed above 1.1 to save time; fast speech sounds robotic. Pace comes from short sentences and quick reveals.
 - ejj_video.py prints a pace report. Fix every "PACE WARNING" before rendering, except where a number list truly needs it. Target: something new on screen every 3 seconds or less on average, never more than 4.5.
-The defaults in ejj_video.py (speed 1.08, short gaps) and stage.html (quick cuts, pop-in, spotlight) already do the rest. Reference for the feel: /home/claude/pace/pace-preview.json is not in the repo, so follow the rules above.
+The defaults in ejj_video.py (speed 1.08, short gaps) and stage.html (quick cuts, pop-in, spotlight) already do the rest. Reference for the feel: ejj/pace-example.json (three scenes, 34 seconds, something new every 2 seconds). It is an example of rhythm only, do not publish it or copy its lines.
 
 ## Voice
 Default voice is af_heart, the model's best-graded voice (am_michael, used in video 1, sounded robotic to Sam). If Sam names another voice, set it as VOICE in ejj_video.py and note it here.
