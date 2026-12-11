@@ -1,0 +1,54 @@
+# English Jobs Japan long-form videos (YouTube channel "English Jobs Japan", @englishjobsjapan)
+
+One long-form video a day (16:9, about 3 to 5 minutes). The only purpose is to send the right viewers to the free job board
+https://englishjobsjapan.com: people in Japan, or planning to come, who want English-speaking jobs that are not teaching.
+The channel was renamed from "Tech How-to" on 2026-12-11. Its Metricool brand is still called "Nature is Lit", blogId 8393196, timezone Asia/Tokyo.
+The old career Shorts live in gaishikei/ (see gaishikei/README.md for their topic log); do not repeat their topics word for word.
+
+## Where the numbers come from
+- https://englishjobsjapan.com/board.json is rebuilt with the site every day. It holds every open job with the same derived fields the site shows:
+  jp (none, conv = N3, n2, n1), jsrc (stated = the posting says it; est or sales = the site's estimate), v (yes, no, ns = not stated), r (category key, names under "categories"),
+  et (ft, pt, ct, in), wa (remote, hybrid, onsite), p (pay as posted), pe (the site's pay estimate), isNew, fs (first seen), chk (last checked), path (the job's page on the site).
+- Every number said or shown must be computed from that file in the same run, and the video must say the date of the data.
+- Be honest about estimates. When a count mixes "stated" and "est", say so in the video (video 1 has a "How we counted" scene). Never present pe (estimated pay) as posted pay.
+- Example listings: only jobs with jsrc "stated", a recent chk, and never Uber listings. Say listings close fast.
+- Visa or labour-law facts need an official source checked in the same run (Immigration Services Agency, MHLW). If unsure, leave it out.
+
+## Funnel rules (every video)
+- englishjobsjapan.com is on screen the whole time (the stage does this) and is said out loud at the end as "English Jobs Japan dot com".
+- One spoken reason to visit that the video cannot replace (the full list, today's status, the filters).
+- Description: FIRST line is the tracked link to the matching page, e.g. https://englishjobsjapan.com/no-japanese-jobs-japan?ref=yt-SLUGTAG (ref tag: lowercase letters, digits and hyphens, 30 characters or less, starts with yt-). Then chapters, then the method note, then the Amazon block.
+- The same tracked link goes in firstCommentText. The end card says "Link in the description" (links are clickable on long-form videos).
+- Board pages to link: /no-japanese-jobs-japan, /visa-sponsorship-jobs-japan, /new-jobs-japan-this-week, /high-paying-jobs-japan, /remote-jobs-japan, /english-jobs-tokyo, /part-time-jobs-japan-english, /guides/visa, /guides/gaishikei, /salary/5-million-yen, /companies/, or / when nothing closer fits. Check the page returns 200.
+- See what worked: https://englishjobsjapan.com/api/click?days=28 lists visits and apply clicks by source (tag:yt-...).
+
+## Making a video
+    python3 -I tools/ejj_video.py ejj/specs/DATE-slug.json --stills     # preview frames, check every one
+    python3 -I tools/ejj_video.py ejj/specs/DATE-slug.json              # full render to /home/claude/tts/ejj_<slug>/<slug>.mp4 (+ chapters.txt)
+Setup is in tools/README.md (Kokoro TTS in /home/claude/tts). Also needs playwright (pip) and /usr/bin/google-chrome.
+A spec is a list of scenes (types: stat, bars, split, tiles, jobs, points, cta, all drawn by tools/ejj/stage.html), each with a short "chapter" (12 characters or less,
+it labels a stop on the progress line), an optional longer "chapter_title" for the description, and "beats". A beat is one sentence: "say" is read by the voice
+(write numbers, yen, N1, QA and URLs the way they are spoken), "cap" is the caption text with digits and symbols, "show" is how many items of the scene are visible from then on.
+The first scene must be the answer itself (no intro, no greeting, no "in this video"); it is on screen from the first frame.
+Reference: ejj/specs/2026-12-11-no-japanese-jobs.json (Sam's first video).
+
+## Variety (YouTube demonetizes repetitive, template-looking channels)
+The brand frame (logo, URL pill, caption bar, route-line progress) stays. Everything else must change from video to video:
+- accent and accent2 colours, light or dark mode, the mix and order of scene types, chart colours, sentence rhythm, the hook.
+- Add a new scene type to stage.html when the topic needs one (a map, a timeline, a before/after, a checklist, a ladder). Aim for one new or reworked scene type every few videos.
+- Never reuse narration lines. Vary voice now and then (am_michael default; see tools/README.md).
+
+## Published (newest last; never repeat a topic within 30 days, except the weekly "new jobs this week")
+1. 2026-12-11 - 261 Jobs in Japan That Need No Japanese (Not Teaching) - spec 2026-12-11-no-japanese-jobs.json - light mode, teal with orange, scenes: stat, split, bars, tiles, bars, tiles, tiles, bars, jobs, cta - link /no-japanese-jobs-japan?ref=yt-nojp-dec
+
+## Topic ideas (pick by data, see the task prompt)
+- Companies in Japan that sponsor work visas right now (v = yes) -> /visa-sponsorship-jobs-japan
+- Leaving ALT or eikaiwa: jobs you can actually move into (entry-level, jp none or conv) -> the paths pages
+- N3 vs N2 vs N1: what jobs each level gets you (counts and examples per level)
+- New English-speaking jobs in Japan this week (isNew) -> /new-jobs-japan-this-week (weekly, Mondays)
+- The highest-paying English-speaking jobs in Japan (posted pay only) -> /high-paying-jobs-japan
+- What is a gaishikei? Foreign companies hiring in Japan -> /guides/gaishikei and /companies/
+- Remote jobs you can do from Japan in English (and the right-to-work catch) -> /remote-jobs-japan
+- Part-time and internship jobs in English -> /part-time-jobs-japan-english
+- Which companies have the most English-speaking openings in Japan -> /companies/
+- Entry-level jobs in Japan for English speakers

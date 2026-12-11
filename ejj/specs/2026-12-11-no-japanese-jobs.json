@@ -1,0 +1,127 @@
+{
+ "slug": "no-japanese-jobs-dec-2026",
+ "title": "261 Jobs in Japan That Need No Japanese (Not Teaching)",
+ "accent": "#128387", "accent2": "#f39700", "mode": "light", "voice": "am_michael", "speed": 1.08,
+ "scenes": [
+  {"type": "stat", "chapter": "261 jobs", "chapter_title": "261 jobs listed as needing no Japanese",
+   "number": 261, "label": "open jobs in Japan listed as needing no Japanese", "chips": ["No teaching jobs", "Data: 10 Dec 2026"],
+   "beats": [
+    {"say": "Two hundred and sixty one open jobs in Japan are listed right now as needing no Japanese.", "cap": "261 open jobs in Japan are listed right now as needing no Japanese.", "show": 1},
+    {"say": "None of them are teaching jobs.", "show": 2},
+    {"say": "That is the full count from our job board, English Jobs Japan, as of December tenth.", "cap": "That is the full count from our job board, English Jobs Japan, as of December 10.", "show": 3},
+    {"say": "Here is what they are, who is hiring, what they pay, and the catch.", "show": 3}
+   ]},
+  {"type": "split", "chapter": "The count", "chapter_title": "How we counted", "title": "How we counted", "sub": "Where the Japanese level on each listing comes from",
+   "parts": [
+    {"value": 31, "label": "The posting says it in writing", "note": "For example: \"Japanese: not required\""},
+    {"value": 230, "label": "Our estimate from the posting", "note": "Japanese is never mentioned, and the role is remote or not customer facing"}
+   ],
+   "beats": [
+    {"say": "First, how we counted, because it matters.", "show": 0},
+    {"say": "In thirty one of these jobs, the posting says in writing that Japanese is not required.", "cap": "In 31 of these jobs, the posting says in writing that Japanese is not required.", "show": 1},
+    {"say": "The other two hundred and thirty are our estimate. The posting never mentions Japanese, and the role is remote or not customer facing.", "cap": "The other 230 are our estimate. The posting never mentions Japanese, and the role is remote or not customer facing.", "show": 2},
+    {"say": "So treat the number as a starting point, and read the full posting before you apply.", "show": 2}
+   ]},
+  {"type": "bars", "chapter": "Types", "chapter_title": "What kind of jobs they are", "title": "What kind of jobs are they?", "sub": "The 261 no-Japanese listings by type",
+   "rows": [
+    {"label": "Finance, legal and other", "value": 78},
+    {"label": "Technical", "value": 52},
+    {"label": "Operations", "value": 37},
+    {"label": "Games, QA and translation", "value": 30},
+    {"label": "Marketing", "value": 22},
+    {"label": "Support", "value": 13},
+    {"label": "Sales, customer success, HR", "value": 29}
+   ],
+   "beats": [
+    {"say": "So what kind of work is it?", "show": 0},
+    {"say": "The biggest group, seventy eight jobs, is finance, legal and other specialist roles.", "cap": "The biggest group, 78 jobs, is finance, legal and other specialist roles.", "show": 1},
+    {"say": "Technical roles come next with fifty two, then operations with thirty seven.", "cap": "Technical roles come next with 52, then operations with 37.", "show": 3},
+    {"say": "Games, Q A and translation add thirty, and marketing twenty two.", "cap": "Games, QA and translation add 30, and marketing 22.", "show": 5},
+    {"say": "Support, sales, customer success and H R together make up the last forty two.", "cap": "Support, sales, customer success and HR together make up the last 42.", "show": 7}
+   ]},
+  {"type": "tiles", "chapter": "Remote", "chapter_title": "Remote, hybrid or office", "title": "Where you would work", "sub": "Remote, hybrid or office",
+   "tiles": [
+    {"value": 113, "label": "Remote", "note": "Often for a company based overseas"},
+    {"value": 20, "label": "Hybrid", "note": "Some days in the office"},
+    {"value": 128, "label": "Office, or not stated", "note": "Most of these are in Tokyo"}
+   ],
+   "beats": [
+    {"say": "A surprising number are remote. One hundred and thirteen can be done from home in Japan.", "cap": "A surprising number are remote. 113 can be done from home in Japan.", "show": 1},
+    {"say": "Many of those are for companies based overseas, so you usually need your own right to work in Japan.", "show": 1},
+    {"say": "Twenty are hybrid.", "cap": "20 are hybrid.", "show": 2},
+    {"say": "The rest are office based or do not say, and most of those are in Tokyo.", "show": 3}
+   ]},
+  {"type": "bars", "chapter": "Hiring", "chapter_title": "Who is hiring", "title": "Who is hiring", "sub": "Companies with the most no-Japanese listings",
+   "rows": [
+    {"label": "Keywords Studios", "value": 17, "color": "#b6007a"},
+    {"label": "Bjak", "value": 14, "color": "#00a7db"},
+    {"label": "Marriott", "value": 11, "color": "#e60012"},
+    {"label": "SAP", "value": 7, "color": "#0079c2"},
+    {"label": "Point72", "value": 6, "color": "#009944"}
+   ],
+   "beats": [
+    {"say": "Who is hiring? One company stands out.", "show": 0},
+    {"say": "Keywords Studios, a game services company in Tokyo, has seventeen openings, mostly language testers.", "cap": "Keywords Studios, a game services company in Tokyo, has 17 openings, mostly language testers.", "show": 1},
+    {"say": "After that come Bee jak with fourteen, Marriott with eleven, S A P with seven, and Point seventy two with six.", "cap": "After that come Bjak with 14, Marriott with 11, SAP with 7, and Point72 with 6.", "show": 5}
+   ]},
+  {"type": "tiles", "chapter": "Pay", "title": "What they pay", "sub": "Only 36 of the 261 postings list pay. Three that do:",
+   "tiles": [
+    {"text": "¥1,300", "unit": "an hour", "label": "Game localization tester", "note": "Keywords Studios, Tokyo"},
+    {"text": "¥2.8M to ¥3.2M", "label": "Language QA tester, contract", "note": "Side, Shinjuku"},
+    {"text": "¥6M to ¥15M", "label": "Senior software engineer", "note": "Bluefield Energy, Tokyo"}
+   ],
+   "beats": [
+    {"say": "Now pay. Only thirty six of the two hundred and sixty one postings list it.", "cap": "Now pay. Only 36 of the 261 postings list it.", "show": 0},
+    {"say": "At the entry end, game localization testers start at thirteen hundred yen an hour.", "cap": "At the entry end, game localization testers start at ¥1,300 an hour.", "show": 1},
+    {"say": "A contract language Q A tester role lists two point eight to three point two million yen a year.", "cap": "A contract language QA tester role lists ¥2.8M to ¥3.2M a year.", "show": 2},
+    {"say": "And a senior software engineer role lists six to fifteen million.", "cap": "And a senior software engineer role lists ¥6M to ¥15M.", "show": 3},
+    {"say": "So no Japanese does not mean low pay. It depends on the skill you bring.", "show": 3}
+   ]},
+  {"type": "tiles", "chapter": "Visas", "chapter_title": "The catch: visa sponsorship", "title": "The catch: visa sponsorship", "sub": "What the 261 postings say about it",
+   "tiles": [
+    {"value": 8, "label": "Say they sponsor a visa"},
+    {"value": 23, "label": "Say they do not"},
+    {"value": 230, "label": "Do not mention it", "note": "Ask early"}
+   ],
+   "beats": [
+    {"say": "Here is the catch: the visa.", "show": 0},
+    {"say": "Only eight of these postings say they will sponsor one.", "cap": "Only 8 of these postings say they will sponsor one.", "show": 1},
+    {"say": "Twenty three say they will not, and two hundred and thirty do not mention it.", "cap": "23 say they will not, and 230 do not mention it.", "show": 3},
+    {"say": "If you need sponsorship, ask in the first conversation, not the last.", "show": 3}
+   ]},
+  {"type": "bars", "chapter": "Levels", "chapter_title": "The whole board by Japanese level", "title": "The whole board by Japanese level", "sub": "All 1,346 open jobs",
+   "rows": [
+    {"label": "No Japanese", "value": 261, "at": 2, "color": "#009944"},
+    {"label": "N3, conversational", "value": 78, "at": 3, "color": "#00a7db"},
+    {"label": "N2, business", "value": 58, "at": 3, "color": "#f39700"},
+    {"label": "N1 or fluent", "value": 949, "at": 1, "color": "#e60012"}
+   ],
+   "beats": [
+    {"say": "One more number for perspective.", "show": 0},
+    {"say": "Across the whole board, nine hundred and forty nine jobs want N one level or fluent Japanese.", "cap": "Across the whole board, 949 jobs want N1 level or fluent Japanese.", "show": 1},
+    {"say": "No Japanese gets you two hundred and sixty one, about one job in five.", "cap": "No Japanese gets you 261, about one job in five.", "show": 2},
+    {"say": "N three and N two add a few more, but fluent Japanese opens most of the market.", "cap": "N3 and N2 add a few more, but fluent Japanese opens most of the market.", "show": 3}
+   ]},
+  {"type": "jobs", "chapter": "Open now", "chapter_title": "Three listings open now", "title": "Three listings open now", "sub": "In each one, the posting itself says Japanese is not needed",
+   "jobs": [
+    {"title": "Game Localization Testers", "company": "Keywords Studios", "where": "Suginami, Tokyo", "pay": "¥1,300 / hour", "pills": [["Japanese: none", "g"], ["Many languages"]]},
+    {"title": "Senior Software Engineer", "company": "Bluefield Energy", "where": "Tokyo, partly remote", "pay": "¥6M to ¥15M", "pills": [["Japanese: none", "g"], ["Sponsors visa", "t"]]},
+    {"title": "LQA Game Tester, Brazilian Portuguese", "company": "Side", "where": "Shinjuku, Tokyo", "pay": "", "pills": [["Japanese: none", "g"], ["Contract"]]}
+   ],
+   "beats": [
+    {"say": "Here are three that are open now, where the posting itself says Japanese is not needed.", "show": 0},
+    {"say": "Game localization testers at Keywords Studios, in a long list of languages.", "show": 1},
+    {"say": "A senior software engineer at Bluefield Energy, with visa sponsorship.", "show": 2},
+    {"say": "And a Brazilian Portuguese game tester at Side, in Shinjuku.", "show": 3},
+    {"say": "Listings close fast, so check the board for today's status.", "show": 3}
+   ]},
+  {"type": "cta", "chapter": "Full list", "chapter_title": "Where to see all 261",
+   "url": "englishjobsjapan.com", "why": "All 261, free, no sign-up", "checks": ["Filter by Japanese level", "Filter by visa sponsorship", "Checked every day"], "button": "Link in the description",
+   "beats": [
+    {"say": "The full list is free at English Jobs Japan dot com. No sign up.", "cap": "The full list is free at englishjobsjapan.com. No sign-up.", "show": 1},
+    {"say": "You can filter by Japanese level and by visa sponsorship, and it is checked every day, so closed jobs drop off.", "show": 4},
+    {"say": "The link is in the description.", "show": 5},
+    {"say": "What is your Japanese level right now? Tell me in the comments.", "show": 5}
+   ]}
+ ]
+}
