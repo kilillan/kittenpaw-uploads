@@ -19,7 +19,7 @@ The scripts expect to run from /home/claude/tts (model files there) and write to
 - Fix 1 on screen from the first frame; narration says the code then goes straight into fix 1. No title card.
 - Error code stays on screen; exact error code in the title.
 - Japanese narration: write numbers/codes/PS5 as katakana readings (ピーエスファイブ, シーイー、イチゼロ...) so the G2P reads them right. English: spell codes digit by digit.
-- Voice: jf_alpha (JA), am_michael (EN). No cat voice.
+- Voice: jf_alpha (JA), af_heart (EN). No cat voice. Sam chose af_heart for ALL English videos on every channel on 2026-12-11 (am_michael sounded robotic to him). Do not vary the English voice. Older maker scripts still say am_michael: change it to af_heart in any script you copy from.
 
 ## Variety (required, to avoid "generic or repetitive / template-based" demonetization)
 Every video must look and feel different from the last few on the channel, and its vibe must fit the topic:

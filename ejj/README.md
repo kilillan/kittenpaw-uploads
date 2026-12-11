@@ -44,7 +44,7 @@ Video 1 was too slow: long sentences, 20 seconds a scene, the picture sitting st
 The defaults in ejj_video.py (speed 1.08, short gaps) and stage.html (quick cuts, pop-in, spotlight) already do the rest. Reference for the feel: ejj/pace-example.json (three scenes, 34 seconds, something new every 2 seconds). It is an example of rhythm only, do not publish it or copy its lines.
 
 ## Voice
-Default voice is af_heart, the model's best-graded voice (am_michael, used in video 1, sounded robotic to Sam). If Sam names another voice, set it as VOICE in ejj_video.py and note it here.
+Default voice is af_heart, the model's best-graded voice (am_michael, used in video 1, sounded robotic to Sam). Sam confirmed af_heart on 2026-12-11 for all English videos on all his channels. If he names another voice later, set it as VOICE in ejj_video.py and note it here.
 Write "say" text for the ear: spell out numbers and letters ("S A P", "N two"), avoid brackets and slashes, and keep commas where a person would breathe.
 
 ## Variety (YouTube demonetizes repetitive, template-looking channels)
