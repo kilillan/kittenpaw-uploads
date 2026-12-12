@@ -30,3 +30,10 @@ Every video must look and feel different from the last few on the channel, and i
 - Merge near-duplicate errors (same fixes) into one stronger video instead of separate near-copies.
 - Accuracy: official or widely confirmed fixes only; skip topics without a clear fix.
 - Real footage: if clips exist in footage/ (Sam's own recordings of PS5/PC screens), cut the matching clip into the step it shows.
+
+## Keyword research with vidIQ (required before every video, Sam's rule from 2026-12-12)
+Before choosing a topic or writing a title, use the vidIQ connector (find its tools with ToolSearch, query "vidiq"):
+- `vidiq_youtube_video_idea` (free, runs in the background, poll with `vidiq_job_poll`) for ideas and what is working on the channel. The Kitten Paw channel ID is UCmqBViCbHVO3VVQsvNC_8jw; for channels not linked in vidIQ, describe the niche in the prompt instead.
+- `vidiq_keyword_research` (5 credits) on the 1 or 2 candidate topics: compare search volume and competition, and take the exact phrasing people search for.
+- `vidiq_youtube_search` (5 credits) when you need to see how crowded a topic is and how recent the rival videos are.
+Pick the topic with real search volume and the lowest competition that also has a confirmed fix, put the strongest keyword at the start of the title, and reuse the related keywords in the description and tags. Keep credit use to about 15 a run. If vidIQ is not available in the session, say so in the report and fall back to the Metricool data and web research.
