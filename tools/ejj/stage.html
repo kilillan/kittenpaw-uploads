@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Stage for English Jobs Japan long-form videos (1920x1080). ejj_video.py loads this page, passes the spec and the
      timeline, then calls STAGE.seek(t) for every frame and screenshots it. Everything on screen is a pure function of t,
-     so renders are repeatable. Scene types: stat, bars, split, tiles, jobs, points, cta. Add new types in SCENES below. -->
+     so renders are repeatable. Scene types: stat, bars, split, tiles, jobs, points, grid, tags, cta. Add new types in SCENES below. -->
 <html><head><meta charset="utf-8"><style>
 @font-face{font-family:N;font-weight:600;src:url(fonts/nunito-latin-600-normal.woff2)}
 @font-face{font-family:N;font-weight:700;src:url(fonts/nunito-latin-700-normal.woff2)}
@@ -67,6 +67,18 @@ h2{font-weight:900;font-size:62px;line-height:1.12;margin:0 0 6px;letter-spacing
 .cta .why{font-weight:800;font-size:46px;margin-top:26px}
 .cta .ck{display:flex;gap:18px;margin-top:34px;flex-wrap:wrap;justify-content:center}
 .cta .dn{margin-top:40px;font-weight:900;font-size:44px;background:var(--ink);color:var(--bg);border-radius:999px;padding:16px 44px}
+/* grid: the whole board as 100 squares */
+.gridw{display:grid;grid-template-columns:560px 1fr;gap:60px;align-items:center}
+.cells{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;width:560px;height:560px}
+.cells i{border-radius:9px;background:var(--bd);display:block}
+.glist{display:grid;gap:20px}
+.gl{display:grid;grid-template-columns:270px 1fr;gap:26px;align-items:center;padding:22px 32px}
+.gl b{font-weight:900;font-size:84px;line-height:1;font-variant-numeric:tabular-nums;text-align:right}
+.gl span{font-weight:800;font-size:38px;line-height:1.2}.gl em{display:block;font-style:normal;font-weight:700;font-size:27px;color:var(--mute);margin-top:4px}
+/* tags: a cloud of names */
+.tags{display:flex;flex-wrap:wrap;gap:22px}
+.tag{font-weight:900;font-size:54px;padding:22px 40px;border-radius:24px;background:var(--card);box-shadow:0 0 0 2px var(--bd);border-left:14px solid var(--acc)}
+.cta .ask{margin-top:30px;font-weight:800;font-size:40px;color:var(--acc2)}
 /* captions + line */
 #cap{position:absolute;left:160px;right:160px;top:872px;height:92px;display:flex;align-items:center;justify-content:center}
 #capin{background:var(--capbg);color:var(--capdim);font-weight:800;font-size:44px;border-radius:22px;padding:14px 36px;white-space:nowrap}
@@ -98,12 +110,15 @@ const SCENES={
  tiles:s=>`<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="tiles" style="grid-template-columns:repeat(${s.cols||s.tiles.length},1fr)">${s.tiles.map((t,i)=>R(i+1,`<b><span class="rv" data-i="${i+1}" data-k="${t.text?"fade":"count"}" data-v="${t.value||0}" style="display:inline;font-size:inherit;margin:0;color:inherit">${t.text?esc(t.text):0}</span>${t.unit?`<small>${esc(t.unit)}</small>`:""}</b><span>${esc(t.label)}</span><em>${esc(t.note||"")}</em>`,"tile card")).join("")}</div>`.replace(/<b><span class="rv" data-i="(\d+)" data-k="fade"/g,'<b class="tx"><span class="rv" data-i="$1" data-k="fade"'),
  jobs:s=>`<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="jobs">${s.jobs.map((j,i)=>R(i+1,`<div class="lt" style="background:${LC[(i*3+1)%LC.length]}">${esc(j.company[0])}</div><div><div class="tt">${esc(j.title)}</div><div class="co">${esc(j.company)} · ${esc(j.where)}</div><div class="pills">${(j.pills||[]).map(p=>`<span class="pill ${p[1]||""}">${esc(p[0])}</span>`).join("")}</div></div><div class="pay">${esc(j.pay||"")}</div>`,"job card","slide")).join("")}</div>`,
  points:s=>`<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="points">${s.points.map((p,i)=>R(i+1,`<div class="ic">${esc(p.icon||(i+1))}</div><div><b>${esc(p.head)}</b><span>${esc(p.text||"")}</span></div>`,"pt card"+(p.warn?" warn":""),"slide")).join("")}</div>`,
- cta:s=>`<div class="cta">${R(1,esc(s.url),"big")}${R(1,esc(s.why),"why")}<div class="ck">${(s.checks||[]).map((c,i)=>R(i+2,"✓ "+esc(c),"chip")).join("")}</div>${R((s.checks||[]).length+2,esc(s.button||"Link in the description"),"dn")}</div>`
+ grid:s=>{let cells="",k=0;s.groups.forEach((g,gi)=>{for(let j=0;j<g.cells;j++,k++)cells+=`<i class="rv" data-i="${gi+2}" data-k="cell" data-c="${g.color}" data-d="${(j%10)*.012}"></i>`});return `<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="gridw"><div class="cells rv" data-i="1">${cells}</div><div class="glist">${s.groups.map((g,gi)=>R(gi+2,`<b style="color:${g.color}">${esc(g.value)}</b><div><span>${esc(g.label)}</span><em>${esc(g.note||"")}</em></div>`,"gl card","slide")).join("")}</div></div>`},
+ tags:s=>`<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="tags">${s.tags.map((t,i)=>R(i+1,esc(t),"tag","fade",`style="border-left-color:${LC[(i*3+(s.shift||0))%LC.length]}"`)).join("")}</div>`,
+ cta:s=>`<div class="cta">${R(1,esc(s.url),"big")}${R(1,esc(s.why),"why")}<div class="ck">${(s.checks||[]).map((c,i)=>R(i+2,"✓ "+esc(c),"chip")).join("")}</div>${R((s.checks||[]).length+2,esc(s.button||"Link in the description"),"dn")}${s.ask?R((s.checks||[]).length+3,esc(s.ask),"ask"):""}</div>`
 };
 let SPEC,TL,els=[];
 window.STAGE={
  load(spec,tl){SPEC=spec;TL=tl;document.documentElement.style.setProperty("--acc",spec.accent||"#128387");if(spec.accent2)document.documentElement.style.setProperty("--acc2",spec.accent2);
   if(spec.mode==="dark")document.body.classList.add("dark");
+  for(const [k,v] of Object.entries(spec.vars||{}))document.body.style.setProperty(k,v);   /* optional palette override, e.g. {"--bg":"#15162b"} */
   // faint route lines behind everything, different per video (seeded by the slug)
   let h=0;for(const ch of spec.slug)h=(h*31+ch.charCodeAt(0))>>>0;const rnd=()=>(h=(h*1664525+1013904223)>>>0)/4294967296;
   let g="";for(let i=0;i<4;i++){const y=140+rnd()*760,y2=y+(rnd()-.5)*380,x1=300+rnd()*500,x2=x1+300+rnd()*500,c=LC[Math.floor(rnd()*LC.length)];g+=`<path d="M-20 ${y} H${x1} L${x1+Math.abs(y2-y)} ${y2} H${x2} H1940" stroke="${c}" stroke-width="10" fill="none" stroke-linejoin="round" opacity=".22"/>`}
@@ -124,6 +139,7 @@ window.STAGE={
    for(const el2 of els[i]){const n=+el2.dataset.i,b=bs.find(b=>b.show>=n);const t0=b?b.t0+(b.show>n?0:0):1e9;const dur=+(el2.dataset.dur||.34);const top=!el2.parentElement.closest(".rv"),dim=top&&hl?(n===hl?1:1-.55*hf):1,sc2=top&&hl&&n===hl?1+.035*hf:1;const p=(i===0&&n===1)?1:ease((t-t0)/dur),k=el2.dataset.k;   /* the opening answer is on screen from the first frame */key.push(p.toFixed(2));
     if(k==="bar"){el2.style.width=(+el2.dataset.w*p)+"%";el2.style.opacity=p>0?1:0}
     else if(k==="val"){el2.style.left=(+el2.dataset.w*p)+"%";el2.style.opacity=cl(p*2);const sm=el2.querySelector("small");el2.firstChild.nodeValue=fmt(+el2.dataset.v*p);}
+    else if(k==="cell"){const q=cl((t-t0-(+el2.dataset.d))/.3);el2.style.background=q>0?el2.dataset.c:"";el2.style.opacity=q>0?(.35+.65*q)*(hl&&n!==hl?1-.5*hf:1):1;el2.style.transform=`scale(${(q>0?.7+.3*ease(q):1).toFixed(3)})`}
     else if(k==="seg"){el2.style.width=(+el2.dataset.w*p)+"%";el2.style.opacity=dim}
     else if(k==="count"){el2.textContent=fmt(+el2.dataset.v*p);el2.style.opacity=cl(p*3)}
     else if(k==="slide"){el2.style.opacity=p*dim;el2.style.transform=`translateX(${((1-p)*90).toFixed(1)}px) scale(${sc2.toFixed(4)})`}

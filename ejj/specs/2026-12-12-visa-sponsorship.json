@@ -1,0 +1,664 @@
+{
+ "slug": "visa-sponsorship-dec-2026",
+ "title": "Japan Work Visa Jobs: 26 Listings That Say They Sponsor",
+ "accent": "#3ddc97",
+ "accent2": "#ffc145",
+ "mode": "dark",
+ "vars": {
+  "--bg": "#14152b",
+  "--card": "#1f2143",
+  "--ink": "#f4f4fb",
+  "--mute": "#b1b4d8",
+  "--bd": "#343768",
+  "--soft": "#272a55"
+ },
+ "scenes": [
+  {
+   "type": "stat",
+   "chapter": "26 yes",
+   "chapter_title": "26 listings say they sponsor a visa",
+   "number": 26,
+   "label": "job listings in Japan say in writing: we sponsor your visa",
+   "chips": [
+    "Out of 1,887 open jobs",
+    "Data: 12 Dec 2026"
+   ],
+   "beats": [
+    {
+     "say": "Twenty six job listings in Japan say it in writing. We sponsor your visa.",
+     "cap": "26 job listings in Japan say it in writing. We sponsor your visa.",
+     "show": 1
+    },
+    {
+     "say": "That's out of one thousand eight hundred eighty seven open jobs.",
+     "cap": "That's out of 1,887 open jobs.",
+     "show": 2
+    },
+    {
+     "say": "Counted today, December twelfth.",
+     "cap": "Counted today, December 12.",
+     "show": 3
+    },
+    {
+     "say": "So who are they? And there's a catch in the wording. Stay for it.",
+     "show": 3,
+     "hl": 1
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "chapter": "Board",
+   "chapter_title": "The whole board as 100 squares",
+   "title": "The whole board as 100 squares",
+   "sub": "What each listing says about visas. One square is about 1% of listings.",
+   "groups": [
+    {
+     "cells": 1,
+     "value": "26",
+     "label": "Say yes, we sponsor",
+     "color": "#3ddc97"
+    },
+    {
+     "cells": 2,
+     "value": "36",
+     "label": "Say no",
+     "color": "#ff6b6b"
+    },
+    {
+     "cells": 97,
+     "value": "1,824",
+     "label": "Never mention visas",
+     "note": "About 97% of listings",
+     "color": "#6c6f9c"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Picture every listing as a hundred squares.",
+     "cap": "Picture every listing as 100 squares.",
+     "show": 1
+    },
+    {
+     "say": "One square says yes. That's the twenty six.",
+     "cap": "One square says yes. That's the 26.",
+     "show": 2
+    },
+    {
+     "say": "Two squares say no. Thirty six listings.",
+     "cap": "Two squares say no. 36 listings.",
+     "show": 3
+    },
+    {
+     "say": "And about ninety seven percent never mention visas at all.",
+     "cap": "And about 97% never mention visas at all.",
+     "show": 4
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "chapter": "Method",
+   "chapter_title": "How we counted",
+   "title": "How we counted",
+   "sub": "From our job board, 12 Dec 2026",
+   "points": [
+    {
+     "icon": "1",
+     "head": "We look for a visa line in each listing",
+     "text": "Yes, no, or nothing at all"
+    },
+    {
+     "icon": "2",
+     "head": "Yes means the listing itself says so",
+     "text": "We never guess a yes"
+    },
+    {
+     "icon": "!",
+     "head": "One listing contradicted itself",
+     "text": "Tagged yes, but its text says no. We left it out.",
+     "warn": true
+    }
+   ],
+   "beats": [
+    {
+     "say": "Quick note on the count. We look for a visa line in every listing.",
+     "show": 1
+    },
+    {
+     "say": "A yes means the listing says so. We never guess.",
+     "show": 2
+    },
+    {
+     "say": "One listing contradicted itself, so we left it out.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "chapter": "Who",
+   "chapter_title": "Who the 26 are",
+   "title": "Who are the 26?",
+   "sub": "11 companies. Listings that say they sponsor, by company.",
+   "rows": [
+    {
+     "label": "Anthropic",
+     "value": 15,
+     "color": "#3ddc97"
+    },
+    {
+     "label": "Uber",
+     "value": 2,
+     "color": "#5bc0eb"
+    },
+    {
+     "label": "9 other companies",
+     "value": 9,
+     "note": "1 each",
+     "color": "#ffc145"
+    }
+   ],
+   "beats": [
+    {
+     "say": "So who are they? Just eleven companies.",
+     "cap": "So who are they? Just 11 companies.",
+     "show": 0
+    },
+    {
+     "say": "Anthropic, the A I company, has fifteen of the twenty six.",
+     "cap": "Anthropic, the AI company, has 15 of the 26.",
+     "show": 1
+    },
+    {
+     "say": "Uber has two.",
+     "cap": "Uber has 2.",
+     "show": 2
+    },
+    {
+     "say": "Nine more companies have one each.",
+     "cap": "9 more companies have 1 each.",
+     "show": 3
+    },
+    {
+     "say": "So the list is short. And very top heavy.",
+     "show": 3,
+     "hl": 1
+    }
+   ]
+  },
+  {
+   "type": "tags",
+   "chapter": "The nine",
+   "chapter_title": "The nine with one listing each",
+   "title": "The nine with one listing each",
+   "sub": "Each has a listing that mentions visa support or sponsorship",
+   "shift": 2,
+   "tags": [
+    "PayPay",
+    "HENNGE",
+    "LegalOn Technologies",
+    "Infosys",
+    "Bluefield Energy",
+    "Gaudiy",
+    "Diverta",
+    "Tokyo Academics",
+    "Autocom Japan"
+   ],
+   "beats": [
+    {
+     "say": "The nine? Pay Pay, Henn-geh and Legal On Technologies.",
+     "cap": "The nine? PayPay, HENNGE and LegalOn Technologies.",
+     "show": 3
+    },
+    {
+     "say": "Infosys, Bluefield Energy and Gowdy.",
+     "cap": "Infosys, Bluefield Energy and Gaudiy.",
+     "show": 6
+    },
+    {
+     "say": "Diverta, Tokyo Academics and Autocom Japan.",
+     "show": 9
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "chapter": "Japanese",
+   "chapter_title": "Japanese level of the 26",
+   "title": "How much Japanese do they want?",
+   "sub": "The 26 by Japanese level on our board. 3 levels are our estimate, 23 are stated.",
+   "rows": [
+    {
+     "label": "Fluent or N1",
+     "value": 15,
+     "color": "#ff6b6b"
+    },
+    {
+     "label": "Conversational, N3",
+     "value": 3,
+     "color": "#ffc145"
+    },
+    {
+     "label": "No Japanese",
+     "value": 8,
+     "color": "#3ddc97"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Next question. How much Japanese?",
+     "show": 0
+    },
+    {
+     "say": "Fifteen want fluent Japanese.",
+     "cap": "15 want fluent Japanese.",
+     "show": 1
+    },
+    {
+     "say": "Three want conversational, around N three.",
+     "cap": "3 want conversational, around N3.",
+     "show": 2
+    },
+    {
+     "say": "And eight need no Japanese at all.",
+     "cap": "And 8 need no Japanese at all.",
+     "show": 3
+    },
+    {
+     "say": "Three of those levels are our estimate. The other twenty three are stated.",
+     "cap": "3 of those levels are our estimate. The other 23 are stated.",
+     "show": 3,
+     "hl": 3
+    }
+   ]
+  },
+  {
+   "type": "tiles",
+   "chapter": "Types",
+   "chapter_title": "What kind of work",
+   "title": "What kind of work is it?",
+   "sub": "The 26 sponsoring listings by job type",
+   "tiles": [
+    {
+     "value": 11,
+     "label": "Technical",
+     "note": "Engineers, architects, data"
+    },
+    {
+     "value": 6,
+     "label": "Sales",
+     "note": "Including business development"
+    },
+    {
+     "value": 9,
+     "label": "Everything else",
+     "note": "Support, HR, customer success, specialist roles"
+    }
+   ],
+   "beats": [
+    {
+     "say": "What kind of work? Eleven are technical.",
+     "cap": "What kind of work? 11 are technical.",
+     "show": 1
+    },
+    {
+     "say": "Six are in sales.",
+     "cap": "6 are in sales.",
+     "show": 2
+    },
+    {
+     "say": "The other nine cover support, H R and specialist roles.",
+     "cap": "The other 9 cover support, HR and specialist roles.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "jobs",
+   "chapter": "Open",
+   "chapter_title": "Three listings open now",
+   "title": "Three open right now",
+   "sub": "Each one states its visa support in the listing",
+   "jobs": [
+    {
+     "title": "Frontend Engineer",
+     "company": "PayPay",
+     "where": "Tokyo, partly remote",
+     "pay": "",
+     "pills": [
+      [
+       "Visa support",
+       "t"
+      ],
+      [
+       "Japanese: not required",
+       "g"
+      ]
+     ]
+    },
+    {
+     "title": "IT Associate Consultant, Graduate Program",
+     "company": "Infosys",
+     "where": "Tokyo, October 2027 start",
+     "pay": "",
+     "pills": [
+      [
+       "Visa support",
+       "t"
+      ],
+      [
+       "N1 or N2 preferred"
+      ]
+     ]
+    },
+    {
+     "title": "AI Data Scientist",
+     "company": "LegalOn Technologies",
+     "where": "Japan, hybrid",
+     "pay": "",
+     "pills": [
+      [
+       "Visa support",
+       "t"
+      ],
+      [
+       "New today"
+      ]
+     ]
+    }
+   ],
+   "beats": [
+    {
+     "say": "Open today: Pay Pay wants a frontend engineer.",
+     "cap": "Open today: PayPay wants a frontend engineer.",
+     "show": 1
+    },
+    {
+     "say": "No Japanese required.",
+     "show": 1,
+     "hl": 1
+    },
+    {
+     "say": "Infosys has a graduate program for October twenty twenty seven.",
+     "cap": "Infosys has a graduate program for October 2027.",
+     "show": 2
+    },
+    {
+     "say": "And Legal On posted an A I data scientist role today.",
+     "cap": "And LegalOn posted an AI data scientist role today.",
+     "show": 3
+    },
+    {
+     "say": "Listings close fast, so check they're still up.",
+     "show": 3,
+     "hl": 3
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "chapter": "The catch",
+   "chapter_title": "The catch: read the visa line",
+   "title": "The catch: read the visa line",
+   "sub": "\"Sponsor\" does not always mean hiring from abroad",
+   "points": [
+    {
+     "icon": "!",
+     "head": "\"Yes, but domestic applicants only\"",
+     "text": "The visa note on one sales and support listing in Yokohama",
+     "warn": true
+    },
+    {
+     "icon": "✓",
+     "head": "\"Visa support and relocation for overseas applicants\"",
+     "text": "The visa note on two engineering listings in Tokyo"
+    },
+    {
+     "icon": "→",
+     "head": "Read the wording before you apply",
+     "text": "Then ask the recruiter what it covers"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Now the catch. Sponsor doesn't always mean from abroad.",
+     "show": 0
+    },
+    {
+     "say": "One listing says yes, but domestic applicants only.",
+     "show": 1
+    },
+    {
+     "say": "Two others spell out overseas applicants and relocation help.",
+     "show": 2
+    },
+    {
+     "say": "So read the visa line, word for word.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "chapter": "The no's",
+   "chapter_title": "The 36 that say no",
+   "title": "The 36 that say no",
+   "sub": "Listings that rule out sponsorship or need you to hold a work status already",
+   "rows": [
+    {
+     "label": "Keywords Studios",
+     "value": 15,
+     "color": "#ff6b6b"
+    },
+    {
+     "label": "New Relic",
+     "value": 8,
+     "color": "#e85298"
+    },
+    {
+     "label": "Side",
+     "value": 5,
+     "color": "#9b7cb6"
+    },
+    {
+     "label": "8 other companies",
+     "value": 8,
+     "note": "1 each",
+     "color": "#6c6f9c"
+    }
+   ],
+   "beats": [
+    {
+     "say": "What about the thirty six that say no?",
+     "cap": "What about the 36 that say no?",
+     "show": 0
+    },
+    {
+     "say": "Keywords Studios has fifteen. Game testers who must already live here.",
+     "cap": "Keywords Studios has 15. Game testers who must already live here.",
+     "show": 1
+    },
+    {
+     "say": "New Relic, eight.",
+     "cap": "New Relic, 8.",
+     "show": 2
+    },
+    {
+     "say": "Side, five. Eight more companies have one each.",
+     "cap": "Side, 5. 8 more companies have 1 each.",
+     "show": 4
+    },
+    {
+     "say": "Already have the right to work in Japan? Then a no may not matter.",
+     "show": 4,
+     "hl": 1
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "chapter": "Silence",
+   "chapter_title": "The 1,824 that say nothing",
+   "title": "Most listings just don't say",
+   "sub": "Visa wording across the board",
+   "parts": [
+    {
+     "value": 1824,
+     "label": "Never mention visas",
+     "note": "Not a yes. Not a no.",
+     "color": "#6c6f9c"
+    },
+    {
+     "value": 62,
+     "label": "Take a side in writing",
+     "note": "26 yes, 36 no",
+     "color": "#3ddc97"
+    }
+   ],
+   "beats": [
+    {
+     "say": "And the silent majority?",
+     "show": 0
+    },
+    {
+     "say": "One thousand eight hundred twenty four listings never mention visas.",
+     "cap": "1,824 listings never mention visas.",
+     "show": 1
+    },
+    {
+     "say": "Only sixty two take a side.",
+     "cap": "Only 62 take a side.",
+     "show": 2
+    },
+    {
+     "say": "Silence isn't a no. Ask in the first call.",
+     "show": 2,
+     "hl": 1
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "chapter": "Paperwork",
+   "chapter_title": "Why the employer matters",
+   "title": "Why the employer matters",
+   "sub": "Source: Ministry of Foreign Affairs of Japan, visa FAQ",
+   "points": [
+    {
+     "icon": "1",
+     "head": "Start with a Certificate of Eligibility",
+     "text": "Recommended for long stays, including work"
+    },
+    {
+     "icon": "2",
+     "head": "A proxy inside Japan asks for it",
+     "text": "At a Regional Immigration Services Bureau"
+    },
+    {
+     "icon": "3",
+     "head": "So you need someone in Japan on your side",
+     "text": "That is what a sponsoring employer gives you"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Why does the employer matter so much?",
+     "show": 0
+    },
+    {
+     "say": "Japan's foreign ministry recommends starting with a Certificate of Eligibility.",
+     "show": 1
+    },
+    {
+     "say": "And your proxy inside Japan asks immigration for it.",
+     "show": 2
+    },
+    {
+     "say": "That's the help a sponsoring employer gives you.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "tiles",
+   "chapter": "Moving",
+   "chapter_title": "The list changes every day",
+   "title": "This list won't sit still",
+   "sub": "Why today's number is only today's",
+   "tiles": [
+    {
+     "value": 3,
+     "label": "Of the 26 are new this week",
+     "note": "First seen in the last 7 days"
+    },
+    {
+     "text": "Daily",
+     "label": "We recheck the listings",
+     "note": "Closed jobs drop off"
+    },
+    {
+     "text": "12 Dec",
+     "label": "Date of this count",
+     "note": "Tomorrow's will differ"
+    }
+   ],
+   "beats": [
+    {
+     "say": "One more thing. Three of the twenty six are new this week.",
+     "cap": "One more thing. 3 of the 26 are new this week.",
+     "show": 1
+    },
+    {
+     "say": "We recheck listings daily, and closed jobs drop off.",
+     "show": 2
+    },
+    {
+     "say": "So this video is already going out of date.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chapter": "Full list",
+   "chapter_title": "Where to see today's list",
+   "url": "englishjobsjapan.com",
+   "why": "Today's visa sponsoring jobs. Free, no sign-up.",
+   "checks": [
+    "Filter by visa sponsorship",
+    "Filter by Japanese level",
+    "Checked every day"
+   ],
+   "button": "Link in the description",
+   "beats": [
+    {
+     "say": "Today's list is free at English Jobs Japan dot com.",
+     "cap": "Today's list is free at englishjobsjapan.com.",
+     "show": 1
+    },
+    {
+     "say": "Filter by visa sponsorship.",
+     "show": 2
+    },
+    {
+     "say": "Then by Japanese level.",
+     "show": 3
+    },
+    {
+     "say": "No sign up, and it's checked every day.",
+     "show": 4
+    },
+    {
+     "say": "The link's in the description.",
+     "show": 5
+    },
+    {
+     "say": "Has a company in Japan sponsored your visa? Tell us how it went.",
+     "show": 6
+    }
+   ],
+   "ask": "Has a company in Japan sponsored your visa? Tell us in the comments."
+  }
+ ]
+}
