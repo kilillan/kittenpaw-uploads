@@ -1,0 +1,195 @@
+{
+ "slug": "top-companies-dec-2026",
+ "title": "Japan Jobs: 12 Companies With the Most English Listings",
+ "accent": "#3d3fb8",
+ "accent2": "#e2552d",
+ "mode": "light",
+ "vars": {"--bg": "#f3ecdf", "--card": "#fffaf1", "--ink": "#23203a", "--mute": "#6b6580", "--bd": "#e0d4bf", "--soft": "#efe5d2", "--capbg": "#23203a"},
+ "scenes": [
+  {"type": "stat", "chapter": "No. 1", "chapter_title": "The company with the most open jobs", "number": 86,
+   "label": "open jobs at Woven by Toyota. The most of any company on our board.",
+   "chips": ["428 companies, 1,878 jobs", "Data: 13 Dec 2026"],
+   "beats": [
+    {"say": "Woven by Toyota has eighty six open jobs in Japan right now.", "cap": "Woven by Toyota has 86 open jobs in Japan right now.", "show": 1},
+    {"say": "That's the most of four hundred twenty eight companies on our board.", "cap": "That's the most of 428 companies on our board.", "show": 2},
+    {"say": "Counted today, December thirteenth.", "cap": "Counted today, December 13.", "show": 3},
+    {"say": "Here's the top twelve. And why the biggest isn't the easiest.", "cap": "Here's the top 12. And why the biggest isn't the easiest.", "show": 3, "hl": 1}
+   ]},
+  {"type": "rank", "chapter": "Top six", "chapter_title": "Places 1 to 6", "title": "Most open jobs in Japan, by company", "sub": "Places 1 to 6. Open listings on our board, 13 Dec 2026.", "start": 1, "max": 86,
+   "items": [
+    {"name": "Woven by Toyota", "value": 86, "color": "#3d3fb8"},
+    {"name": "Bosch", "value": 75, "color": "#e2552d"},
+    {"name": "Hilton", "value": 63, "color": "#c98a0c"},
+    {"name": "Salesforce", "value": 60, "color": "#2f7f86"},
+    {"name": "Marriott", "value": 52, "color": "#8e3b8a"},
+    {"name": "Mercari", "value": 49, "color": "#5d6b2f"}
+   ],
+   "beats": [
+    {"say": "Number one, Woven by Toyota. Eighty six listings.", "cap": "Number one, Woven by Toyota. 86 listings.", "show": 1},
+    {"say": "Bosch is second, with seventy five.", "cap": "Bosch is second, with 75.", "show": 2},
+    {"say": "Hilton, sixty three.", "cap": "Hilton, 63.", "show": 3},
+    {"say": "Salesforce, sixty.", "cap": "Salesforce, 60.", "show": 4},
+    {"say": "Marriott, fifty two.", "cap": "Marriott, 52.", "show": 5},
+    {"say": "And Mercari, forty nine.", "cap": "And Mercari, 49.", "show": 6}
+   ]},
+  {"type": "rank", "chapter": "7 to 12", "chapter_title": "Places 7 to 12", "title": "Places 7 to 12", "sub": "Three companies tie for tenth with 29 listings each", "start": 7, "max": 86,
+   "items": [
+    {"name": "Turner & Townsend", "value": 37, "color": "#2f7f86"},
+    {"name": "OpenAI", "value": 33, "color": "#8e3b8a"},
+    {"name": "Money Forward", "value": 30, "color": "#c98a0c"},
+    {"name": "SAP", "value": 29, "rank": "10", "color": "#3d3fb8"},
+    {"name": "Shiseido", "value": 29, "rank": "10", "color": "#e2552d", "at": 5},
+    {"name": "Goldman Sachs", "value": 29, "rank": "10", "color": "#5d6b2f", "at": 5}
+   ],
+   "beats": [
+    {"say": "Seventh is Turner and Townsend, thirty seven.", "cap": "Seventh is Turner & Townsend, 37.", "show": 1},
+    {"say": "Then Open A I, thirty three.", "cap": "Then OpenAI, 33.", "show": 2},
+    {"say": "Money Forward, thirty.", "cap": "Money Forward, 30.", "show": 3},
+    {"say": "Then a three way tie at twenty nine. S A P.", "cap": "Then a three-way tie at 29. SAP.", "show": 4},
+    {"say": "Shiseido and Goldman Sachs.", "show": 5}
+   ]},
+  {"type": "split", "chapter": "30%", "chapter_title": "Twelve companies, 30% of the board", "title": "Twelve companies, 30% of the board", "sub": "Share of all 1,878 open listings",
+   "parts": [
+    {"value": 572, "label": "Listings at the top 12", "note": "About 30% of the board", "color": "#3d3fb8"},
+    {"value": 1306, "label": "Listings at the other 416 companies", "note": "About 3 each on average", "color": "#d8c9ad"}
+   ],
+   "beats": [
+    {"say": "Add those twelve up.", "cap": "Add those 12 up.", "show": 0},
+    {"say": "Five hundred seventy two listings.", "cap": "572 listings.", "show": 1},
+    {"say": "That's thirty percent of the whole board.", "cap": "That's 30% of the whole board.", "show": 1, "hl": 1},
+    {"say": "The other four hundred sixteen companies share the rest.", "cap": "The other 416 companies share the rest.", "show": 2}
+   ]},
+  {"type": "tiles", "chapter": "Long tail", "chapter_title": "Most companies post one job", "title": "Most companies post just one job", "sub": "All 428 companies by number of open listings",
+   "tiles": [
+    {"value": 231, "label": "Companies with one listing", "note": "More than half of them"},
+    {"value": 153, "label": "With two to nine", "note": ""},
+    {"value": 44, "label": "With ten or more", "note": "About 1 in 10"}
+   ],
+   "beats": [
+    {"say": "And the tail is long.", "show": 0},
+    {"say": "Two hundred thirty one companies have just one listing.", "cap": "231 companies have just one listing.", "show": 1},
+    {"say": "A hundred fifty three have two to nine.", "cap": "153 have two to nine.", "show": 2},
+    {"say": "Only forty four have ten or more.", "cap": "Only 44 have ten or more.", "show": 3}
+   ]},
+  {"type": "points", "chapter": "Method", "chapter_title": "How we counted", "title": "How we counted", "sub": "From our job board, 13 Dec 2026. No teaching jobs.",
+   "points": [
+    {"icon": "1", "head": "Open listings, grouped by company", "text": "Checked against company sites every day"},
+    {"icon": "2", "head": "287 of the 572 state a Japanese level", "text": "That is the listing's own wording"},
+    {"icon": "!", "head": "The other 285 are our estimate", "text": "Treat an estimate as a guess, not a promise", "warn": true}
+   ],
+   "beats": [
+    {"say": "Quick note on the count. These are open listings, grouped by company.", "show": 1},
+    {"say": "About half of them state a Japanese level.", "show": 2},
+    {"say": "The rest are our estimate. So treat those as a guess.", "show": 3}
+   ]},
+  {"type": "bars", "chapter": "The catch", "chapter_title": "The catch: Japanese level", "title": "The catch: most want Japanese", "sub": "The 287 top-12 listings that state a Japanese level, as filed on our board",
+   "rows": [
+    {"label": "Business level or fluent", "value": 252, "color": "#e2552d"},
+    {"label": "Around N2", "value": 4, "color": "#c98a0c"},
+    {"label": "Around N3, conversational", "value": 30, "color": "#2f7f86"},
+    {"label": "No Japanese needed", "value": 1, "color": "#3d3fb8"}
+   ],
+   "beats": [
+    {"say": "Now the catch. Japanese.", "show": 0},
+    {"say": "Two hundred fifty two want business level Japanese or better.", "cap": "252 want business level Japanese or better.", "show": 1},
+    {"say": "Four ask for about N two.", "cap": "Four ask for about N2.", "show": 2},
+    {"say": "Thirty sit around N three.", "cap": "30 sit around N3.", "show": 3},
+    {"say": "And just one says no Japanese needed.", "show": 4}
+   ]},
+  {"type": "bars", "chapter": "Unstated", "chapter_title": "Listings that never mention Japanese", "title": "When the listing never mentions Japanese", "sub": "68 top-12 listings we estimate need none. Our estimate, not the employer's word.",
+   "rows": [
+    {"label": "Marriott", "value": 24, "color": "#8e3b8a"},
+    {"label": "Hilton", "value": 21, "color": "#c98a0c"},
+    {"label": "SAP", "value": 7, "color": "#3d3fb8"},
+    {"label": "Salesforce", "value": 5, "color": "#2f7f86", "at": 4},
+    {"label": "Turner & Townsend", "value": 5, "color": "#5d6b2f", "at": 4},
+    {"label": "4 others", "value": 6, "color": "#8a8398", "at": 5}
+   ],
+   "beats": [
+    {"say": "What about listings that never mention Japanese?", "show": 0},
+    {"say": "We estimate sixty eight need none. Marriott has twenty four.", "cap": "We estimate 68 need none. Marriott has 24.", "show": 1},
+    {"say": "Hilton, twenty one.", "cap": "Hilton, 21.", "show": 2},
+    {"say": "S A P, seven.", "cap": "SAP, 7.", "show": 3},
+    {"say": "Salesforce and Turner and Townsend, five each.", "cap": "Salesforce and Turner & Townsend, 5 each.", "show": 4},
+    {"say": "But that's our guess. A hotel job may still need Japanese. So ask.", "show": 5}
+   ]},
+  {"type": "bars", "chapter": "In writing", "chapter_title": "Who says no Japanese in writing", "title": "No Japanese, in writing: a different list", "sub": "All 32 listings on the whole board that state no Japanese is needed",
+   "rows": [
+    {"label": "Keywords Studios", "value": 15, "color": "#3d3fb8"},
+    {"label": "Side", "value": 4, "color": "#e2552d"},
+    {"label": "11 other companies", "value": 13, "note": "1 or 2 each", "color": "#8a8398"}
+   ],
+   "beats": [
+    {"say": "So who leads when the listing itself says no Japanese?", "show": 0},
+    {"say": "A different name. Keywords Studios, with fifteen.", "cap": "A different name. Keywords Studios, with 15.", "show": 1},
+    {"say": "Side has four.", "show": 2},
+    {"say": "Only thirty two listings on the whole board say it outright.", "cap": "Only 32 listings on the whole board say it outright.", "show": 3}
+   ]},
+  {"type": "tiles", "chapter": "Work", "chapter_title": "What kind of work", "title": "What kind of work is it?", "sub": "The 572 top-12 listings by job type", "cols": 4,
+   "tiles": [
+    {"value": 214, "label": "Technical", "note": "Engineering, data, IT"},
+    {"value": 148, "label": "Finance, legal & other", "note": "Hotel roles land here too"},
+    {"value": 82, "label": "Operations", "note": ""},
+    {"value": 47, "label": "Sales", "note": ""}
+   ],
+   "beats": [
+    {"say": "What's the work? Two hundred fourteen are technical.", "cap": "What's the work? 214 are technical.", "show": 1},
+    {"say": "A hundred forty eight are finance, legal and other roles.", "cap": "148 are finance, legal and other roles.", "show": 2},
+    {"say": "Operations, eighty two.", "cap": "Operations, 82.", "show": 3},
+    {"say": "Sales, forty seven.", "cap": "Sales, 47.", "show": 4}
+   ]},
+  {"type": "bars", "chapter": "New", "chapter_title": "Who added jobs this week", "title": "Who added jobs this week?", "sub": "Top-12 listings marked new on our board: 105",
+   "rows": [
+    {"label": "Marriott", "value": 46, "color": "#8e3b8a"},
+    {"label": "Hilton", "value": 29, "color": "#c98a0c"},
+    {"label": "SAP", "value": 9, "color": "#3d3fb8"},
+    {"label": "Woven by Toyota", "value": 5, "color": "#2f7f86", "at": 3},
+    {"label": "8 others", "value": 16, "color": "#8a8398", "at": 4}
+   ],
+   "beats": [
+    {"say": "Who's adding jobs right now?", "show": 0},
+    {"say": "Marriott. Forty six of its fifty two are new this week.", "cap": "Marriott. 46 of its 52 are new this week.", "show": 1},
+    {"say": "Hilton added twenty nine.", "cap": "Hilton added 29.", "show": 2},
+    {"say": "S A P nine, Woven five.", "cap": "SAP 9, Woven 5.", "show": 3},
+    {"say": "The other eight added sixteen between them.", "cap": "The other 8 added 16 between them.", "show": 4}
+   ]},
+  {"type": "jobs", "chapter": "Open now", "chapter_title": "Three listings open today", "title": "Three open today", "sub": "Each one states its Japanese level in the listing",
+   "jobs": [
+    {"title": "Senior Quality Engineer, Workflow Platform", "company": "Money Forward", "where": "Nagoya, hybrid", "pay": "¥10M - ¥15M a year", "pills": [["Japanese not required", "g"], ["Pay posted"]]},
+    {"title": "AI / ML Engineer, Digital Twin Platform", "company": "Woven by Toyota", "where": "Tokyo, internship", "pay": "", "pills": [["N3 a plus, not required", "t"]]},
+    {"title": "Senior Product Designer, Marketplace", "company": "Mercari", "where": "Minato City, Tokyo", "pay": "", "pills": [["Conversational Japanese preferred, not required", "t"]]}
+   ],
+   "beats": [
+    {"say": "Open today: Money Forward wants a senior quality engineer.", "show": 1},
+    {"say": "Japanese not required. Posted pay, ten to fifteen million yen.", "cap": "Japanese not required. Posted pay, ¥10M to ¥15M.", "show": 1, "hl": 1},
+    {"say": "Woven by Toyota has an A I internship. N three is a plus.", "cap": "Woven by Toyota has an AI internship. N3 is a plus.", "show": 2},
+    {"say": "And Mercari wants a senior product designer.", "show": 3},
+    {"say": "Listings close fast, so check they're still up.", "show": 3, "hl": 3}
+   ]},
+  {"type": "points", "chapter": "Unsaid", "chapter_title": "What the big names leave out", "title": "What the big names leave out", "sub": "Across all 572 top-12 listings",
+   "points": [
+    {"icon": "!", "head": "0 of 572 mention visa sponsorship", "text": "Not a yes, not a no. Ask the recruiter.", "warn": true},
+    {"icon": "¥", "head": "Only 33 post their pay", "text": "29 of those are Money Forward"},
+    {"icon": "→", "head": "So filter first, then apply", "text": "By Japanese level, visa wording and job type"}
+   ],
+   "beats": [
+    {"say": "Two more things. None of these listings mention visa sponsorship.", "show": 1},
+    {"say": "And only thirty three post their pay.", "cap": "And only 33 post their pay.", "show": 2},
+    {"say": "Twenty nine of those are Money Forward.", "cap": "29 of those are Money Forward.", "show": 2, "hl": 2},
+    {"say": "Big names still leave you guessing. So filter first.", "show": 3}
+   ]},
+  {"type": "cta", "chapter": "All 428", "chapter_title": "Where to see all 428 companies", "url": "englishjobsjapan.com",
+   "why": "All 428 companies and their open jobs. Free, no sign-up.",
+   "checks": ["Open any company", "Filter by Japanese level", "Checked every day"],
+   "button": "Link in the description",
+   "ask": "Which company in Japan would you want to work for? Tell us in the comments.",
+   "beats": [
+    {"say": "All four hundred twenty eight companies are at English Jobs Japan dot com.", "cap": "All 428 companies are at englishjobsjapan.com.", "show": 1},
+    {"say": "Open any company to see its jobs today.", "show": 2},
+    {"say": "Filter by Japanese level.", "show": 3},
+    {"say": "It's free, and checked daily.", "show": 4},
+    {"say": "The link's in the description.", "show": 5},
+    {"say": "Which company in Japan would you want to work for? Tell us below.", "show": 6}
+   ]}
+ ]
+}

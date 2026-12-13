@@ -31,6 +31,7 @@ it labels a stop on the progress line), an optional longer "chapter_title" for t
 (write numbers, yen, N1, QA and URLs the way they are spoken), "cap" is the caption text with digits and symbols, "show" is how many items of the scene are visible from then on.
 The first scene must be the answer itself (no intro, no greeting, no "in this video"); it is on screen from the first frame.
 Reference: ejj/specs/2026-12-11-no-japanese-jobs.json (Sam's first video).
+Scene type added 2026-12-13: rank (a two-column leaderboard: "items" of {name, value, color, optional rank, note, at}, "start" = first rank number, "max" = value that fills the bar).
 Scene types added 2026-12-12: grid (the board as 100 squares: "groups" of {cells, value, label, note, color}; show 1 = empty grid, show N+1 = group N) and tags (a cloud of names: "tags" list, optional "shift" to rotate colours). cta takes an optional "ask" line (the comment question, revealed last). A spec may set "vars" to override the palette, e.g. {"--bg": "#14152b", "--card": "#1f2143"}.
 Data check before counting v = yes: read each vq. On 2026-12-12 one listing (AlphaSights summer associate) was tagged yes although its text says "We don't sponsor visas", so the video counted 26 while the board page showed 27.
 
@@ -58,6 +59,7 @@ The brand frame (logo, URL pill, caption bar, route-line progress) stays. Everyt
 ## Published (newest last; never repeat a topic within 30 days, except the weekly "new jobs this week")
 1. 2026-12-11 - 261 Jobs in Japan That Need No Japanese (Not Teaching) - spec 2026-12-11-no-japanese-jobs.json - light mode, teal with orange, scenes: stat, split, bars, tiles, bars, tiles, tiles, bars, jobs, cta - link /no-japanese-jobs-japan?ref=yt-nojp-dec
 2. 2026-12-12 - Japan Work Visa Jobs: 26 Listings That Say They Sponsor - spec 2026-12-12-visa-sponsorship.json - dark navy mode (spec "vars"), mint with gold and coral, scenes: stat, grid (new), points, bars, tags (new), bars, tiles, jobs, points, bars, split, points, tiles, cta with on-screen question - link /visa-sponsorship-jobs-japan?ref=yt-visa-dec - vidIQ keyword "japan work visa" (about 25,900 searches a month, competition 16)
+3. 2026-12-13 - Japan Jobs: 12 Companies With the Most English Listings - spec 2026-12-13-top-companies.json - light cream paper mode (spec "vars"), indigo with vermilion, scenes: stat, rank (new leaderboard), rank, split, tiles, points, bars, bars, bars, tiles, bars, jobs, points, cta - link /companies/?ref=yt-companies-dec - vidIQ keyword "japan jobs" (about 43,500 searches a month, competition 31)
 
 ## Topic ideas (pick by data, see the task prompt)
 - Leaving ALT or eikaiwa: jobs you can actually move into (entry-level, jp none or conv) -> the paths pages
@@ -67,10 +69,12 @@ The brand frame (logo, URL pill, caption bar, route-line progress) stays. Everyt
 - What is a gaishikei? Foreign companies hiring in Japan -> /guides/gaishikei and /companies/
 - Remote jobs you can do from Japan in English (and the right-to-work catch) -> /remote-jobs-japan
 - Part-time and internship jobs in English -> /part-time-jobs-japan-english
-- Which companies have the most English-speaking openings in Japan -> /companies/
 - Entry-level jobs in Japan for English speakers
 - Jobs in Japan that say "no visa sponsorship": who they suit (people already holding a work status) -> /visa-sponsorship-jobs-japan
 - Moving to Japan for work: what the board shows for people applying from overseas (vidIQ: "moving to japan" about 32,600 searches a month, competition 31)
+- Hotel jobs in Japan for English speakers: Marriott and Hilton added 75 listings in one week (2026-12-13); most do not state a Japanese level, so say that -> /companies/
+- Which companies post their pay in Japan (posted pay only; Money Forward posts it on nearly every listing) -> /high-paying-jobs-japan
+- JLPT N2 jobs: what stated N2 and N1 listings look like (vidIQ: "jlpt n2" about 118,000 searches a month, competition 42)
 - Game testing and localization jobs in Japan in your own language (Keywords Studios, Side) -> /no-japanese-jobs-japan
 
 ## Keyword research with vidIQ (required before every video, Sam's rule from 2026-12-12)

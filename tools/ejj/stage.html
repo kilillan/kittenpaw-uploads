@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Stage for English Jobs Japan long-form videos (1920x1080). ejj_video.py loads this page, passes the spec and the
      timeline, then calls STAGE.seek(t) for every frame and screenshots it. Everything on screen is a pure function of t,
-     so renders are repeatable. Scene types: stat, bars, split, tiles, jobs, points, grid, tags, cta. Add new types in SCENES below. -->
+     so renders are repeatable. Scene types: stat, bars, split, tiles, jobs, points, grid, tags, rank, cta. Add new types in SCENES below. -->
 <html><head><meta charset="utf-8"><style>
 @font-face{font-family:N;font-weight:600;src:url(fonts/nunito-latin-600-normal.woff2)}
 @font-face{font-family:N;font-weight:700;src:url(fonts/nunito-latin-700-normal.woff2)}
@@ -79,6 +79,13 @@ h2{font-weight:900;font-size:62px;line-height:1.12;margin:0 0 6px;letter-spacing
 .tags{display:flex;flex-wrap:wrap;gap:22px}
 .tag{font-weight:900;font-size:54px;padding:22px 40px;border-radius:24px;background:var(--card);box-shadow:0 0 0 2px var(--bd);border-left:14px solid var(--acc)}
 .cta .ask{margin-top:30px;font-weight:800;font-size:40px;color:var(--acc2)}
+/* rank: a leaderboard in two columns (added 2026-12-13) */
+.rank{display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;gap:18px 26px}
+.rk{display:grid;grid-template-columns:120px 1fr auto;gap:22px;align-items:center;padding:20px 34px 20px 22px}
+.rk .no{font-weight:900;font-size:78px;line-height:1;text-align:center;color:#fff;border-radius:22px;padding:22px 0;font-variant-numeric:tabular-nums}
+.rk .nm2{font-weight:900;font-size:46px;line-height:1.12}.rk em{display:block;font-style:normal;font-weight:700;font-size:27px;color:var(--mute);margin-top:4px}
+.rk .trk{height:12px;border-radius:6px;background:var(--soft);margin-top:12px;position:relative;overflow:hidden}.rk .trk i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;display:block}
+.rk .ct{font-weight:900;font-size:84px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 /* captions + line */
 #cap{position:absolute;left:160px;right:160px;top:872px;height:92px;display:flex;align-items:center;justify-content:center}
 #capin{background:var(--capbg);color:var(--capdim);font-weight:800;font-size:44px;border-radius:22px;padding:14px 36px;white-space:nowrap}
@@ -112,6 +119,7 @@ const SCENES={
  points:s=>`<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="points">${s.points.map((p,i)=>R(i+1,`<div class="ic">${esc(p.icon||(i+1))}</div><div><b>${esc(p.head)}</b><span>${esc(p.text||"")}</span></div>`,"pt card"+(p.warn?" warn":""),"slide")).join("")}</div>`,
  grid:s=>{let cells="",k=0;s.groups.forEach((g,gi)=>{for(let j=0;j<g.cells;j++,k++)cells+=`<i class="rv" data-i="${gi+2}" data-k="cell" data-c="${g.color}" data-d="${(j%10)*.012}"></i>`});return `<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="gridw"><div class="cells rv" data-i="1">${cells}</div><div class="glist">${s.groups.map((g,gi)=>R(gi+2,`<b style="color:${g.color}">${esc(g.value)}</b><div><span>${esc(g.label)}</span><em>${esc(g.note||"")}</em></div>`,"gl card","slide")).join("")}</div></div>`},
  tags:s=>`<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="tags">${s.tags.map((t,i)=>R(i+1,esc(t),"tag","fade",`style="border-left-color:${LC[(i*3+(s.shift||0))%LC.length]}"`)).join("")}</div>`,
+ rank:s=>{const mx=s.max||Math.max(...s.items.map(r=>r.value)),rows=s.rows||Math.ceil(s.items.length/2);return `<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="rank" style="grid-template-rows:repeat(${rows},1fr)">${s.items.map((r,i)=>{const c=r.color||LC[(i+(s.shift||0))%LC.length];return R(r.at||i+1,`<div class="no" style="background:${c}">${esc(r.rank||((s.start||1)+i))}</div><div><div class="nm2">${esc(r.name)}</div>${r.note?`<em>${esc(r.note)}</em>`:""}<div class="trk"><i class="rv" data-i="${r.at||i+1}" data-k="bar" data-w="${r.value/mx*100}" data-dur="0.5" style="background:${c}"></i></div></div><div class="ct" style="color:${c}">${esc(r.value)}</div>`,"rk card","slide")}).join("")}</div>`},
  cta:s=>`<div class="cta">${R(1,esc(s.url),"big")}${R(1,esc(s.why),"why")}<div class="ck">${(s.checks||[]).map((c,i)=>R(i+2,"✓ "+esc(c),"chip")).join("")}</div>${R((s.checks||[]).length+2,esc(s.button||"Link in the description"),"dn")}${s.ask?R((s.checks||[]).length+3,esc(s.ask),"ask"):""}</div>`
 };
 let SPEC,TL,els=[];
