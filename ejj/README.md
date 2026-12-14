@@ -56,15 +56,24 @@ The brand frame (logo, URL pill, caption bar, route-line progress) stays. Everyt
 - Add a new scene type to stage.html when the topic needs one (a map, a timeline, a before/after, a checklist, a ladder). Aim for one new or reworked scene type every few videos.
 - Never reuse narration lines. Keep one voice (see Voice) so the channel sounds like one presenter.
 
+## Shorts (Sam, 2026-12-14: Shorts only from now on, no more long-form on this channel)
+Put "format": "vertical" in the spec: ejj_video.py renders 1080x1920 and stage.html switches to body.v (single column, larger type, two-line captions,
+no station names). Everything stays inside x 60 to 950 and y 150 to 1540 (the bottom 380 px and right 130 px belong to the Shorts and TikTok buttons).
+30 to 50 seconds, 80 to 130 spoken words, 5 to 8 scenes. Links are not clickable in Shorts, so the cta scene shows the address big ("url", optional "path" line under it)
+and the button should say something like "Type it in your browser". Reference: ejj/specs/2026-12-14-new-jobs-this-week-short.json.
+Data note 2026-12-14: isNew is not the same as "fs in the last 7 days" (767 listings first seen that week were not flagged, they came from bulk source imports). Use isNew for the weekly video.
+The jp field is noisy on some "conv stated" rows (the quote does not always say N3), so read jq before using a listing as an example.
+
 ## Published (newest last; never repeat a topic within 30 days, except the weekly "new jobs this week")
 1. 2026-12-11 - 261 Jobs in Japan That Need No Japanese (Not Teaching) - spec 2026-12-11-no-japanese-jobs.json - light mode, teal with orange, scenes: stat, split, bars, tiles, bars, tiles, tiles, bars, jobs, cta - link /no-japanese-jobs-japan?ref=yt-nojp-dec
 2. 2026-12-12 - Japan Work Visa Jobs: 26 Listings That Say They Sponsor - spec 2026-12-12-visa-sponsorship.json - dark navy mode (spec "vars"), mint with gold and coral, scenes: stat, grid (new), points, bars, tags (new), bars, tiles, jobs, points, bars, split, points, tiles, cta with on-screen question - link /visa-sponsorship-jobs-japan?ref=yt-visa-dec - vidIQ keyword "japan work visa" (about 25,900 searches a month, competition 16)
 3. 2026-12-13 - Japan Jobs: 12 Companies With the Most English Listings - spec 2026-12-13-top-companies.json - light cream paper mode (spec "vars"), indigo with vermilion, scenes: stat, rank (new leaderboard), rank, split, tiles, points, bars, bars, bars, tiles, bars, jobs, points, cta - link /companies/?ref=yt-companies-dec - vidIQ keyword "japan jobs" (about 43,500 searches a month, competition 31)
+4. 2026-12-14 - New Jobs in Japan This Week: 247 English-Speaking Listings #shorts - Short (vertical 1080x1920, 46 seconds, 114 words) - spec 2026-12-14-new-jobs-this-week-short.json - dark aubergine mode (spec "vars"), coral pink with marigold, violet and teal, scenes: stat, rank (single column), bars, tiles, jobs, points (one warning), cta with path line and on-screen question - on screen: englishjobsjapan.com/new-jobs-japan-this-week - vidIQ out of credits this run, title phrase from earlier research ("japan jobs")
 
 ## Topic ideas (pick by data, see the task prompt)
 - Leaving ALT or eikaiwa: jobs you can actually move into (entry-level, jp none or conv) -> the paths pages
 - N3 vs N2 vs N1: what jobs each level gets you (counts and examples per level)
-- New English-speaking jobs in Japan this week (isNew) -> /new-jobs-japan-this-week (weekly, Mondays)
+- New English-speaking jobs in Japan this week (isNew) -> /new-jobs-japan-this-week (weekly, Mondays; done 2026-12-14, next 2026-12-21)
 - The highest-paying English-speaking jobs in Japan (posted pay only) -> /high-paying-jobs-japan
 - What is a gaishikei? Foreign companies hiring in Japan -> /guides/gaishikei and /companies/
 - Remote jobs you can do from Japan in English (and the right-to-work catch) -> /remote-jobs-japan
@@ -72,7 +81,7 @@ The brand frame (logo, URL pill, caption bar, route-line progress) stays. Everyt
 - Entry-level jobs in Japan for English speakers
 - Jobs in Japan that say "no visa sponsorship": who they suit (people already holding a work status) -> /visa-sponsorship-jobs-japan
 - Moving to Japan for work: what the board shows for people applying from overseas (vidIQ: "moving to japan" about 32,600 searches a month, competition 31)
-- Hotel jobs in Japan for English speakers: Marriott and Hilton added 75 listings in one week (2026-12-13); most do not state a Japanese level, so say that -> /companies/
+- Hotel jobs in Japan for English speakers: Marriott and Hilton added 75 listings in one week (2026-12-13); most do not state a Japanese level, so say that -> /companies/ (hotels also led the new listings on 2026-12-14: Marriott 30, Hilton 13, The Peninsula Tokyo 10)
 - Which companies post their pay in Japan (posted pay only; Money Forward posts it on nearly every listing) -> /high-paying-jobs-japan
 - JLPT N2 jobs: what stated N2 and N1 listings look like (vidIQ: "jlpt n2" about 118,000 searches a month, competition 42)
 - Game testing and localization jobs in Japan in your own language (Keywords Studios, Side) -> /no-japanese-jobs-japan
@@ -83,3 +92,5 @@ Before choosing a topic or writing a title, use the vidIQ connector (find its to
 - `vidiq_keyword_research` (5 credits) on the 1 or 2 candidate topics: compare search volume and competition, and take the exact phrasing people search for.
 - `vidiq_youtube_search` (5 credits) when you need to see how crowded a topic is and how recent the rival videos are.
 Pick the topic with real search volume and the lowest competition that also has a confirmed fix, put the strongest keyword at the start of the title, and reuse the related keywords in the description and tags. Keep credit use to about 15 a run. If vidIQ is not available in the session, say so in the report and fall back to the Metricool data and web research.
+- Jobs in Japan that post their pay: only 21 of 247 new listings did on 2026-12-14 -> /high-paying-jobs-japan
+- Internships in Japan in English (11 new the week of 2026-12-14) -> /part-time-jobs-japan-english

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""English Jobs Japan long-form video maker (1920x1080, 30 fps).
+"""English Jobs Japan video maker: long-form (1920x1080) and, with "format": "vertical" in the spec, Shorts (1080x1920). 30 fps.
 
     python3 ejj_video.py SPEC.json            full render -> /home/claude/tts/ejj_<slug>/<slug>.mp4
     python3 ejj_video.py SPEC.json --stills   only a few preview frames (fast layout check)
@@ -21,6 +21,7 @@ VOICE, SPEED = "af_heart", 1.08       # default voice and speaking rate
 GAP, SCENE_GAP, TAIL = .12, .26, 1.8  # silence after a sentence, after a scene, and after the last line (seconds)
 MAX_STILL = 4.5                        # longest the picture may go without something new appearing (seconds)
 spec = json.load(open(sys.argv[1], encoding="utf-8")); STILLS = "--stills" in sys.argv
+VERT = spec.get("format") == "vertical"; W, H = (1080, 1920) if VERT else (1920, 1080)   # Shorts: 1080x1920, larger type, single column (stage.html body.v)
 slug = spec["slug"]; OUT = f"{TTS}/ejj_{slug}"; os.makedirs(OUT, exist_ok=True)
 
 # ---------- narration ----------
@@ -35,7 +36,7 @@ def say(t):
     f = f"{OUT}/tts_{hashlib.md5(f'{v}|{sp}|{t}'.encode()).hexdigest()[:12]}.npy"      # cache, so re-renders after a layout fix are quick
     if os.path.exists(f): return np.load(f)
     a, _ = K.create(t, voice=v, speed=sp, lang="en-us"); a = trim(a.astype(np.float32)); np.save(f, a); return a
-def chunks(text, n=54):
+def chunks(text, n=spec.get("cap_chars", 24 if VERT else 54)):
     """Caption text in pieces of up to n characters, breaking after punctuation when possible."""
     out, cur = [], ""
     for w in text.split():
@@ -121,7 +122,7 @@ print(f"audio: voice {20 * math.log10(rms(voice[act])):.1f} dB, music {20 * math
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--font-render-hinting=none"])
-    pg = br.new_page(viewport={"width": 1920, "height": 1080}); pg.goto((HERE / "ejj" / "stage.html").as_uri())
+    pg = br.new_page(viewport={"width": W, "height": H}); pg.goto((HERE / "ejj" / "stage.html").as_uri())
     pg.evaluate("([s,t])=>STAGE.load(s,t)", [spec, TL]); pg.wait_for_timeout(300)
     if STILLS:
         ts = sorted(set([.05, 1.2] + [round((s["t0"] + s["t1"]) / 2, 2) for s in scenes] + [round(s["t1"] - .7, 2) for s in scenes] + [TOTAL - .5]))

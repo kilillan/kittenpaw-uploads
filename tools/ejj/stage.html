@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- Stage for English Jobs Japan long-form videos (1920x1080). ejj_video.py loads this page, passes the spec and the
+<!-- Stage for English Jobs Japan videos: long-form (1920x1080) and vertical Shorts (1080x1920, spec "format":"vertical" adds body.v;
+     everything stays out of the bottom 380 px and the right 130 px, where the Shorts and TikTok buttons sit). ejj_video.py loads this page, passes the spec and the
      timeline, then calls STAGE.seek(t) for every frame and screenshots it. Everything on screen is a pure function of t,
      so renders are repeatable. Scene types: stat, bars, split, tiles, jobs, points, grid, tags, rank, cta. Add new types in SCENES below. -->
 <html><head><meta charset="utf-8"><style>
@@ -98,6 +99,34 @@ h2{font-weight:900;font-size:62px;line-height:1.12;margin:0 0 6px;letter-spacing
 #line .nm{position:absolute;top:38px;transform:translateX(-50%);font-weight:800;font-size:19px;color:var(--mute);white-space:nowrap}
 #line .nm.first{transform:none}#line .nm.last{transform:translateX(-100%)}#line .nm.p{color:var(--ink)}
 #train{position:absolute;top:1px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:var(--acc);border:7px solid #fff;box-shadow:0 0 0 3px var(--acc)}
+/* vertical Shorts (added 2026-12-14): 1080x1920, single column, larger type. Safe area: x 60 to 950, y 150 to 1540. */
+body.v{width:1080px;height:1920px}
+body.v #top{left:60px;right:130px;top:150px;height:70px}
+body.v #brand{font-size:34px;gap:12px}body.v #brand svg{width:44px;height:44px}
+body.v #url{font-size:30px;padding:10px 22px}
+body.v #main{left:60px;right:130px;top:250px;height:990px}
+body.v #cap{left:60px;right:130px;top:1262px;height:170px}
+body.v #capin{font-size:54px;padding:16px 30px;white-space:normal;text-align:center;line-height:1.22;max-width:890px}
+body.v #line{left:60px;right:130px;top:1462px}body.v #line .nm{display:none}
+body.v h2{font-size:68px}body.v .sub{font-size:34px;margin-bottom:30px;line-height:1.25}
+body.v .stat{flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+body.v .stat .num{font-size:380px;min-width:0;text-align:left}body.v .stat .lab{font-size:82px}body.v .chip{font-size:36px}
+body.v .rows,body.v .rows.few{gap:24px}body.v .row,body.v .rows.few .row{grid-template-columns:1fr;gap:8px;font-size:44px}
+body.v .row .lb{text-align:left}body.v .row .tr,body.v .rows.few .tr{height:64px}body.v .row .vl,body.v .rows.few .vl{font-size:52px}
+body.v .legend{grid-template-columns:1fr}
+body.v .tiles{grid-template-columns:1fr!important}
+body.v .tile{display:grid;grid-template-columns:250px 1fr;column-gap:34px;align-items:center;padding:36px 36px 40px}
+body.v .tile b{grid-row:1 / span 2;text-align:right;font-size:150px}body.v .tile b.tx{font-size:70px;white-space:normal}
+body.v .tile span{grid-column:2;margin-top:0;font-size:44px;align-self:end}body.v .tile b span{font-size:inherit}body.v .tile em{grid-column:2;font-size:31px;align-self:start}
+body.v .jobs{gap:22px}body.v .job{grid-template-columns:96px 1fr;gap:24px;padding:26px 30px}body.v .job .lt{width:96px;height:96px}
+body.v .job .tt{font-size:46px}body.v .job .co{font-size:32px}body.v .job .pay{grid-column:2;text-align:left;white-space:normal}body.v .job .pay:empty{display:none}body.v .pill{font-size:30px}
+body.v .pt{padding:34px}body.v .pt b{font-size:52px}body.v .pt span{font-size:36px}
+body.v .cta .big{font-size:82px;white-space:nowrap}body.v .cta .why{font-size:50px;line-height:1.2}body.v .cta .ck{flex-direction:column;align-items:center;gap:16px}
+body.v .cta .dn{font-size:44px}body.v .cta .ask{font-size:50px;line-height:1.2}
+body.v .gridw{grid-template-columns:1fr;gap:30px}body.v .cells{width:500px;height:500px;margin:0 auto}body.v .gl{grid-template-columns:200px 1fr}
+body.v .tag{font-size:44px;padding:18px 30px}
+body.v .rank{grid-auto-flow:row;grid-template-columns:1fr;grid-template-rows:none!important;gap:24px}body.v .rk{padding:28px 34px 28px 24px}body.v .rk .nm2{font-size:52px}body.v .rk em{font-size:31px}body.v .rk .ct{font-size:100px}
+.cta .path{font-weight:900;font-size:44px;margin-top:10px}
 </style></head><body>
 <svg id="bgl" width="1920" height="1080"></svg>
 <div id="top"><div id="brand"><svg width="50" height="50" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="var(--acc)" stroke-width="5"/><circle cx="13" cy="13" r="3" fill="var(--acc)"/></svg><span>English Jobs Japan</span></div><div id="url">englishjobsjapan.com</div></div>
@@ -120,16 +149,17 @@ const SCENES={
  grid:s=>{let cells="",k=0;s.groups.forEach((g,gi)=>{for(let j=0;j<g.cells;j++,k++)cells+=`<i class="rv" data-i="${gi+2}" data-k="cell" data-c="${g.color}" data-d="${(j%10)*.012}"></i>`});return `<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="gridw"><div class="cells rv" data-i="1">${cells}</div><div class="glist">${s.groups.map((g,gi)=>R(gi+2,`<b style="color:${g.color}">${esc(g.value)}</b><div><span>${esc(g.label)}</span><em>${esc(g.note||"")}</em></div>`,"gl card","slide")).join("")}</div></div>`},
  tags:s=>`<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="tags">${s.tags.map((t,i)=>R(i+1,esc(t),"tag","fade",`style="border-left-color:${LC[(i*3+(s.shift||0))%LC.length]}"`)).join("")}</div>`,
  rank:s=>{const mx=s.max||Math.max(...s.items.map(r=>r.value)),rows=s.rows||Math.ceil(s.items.length/2);return `<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="rank" style="grid-template-rows:repeat(${rows},1fr)">${s.items.map((r,i)=>{const c=r.color||LC[(i+(s.shift||0))%LC.length];return R(r.at||i+1,`<div class="no" style="background:${c}">${esc(r.rank||((s.start||1)+i))}</div><div><div class="nm2">${esc(r.name)}</div>${r.note?`<em>${esc(r.note)}</em>`:""}<div class="trk"><i class="rv" data-i="${r.at||i+1}" data-k="bar" data-w="${r.value/mx*100}" data-dur="0.5" style="background:${c}"></i></div></div><div class="ct" style="color:${c}">${esc(r.value)}</div>`,"rk card","slide")}).join("")}</div>`},
- cta:s=>`<div class="cta">${R(1,esc(s.url),"big")}${R(1,esc(s.why),"why")}<div class="ck">${(s.checks||[]).map((c,i)=>R(i+2,"✓ "+esc(c),"chip")).join("")}</div>${R((s.checks||[]).length+2,esc(s.button||"Link in the description"),"dn")}${s.ask?R((s.checks||[]).length+3,esc(s.ask),"ask"):""}</div>`
+ cta:s=>`<div class="cta">${R(1,esc(s.url),"big")}${s.path?R(1,esc(s.path),"path"):""}${R(1,esc(s.why),"why")}<div class="ck">${(s.checks||[]).map((c,i)=>R(i+2,"✓ "+esc(c),"chip")).join("")}</div>${R((s.checks||[]).length+2,esc(s.button||"Link in the description"),"dn")}${s.ask?R((s.checks||[]).length+3,esc(s.ask),"ask"):""}</div>`
 };
 let SPEC,TL,els=[];
 window.STAGE={
  load(spec,tl){SPEC=spec;TL=tl;document.documentElement.style.setProperty("--acc",spec.accent||"#128387");if(spec.accent2)document.documentElement.style.setProperty("--acc2",spec.accent2);
   if(spec.mode==="dark")document.body.classList.add("dark");
+  const V=spec.format==="vertical",SW=V?1080:1920,SH=V?1920:1080,kx=SW/1920;if(V)document.body.classList.add("v");const sv=document.getElementById("bgl");sv.setAttribute("width",SW);sv.setAttribute("height",SH);
   for(const [k,v] of Object.entries(spec.vars||{}))document.body.style.setProperty(k,v);   /* optional palette override, e.g. {"--bg":"#15162b"} */
   // faint route lines behind everything, different per video (seeded by the slug)
   let h=0;for(const ch of spec.slug)h=(h*31+ch.charCodeAt(0))>>>0;const rnd=()=>(h=(h*1664525+1013904223)>>>0)/4294967296;
-  let g="";for(let i=0;i<4;i++){const y=140+rnd()*760,y2=y+(rnd()-.5)*380,x1=300+rnd()*500,x2=x1+300+rnd()*500,c=LC[Math.floor(rnd()*LC.length)];g+=`<path d="M-20 ${y} H${x1} L${x1+Math.abs(y2-y)} ${y2} H${x2} H1940" stroke="${c}" stroke-width="10" fill="none" stroke-linejoin="round" opacity=".22"/>`}
+  let g="";for(let i=0;i<4;i++){const y=140+rnd()*(SH-320),y2=y+(rnd()-.5)*380,x1=(300+rnd()*500)*kx,x2=x1+(300+rnd()*500)*kx,c=LC[Math.floor(rnd()*LC.length)];g+=`<path d="M-20 ${y} H${x1} L${x1+Math.abs(y2-y)} ${y2} H${x2} H${SW+20}" stroke="${c}" stroke-width="10" fill="none" stroke-linejoin="round" opacity=".22"/>`}
   document.getElementById("bgl").innerHTML=g;
   const main=document.getElementById("main");main.innerHTML=spec.scenes.map((s,i)=>`<div class="scene" id="sc${i}" style="opacity:0">${SCENES[s.type](s)}</div>`).join("");
   const line=document.getElementById("line");tl.scenes.forEach((sc,i)=>{const x=sc.t0/tl.total*100;line.insertAdjacentHTML("beforeend",`<div class="st" data-s="${i}" style="left:${x}%"></div><div class="nm ${i==0?"first":""}" data-s="${i}" style="left:${x}%">${esc(spec.scenes[i].chapter||"")}</div>`)});
@@ -158,7 +188,7 @@ window.STAGE={
     ws.forEach((w,i)=>{if(acc/tot<=f)cur=i;acc+=w.length+1});if(t>=c.t1)cur=ws.length;
     html=ws.map((w,i)=>`<span class="${i<cur?"s":i===cur?"c":""}">${esc(w)}</span>`).join(" ");ck=TL.beats.indexOf(b)+":"+b.chunks.indexOf(c)+":"+cur}}
   if(cap.dataset.k!==ck){cap.innerHTML=html;cap.dataset.k=ck;cap.style.visibility=html?"visible":"hidden"}key.push(ck);
-  const f=cl(t/TL.total),px=Math.round(f*1760);document.querySelector("#line .dn").style.width=px+"px";document.getElementById("train").style.left=px+"px";key.push(px);
+  const f=cl(t/TL.total),px=Math.round(f*document.getElementById("line").clientWidth);document.querySelector("#line .dn").style.width=px+"px";document.getElementById("train").style.left=px+"px";key.push(px);
   document.querySelectorAll("#line [data-s]").forEach(e=>e.classList.toggle("p",TL.scenes[+e.dataset.s].t0<=t));
   return key.join("|")}
 };

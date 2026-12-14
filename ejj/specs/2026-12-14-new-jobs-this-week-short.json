@@ -1,0 +1,291 @@
+{
+ "slug": "new-jobs-week-dec14-short",
+ "format": "vertical",
+ "title": "New Jobs in Japan This Week: 247 English-Speaking Listings #shorts",
+ "accent": "#ff4f7b",
+ "accent2": "#ffc53d",
+ "mode": "dark",
+ "vars": {
+  "--bg": "#1b1130",
+  "--card": "#2a1b47",
+  "--ink": "#f7f2ff",
+  "--mute": "#bbaad8",
+  "--bd": "#45305f",
+  "--soft": "#352356",
+  "--capbg": "#ffffff",
+  "--capfg": "#1b1130",
+  "--capdim": "#8d82a3"
+ },
+ "tail": 2.2,
+ "scenes": [
+  {
+   "type": "stat",
+   "chapter": "247",
+   "number": 247,
+   "label": "new English-speaking jobs in Japan this week",
+   "chips": [
+    "Not teaching",
+    "116 companies",
+    "Data: 14 Dec 2026"
+   ],
+   "beats": [
+    {
+     "say": "Two hundred forty seven new English-speaking jobs in Japan this week.",
+     "cap": "247 new English-speaking jobs in Japan this week.",
+     "show": 2
+    },
+    {
+     "say": "From one hundred sixteen companies.",
+     "cap": "From 116 companies.",
+     "show": 4
+    }
+   ]
+  },
+  {
+   "type": "rank",
+   "chapter": "Hotels",
+   "title": "Who posted the most",
+   "sub": "New listings, 8 to 14 Dec 2026",
+   "max": 30,
+   "items": [
+    {
+     "name": "Marriott",
+     "value": 30,
+     "color": "#ff4f7b",
+     "note": "Hotels across Japan"
+    },
+    {
+     "name": "Hilton",
+     "value": 13,
+     "color": "#8f6bff",
+     "note": "Hotels across Japan"
+    },
+    {
+     "name": "The Peninsula Tokyo",
+     "value": 10,
+     "color": "#2bb5a0",
+     "note": "One hotel in Tokyo"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Hotels lead. Marriott posted thirty.",
+     "cap": "Hotels lead. Marriott posted 30.",
+     "show": 1
+    },
+    {
+     "say": "Hilton, thirteen.",
+     "cap": "Hilton, 13.",
+     "show": 2
+    },
+    {
+     "say": "The Peninsula Tokyo, ten.",
+     "cap": "The Peninsula Tokyo, 10.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "chapter": "Types",
+   "title": "New jobs by type",
+   "sub": "Not shown: 78 in finance, legal and other roles",
+   "rows": [
+    {
+     "label": "Technical",
+     "value": 56,
+     "color": "#4aa3ff"
+    },
+    {
+     "label": "Operations",
+     "value": 40,
+     "color": "#e8963a"
+    },
+    {
+     "label": "Sales",
+     "value": 27,
+     "color": "#ff4f7b"
+    },
+    {
+     "label": "Marketing",
+     "value": 18,
+     "color": "#8f6bff"
+    },
+    {
+     "label": "Support",
+     "value": 14,
+     "color": "#2bb5a0"
+    }
+   ],
+   "beats": [
+    {
+     "say": "By type, tech is biggest. Fifty six new roles.",
+     "cap": "By type, tech is biggest. 56 new roles.",
+     "show": 1
+    },
+    {
+     "say": "Operations, forty.",
+     "cap": "Operations, 40.",
+     "show": 2
+    },
+    {
+     "say": "Sales, twenty seven.",
+     "cap": "Sales, 27.",
+     "show": 5
+    }
+   ]
+  },
+  {
+   "type": "tiles",
+   "chapter": "Catch",
+   "title": "The fine print",
+   "sub": "Out of all 247 new listings",
+   "cols": 1,
+   "tiles": [
+    {
+     "value": 4,
+     "label": "say they sponsor a visa",
+     "note": "240 don't say either way"
+    },
+    {
+     "value": 21,
+     "label": "post their pay",
+     "note": "The rest don't show a number"
+    },
+    {
+     "value": 22,
+     "label": "look open with no Japanese",
+     "note": "2 say so. 20 are our estimate."
+    }
+   ],
+   "beats": [
+    {
+     "say": "The catch? Only four say they sponsor a visa.",
+     "cap": "The catch? Only 4 say they sponsor a visa.",
+     "show": 1
+    },
+    {
+     "say": "Twenty one post their pay.",
+     "cap": "21 post their pay.",
+     "show": 2
+    },
+    {
+     "say": "Twenty two look open with no Japanese. Mostly our estimate.",
+     "cap": "22 look open with no Japanese. Mostly our estimate.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "jobs",
+   "chapter": "Open",
+   "title": "Three open today",
+   "sub": "What each listing itself says",
+   "jobs": [
+    {
+     "title": "Game Localization Testers, French and German",
+     "company": "Keywords Studios",
+     "where": "Tokyo",
+     "pay": "¥1,300 an hour, posted",
+     "pills": [
+      [
+       "Japanese not required",
+       "g"
+      ],
+      [
+       "Must live in Tokyo already"
+      ]
+     ]
+    },
+    {
+     "title": "Concierge",
+     "company": "The Peninsula Tokyo",
+     "where": "Tokyo",
+     "pay": "",
+     "pills": [
+      [
+       "Japanese an advantage",
+       "t"
+      ]
+     ]
+    },
+    {
+     "title": "AI Data Scientist",
+     "company": "LegalOn Technologies",
+     "where": "Japan, remote",
+     "pay": "",
+     "pills": [
+      [
+       "Visa support stated",
+       "g"
+      ]
+     ]
+    }
+   ],
+   "beats": [
+    {
+     "say": "Open today: game testers in French and German.",
+     "show": 1
+    },
+    {
+     "say": "No Japanese required.",
+     "show": 1,
+     "hl": 1
+    },
+    {
+     "say": "The Peninsula Tokyo wants a concierge.",
+     "show": 2
+    },
+    {
+     "say": "LegalOn wants an A I data scientist.",
+     "cap": "LegalOn wants an AI data scientist.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "chapter": "Fast",
+   "title": "One warning",
+   "sub": "",
+   "points": [
+    {
+     "icon": "!",
+     "head": "Listings close fast",
+     "text": "Check it's still open before you apply",
+     "warn": true
+    }
+   ],
+   "beats": [
+    {
+     "say": "Listings close fast. Check before you apply.",
+     "show": 1
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chapter": "All 247",
+   "url": "englishjobsjapan.com",
+   "path": "/new-jobs-japan-this-week",
+   "why": "All 247 new jobs. Free, no sign-up.",
+   "checks": [
+    "Filter by Japanese level",
+    "Filter by visa sponsorship"
+   ],
+   "button": "Type it in your browser",
+   "ask": "Which one would you apply for?",
+   "beats": [
+    {
+     "say": "See all two hundred forty seven at English Jobs Japan dot com.",
+     "cap": "See all 247 at englishjobsjapan.com",
+     "show": 4
+    },
+    {
+     "say": "Which one would you apply for?",
+     "show": 5
+    }
+   ]
+  }
+ ]
+}
