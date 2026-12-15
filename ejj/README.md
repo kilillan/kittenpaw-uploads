@@ -69,6 +69,7 @@ The jp field is noisy on some "conv stated" rows (the quote does not always say 
 2. 2026-12-12 - Japan Work Visa Jobs: 26 Listings That Say They Sponsor - spec 2026-12-12-visa-sponsorship.json - dark navy mode (spec "vars"), mint with gold and coral, scenes: stat, grid (new), points, bars, tags (new), bars, tiles, jobs, points, bars, split, points, tiles, cta with on-screen question - link /visa-sponsorship-jobs-japan?ref=yt-visa-dec - vidIQ keyword "japan work visa" (about 25,900 searches a month, competition 16)
 3. 2026-12-13 - Japan Jobs: 12 Companies With the Most English Listings - spec 2026-12-13-top-companies.json - light cream paper mode (spec "vars"), indigo with vermilion, scenes: stat, rank (new leaderboard), rank, split, tiles, points, bars, bars, bars, tiles, bars, jobs, points, cta - link /companies/?ref=yt-companies-dec - vidIQ keyword "japan jobs" (about 43,500 searches a month, competition 31)
 4. 2026-12-14 - New Jobs in Japan This Week: 247 English-Speaking Listings #shorts - Short (vertical 1080x1920, 46 seconds, 114 words) - spec 2026-12-14-new-jobs-this-week-short.json - dark aubergine mode (spec "vars"), coral pink with marigold, violet and teal, scenes: stat, rank (single column), bars, tiles, jobs, points (one warning), cta with path line and on-screen question - on screen: englishjobsjapan.com/new-jobs-japan-this-week - vidIQ out of credits this run, title phrase from earlier research ("japan jobs")
+5. 2026-12-15 - Game Tester Jobs in Japan: 28 Open, 22 Need No Japanese #shorts - Short (vertical 1080x1920, 38 seconds, 99 words) - spec 2026-12-15-game-tester-jobs-short.json - light pea-green "handheld" mode (spec "vars"), deep green with marigold, magenta and blue, scenes: stat, tags (16 languages), rank (single column), tiles (posted pay, place), points (visa catch, close fast), cta with path line and on-screen question - on screen: englishjobsjapan.com/no-japanese-jobs-japan - count = category G listings whose title says tester (28; 22 jp none stated, 20 v no, 21 post hourly pay) - vidIQ had 0 credits and no linked channel this run (credits reset 2026-12-23), topic picked from board clicks (Keywords Studios testers were the third most clicked job) and site searches
 
 ## Topic ideas (pick by data, see the task prompt)
 - Leaving ALT or eikaiwa: jobs you can actually move into (entry-level, jp none or conv) -> the paths pages
@@ -84,7 +85,7 @@ The jp field is noisy on some "conv stated" rows (the quote does not always say 
 - Hotel jobs in Japan for English speakers: Marriott and Hilton added 75 listings in one week (2026-12-13); most do not state a Japanese level, so say that -> /companies/ (hotels also led the new listings on 2026-12-14: Marriott 30, Hilton 13, The Peninsula Tokyo 10)
 - Which companies post their pay in Japan (posted pay only; Money Forward posts it on nearly every listing) -> /high-paying-jobs-japan
 - JLPT N2 jobs: what stated N2 and N1 listings look like (vidIQ: "jlpt n2" about 118,000 searches a month, competition 42)
-- Game testing and localization jobs in Japan in your own language (Keywords Studios, Side) -> /no-japanese-jobs-japan
+- Game testing and localization jobs in Japan in your own language (Keywords Studios, Side) -> /no-japanese-jobs-japan (done 2026-12-15 as a Short; not again before 2027-01-14)
 
 ## Keyword research with vidIQ (required before every video, Sam's rule from 2026-12-12)
 Before choosing a topic or writing a title, use the vidIQ connector (find its tools with ToolSearch, query "vidiq"):
@@ -94,3 +95,4 @@ Before choosing a topic or writing a title, use the vidIQ connector (find its to
 Pick the topic with real search volume and the lowest competition that also has a confirmed fix, put the strongest keyword at the start of the title, and reuse the related keywords in the description and tags. Keep credit use to about 15 a run. If vidIQ is not available in the session, say so in the report and fall back to the Metricool data and web research.
 - Jobs in Japan that post their pay: only 21 of 247 new listings did on 2026-12-14 -> /high-paying-jobs-japan
 - Internships in Japan in English (11 new the week of 2026-12-14) -> /part-time-jobs-japan-english
+- Site searches worth a Short (api/click top_searches, 2026-12-15): security, hotel, driver, Fukuoka, data analyst

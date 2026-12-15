@@ -1,0 +1,229 @@
+{
+ "slug": "game-tester-jobs-dec15-short",
+ "format": "vertical",
+ "title": "Game Tester Jobs in Japan: 28 Open, 22 Need No Japanese #shorts",
+ "accent": "#2e7d32",
+ "accent2": "#e8a100",
+ "mode": "light",
+ "vars": {
+  "--bg": "#dfecc9",
+  "--card": "#f6faea",
+  "--ink": "#1d3120",
+  "--mute": "#55704f",
+  "--bd": "#bfd3a3",
+  "--soft": "#ebf3d9",
+  "--capbg": "#1d3120",
+  "--capfg": "#f6faea",
+  "--capdim": "#8fa88a"
+ },
+ "tail": 2.6,
+ "scenes": [
+  {
+   "type": "stat",
+   "chapter": "28",
+   "number": 28,
+   "label": "game tester jobs open in Japan right now",
+   "chips": [
+    "22 say no Japanese needed",
+    "Not teaching",
+    "Data: 15 Dec 2026"
+   ],
+   "beats": [
+    {
+     "say": "Twenty eight game tester jobs are open in Japan right now.",
+     "cap": "28 game tester jobs are open in Japan right now.",
+     "show": 1
+    },
+    {
+     "say": "Twenty two say Japanese is not required.",
+     "cap": "22 say Japanese is not required.",
+     "show": 4
+    }
+   ]
+  },
+  {
+   "type": "tags",
+   "chapter": "Languages",
+   "title": "They hire by language",
+   "sub": "16 languages across the 28 listings",
+   "shift": 4,
+   "tags": [
+    "English",
+    "French",
+    "German",
+    "Korean",
+    "Spanish",
+    "Italian",
+    "Portuguese",
+    "Chinese",
+    "Japanese",
+    "Arabic",
+    "Thai",
+    "Indonesian",
+    "Polish",
+    "Russian",
+    "Norwegian",
+    "Turkish"
+   ],
+   "beats": [
+    {
+     "say": "They want native speakers. Sixteen languages.",
+     "cap": "They want native speakers. 16 languages.",
+     "show": 2
+    },
+    {
+     "say": "English, French, German, Korean.",
+     "show": 4
+    },
+    {
+     "say": "Spanish, Arabic, Thai.",
+     "show": 12
+    },
+    {
+     "say": "Even Norwegian and Turkish.",
+     "show": 16
+    }
+   ]
+  },
+  {
+   "type": "rank",
+   "chapter": "Who",
+   "title": "Who is hiring",
+   "sub": "Tester listings per company",
+   "max": 17,
+   "items": [
+    {
+     "name": "Keywords Studios",
+     "value": 17,
+     "color": "#2e7d32",
+     "note": "Suginami, Tokyo"
+    },
+    {
+     "name": "Side",
+     "value": 5,
+     "color": "#c2185b",
+     "note": "Shinjuku, Tokyo"
+    },
+    {
+     "name": "Digital Hearts",
+     "value": 2,
+     "color": "#1565c0",
+     "note": "Osaka and Tokyo"
+    },
+    {
+     "name": "SEGA",
+     "value": 2,
+     "color": "#e8a100",
+     "note": "Hokkaido, needs Japanese"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Keywords Studios has seventeen.",
+     "cap": "Keywords Studios has 17.",
+     "show": 1
+    },
+    {
+     "say": "Side, five.",
+     "cap": "Side, 5.",
+     "show": 2
+    },
+    {
+     "say": "Digital Hearts and Sega, two each.",
+     "cap": "Digital Hearts and SEGA, 2 each.",
+     "show": 4
+    }
+   ]
+  },
+  {
+   "type": "tiles",
+   "chapter": "Pay",
+   "title": "Pay and place",
+   "sub": "What the listings themselves post",
+   "cols": 1,
+   "tiles": [
+    {
+     "text": "¥1,250 to ¥1,500",
+     "label": "an hour, as posted",
+     "note": "21 of 28 post an hourly rate"
+    },
+    {
+     "value": 23,
+     "label": "are in Tokyo",
+     "note": "2 in Osaka, 2 in Hokkaido"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Posted pay? About thirteen hundred yen an hour.",
+     "cap": "Posted pay? About ¥1,300 an hour.",
+     "show": 1
+    },
+    {
+     "say": "Twenty three are in Tokyo. Two in Osaka.",
+     "cap": "23 are in Tokyo. 2 in Osaka.",
+     "show": 2
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "chapter": "Catch",
+   "title": "Read this first",
+   "sub": "",
+   "points": [
+    {
+     "icon": "!",
+     "head": "20 say no visa sponsorship",
+     "text": "You must already be allowed to work in Japan",
+     "warn": true
+    },
+    {
+     "icon": "⏱",
+     "head": "Listings close fast",
+     "text": "Check it's still open before you apply"
+    }
+   ],
+   "beats": [
+    {
+     "say": "The catch? Twenty say no visa sponsorship.",
+     "cap": "The catch? 20 say no visa sponsorship.",
+     "show": 1
+    },
+    {
+     "say": "You need the right to work here already.",
+     "show": 1,
+     "hl": 1
+    },
+    {
+     "say": "And these close fast.",
+     "show": 2
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chapter": "All 28",
+   "url": "englishjobsjapan.com",
+   "path": "/no-japanese-jobs-japan",
+   "why": "Every tester job, checked daily. Free, no sign-up.",
+   "checks": [
+    "Filter by Japanese level",
+    "Filter by visa sponsorship"
+   ],
+   "button": "Type it in your browser",
+   "ask": "Would you test games for a living?",
+   "beats": [
+    {
+     "say": "The full list is at English Jobs Japan dot com.",
+     "cap": "The full list is at englishjobsjapan.com",
+     "show": 4
+    },
+    {
+     "say": "Would you test games for a living?",
+     "show": 5
+    }
+   ]
+  }
+ ]
+}
