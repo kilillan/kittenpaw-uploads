@@ -1,0 +1,281 @@
+{
+ "slug": "hotel-jobs-dec16-short",
+ "format": "vertical",
+ "title": "Hotel Jobs in Japan: 204 Open, 43 OK With Basic Japanese #shorts",
+ "accent": "#d96a2b",
+ "accent2": "#f2c14e",
+ "mode": "dark",
+ "vars": {
+  "--bg": "#1f1611",
+  "--card": "#2e221a",
+  "--ink": "#fbf3e4",
+  "--mute": "#cdbba0",
+  "--bd": "#4d3a2c",
+  "--soft": "#3a2b20",
+  "--capbg": "#fbf3e4",
+  "--capfg": "#1f1611",
+  "--capdim": "#9a8973"
+ },
+ "tail": 2.6,
+ "data_note": "board.json updated 2026-12-16. Hotel jobs = all listings from 17 hotel and resort employers (Hilton 60, Marriott 45 + Marriott International 1, HTM Niseko 23, The Peninsula Tokyo 20, Hakuba Hotel Group 17, AccorHotel 11, Sansui Niseko 6, Rosewood 5, Setsu Niseko 4, Rusutsu Resort 4, Hotel101-Niseko 3, Mercure Niseko 1, Nikko Style Niseko 1, Chatrium Niseko 1, Four Seasons 1, Bvlgari 1) = 204. jsrc est 124 (no level stated in the posting; site estimate n1 or n2 for 119 of them). jsrc stated: n1 or n2 37, conv 31, none 12 (conv + none = 43; 22 in Niseko and Rusutsu, 12 in Hakuba, 8 in Tokyo, 1 in Hyogo). isNew 62. v: ns 194, yes 6, no 4.",
+ "scenes": [
+  {
+   "type": "stat",
+   "chapter": "204",
+   "number": 204,
+   "label": "hotel jobs in Japan on our board today",
+   "chips": [
+    "62 new this week",
+    "17 hotel employers",
+    "Data: 16 Dec 2026"
+   ],
+   "beats": [
+    {
+     "say": "Two hundred four hotel jobs in Japan are on our board today.",
+     "cap": "204 hotel jobs in Japan are on our board today.",
+     "show": 1
+    },
+    {
+     "say": "Sixty two are new this week.",
+     "cap": "62 are new this week.",
+     "show": 4
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "chapter": "Who",
+   "title": "Who is hiring",
+   "sub": "Open listings per employer",
+   "rows": [
+    {
+     "label": "Hilton",
+     "value": 60,
+     "color": "#d96a2b"
+    },
+    {
+     "label": "Marriott",
+     "value": 46,
+     "color": "#f2c14e"
+    },
+    {
+     "label": "HTM Niseko (ski resort)",
+     "value": 23,
+     "color": "#6fb7e8"
+    },
+    {
+     "label": "The Peninsula Tokyo",
+     "value": 20,
+     "color": "#e0607e"
+    },
+    {
+     "label": "Hakuba Hotel Group",
+     "value": 17,
+     "color": "#3fb489"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Hilton lists sixty.",
+     "cap": "Hilton lists 60.",
+     "show": 1
+    },
+    {
+     "say": "Marriott, forty six.",
+     "cap": "Marriott, 46.",
+     "show": 2
+    },
+    {
+     "say": "Then ski resorts, and The Peninsula Tokyo.",
+     "show": 5
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "chapter": "Japanese",
+   "title": "Do you need Japanese?",
+   "sub": "All 204 listings, as 100 squares",
+   "groups": [
+    {
+     "cells": 61,
+     "value": 124,
+     "label": "don't state a level",
+     "note": "Our estimate: most need fluent Japanese",
+     "color": "#9a8973"
+    },
+    {
+     "cells": 18,
+     "value": 37,
+     "label": "ask for fluent Japanese",
+     "note": "Stated in the posting",
+     "color": "#e0607e"
+    },
+    {
+     "cells": 21,
+     "value": 43,
+     "label": "say basic or none is OK",
+     "note": "Stated in the posting",
+     "color": "#3fb489"
+    }
+   ],
+   "beats": [
+    {
+     "say": "The catch? One hundred twenty four don't state a Japanese level.",
+     "cap": "The catch? 124 don't state a Japanese level.",
+     "show": 2
+    },
+    {
+     "say": "We estimate most need fluent Japanese.",
+     "show": 2,
+     "hl": 2
+    },
+    {
+     "say": "Thirty seven ask for it outright.",
+     "cap": "37 ask for it outright.",
+     "show": 3
+    },
+    {
+     "say": "Only forty three say basic Japanese, or none, is fine.",
+     "cap": "Only 43 say basic Japanese, or none, is fine.",
+     "show": 4
+    }
+   ]
+  },
+  {
+   "type": "tiles",
+   "chapter": "Where",
+   "title": "Where those 43 are",
+   "sub": "Mostly on the snow",
+   "cols": 1,
+   "tiles": [
+    {
+     "value": 34,
+     "label": "at ski resorts",
+     "note": "Niseko, Rusutsu and Hakuba"
+    },
+    {
+     "value": 8,
+     "label": "in Tokyo hotels",
+     "note": "1 more in Hyogo"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Thirty four of them are at ski resorts.",
+     "cap": "34 of them are at ski resorts.",
+     "show": 2
+    }
+   ]
+  },
+  {
+   "type": "jobs",
+   "chapter": "Open",
+   "title": "Two open today",
+   "sub": "What each listing itself says",
+   "jobs": [
+    {
+     "title": "Tickets and Trail Staff, winter season",
+     "company": "Rusutsu Resort",
+     "where": "Hokkaido",
+     "pay": "¥1,300 an hour, posted",
+     "pills": [
+      [
+       "English required",
+       "g"
+      ],
+      [
+       "Japanese a plus"
+      ]
+     ]
+    },
+    {
+     "title": "Housekeeper, full-time",
+     "company": "HTM Niseko",
+     "where": "Hokkaido",
+     "pay": "¥4.4M to ¥4.9M a year, posted",
+     "pills": [
+      [
+       "Basic English or Japanese",
+       "g"
+      ],
+      [
+       "No visa sponsorship"
+      ]
+     ]
+    }
+   ],
+   "beats": [
+    {
+     "say": "Open today: tickets and trail staff at Rusutsu Resort.",
+     "show": 1
+    },
+    {
+     "say": "English required. Thirteen hundred yen an hour, posted.",
+     "cap": "English required. ¥1,300 an hour, posted.",
+     "show": 1,
+     "hl": 1
+    },
+    {
+     "say": "A Niseko housekeeper role posts four point four million yen.",
+     "cap": "A Niseko housekeeper role posts ¥4.4M a year.",
+     "show": 2
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "chapter": "Visa",
+   "title": "Before you apply",
+   "sub": "",
+   "points": [
+    {
+     "icon": "!",
+     "head": "194 don't mention visas",
+     "text": "Only 6 say they sponsor. Ask before you apply.",
+     "warn": true
+    },
+    {
+     "icon": "⏱",
+     "head": "Listings close fast",
+     "text": "Winter roles go first"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Visas? One hundred ninety four don't mention them.",
+     "cap": "Visas? 194 don't mention them.",
+     "show": 1
+    },
+    {
+     "say": "And listings close fast.",
+     "show": 2
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chapter": "All 204",
+   "url": "englishjobsjapan.com",
+   "path": "/companies",
+   "why": "Every hotel's open jobs, checked daily. Free, no sign-up.",
+   "checks": [
+    "Search by hotel name",
+    "Japanese level on every job"
+   ],
+   "button": "Type it in your browser",
+   "ask": "Would you work a ski season in Japan?",
+   "beats": [
+    {
+     "say": "See every hotel at English Jobs Japan dot com.",
+     "cap": "See every hotel at englishjobsjapan.com",
+     "show": 4
+    },
+    {
+     "say": "Would you work a ski season in Japan?",
+     "show": 5
+    }
+   ]
+  }
+ ]
+}
