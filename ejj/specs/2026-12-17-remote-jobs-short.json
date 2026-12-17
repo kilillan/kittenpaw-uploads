@@ -1,0 +1,266 @@
+{
+ "slug": "remote-jobs-dec17-short",
+ "format": "vertical",
+ "title": "Remote Jobs in Japan: 71 Open, Only 6 Say No Japanese #shorts",
+ "accent": "#2456e6",
+ "accent2": "#f07a1a",
+ "mode": "light",
+ "vars": {
+  "--bg": "#eef4fb",
+  "--card": "#ffffff",
+  "--ink": "#14233b",
+  "--mute": "#5a6b85",
+  "--bd": "#cfdcec",
+  "--soft": "#e1ebf7",
+  "--capbg": "#14233b",
+  "--capfg": "#ffffff",
+  "--capdim": "#8fa0b8"
+ },
+ "tail": 2.8,
+ "data_note": "board.json updated 2026-12-17 (2875 listings). Remote = wa remote AND the location text says remote = 71, the same set as englishjobsjapan.com/remote-jobs-japan (wa remote alone = 130, the rest are hybrid-style listings whose location is an office). 37 companies, isNew 24. Categories: T 27, S 13, M 8, O 6, F 6, P 5, C 3, D 1, G 1, R 1. Japanese: stated n1 27 + stated n2 8 = 35; no level stated (est n1 22, est conv 2) = 24; stated none 6; est none 6. Visa: ns 58, no 10, yes 3. Examples: TSMG Team Coordinator (jp none stated, chk 2026-12-17, quote 'Knowledge of the local language is preferred but not mandatory', part-time, pay is an estimate so not shown) and GitLab Business Development Representative, Japan (n2 stated, 'Native or business-level fluency in Japanese', 'Must be based in Japan, and have full working rights in Japan', chk 2026-12-17). Location text names Japan or a Japanese city in English on 63 of 71 (6 more give a Japanese address, 2 just say Remote).",
+ "scenes": [
+  {
+   "type": "stat",
+   "chapter": "71",
+   "number": 71,
+   "label": "remote jobs in Japan on our board today",
+   "chips": [
+    "37 companies",
+    "24 new this week",
+    "Data: 17 Dec 2026"
+   ],
+   "beats": [
+    {
+     "say": "Seventy one remote jobs in Japan are on our board today.",
+     "cap": "71 remote jobs in Japan are on our board today.",
+     "show": 1
+    },
+    {
+     "say": "From thirty seven companies.",
+     "cap": "From 37 companies.",
+     "show": 4
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "chapter": "Work",
+   "title": "What kind of work",
+   "sub": "Remote listings by field",
+   "rows": [
+    {
+     "label": "Tech",
+     "value": 27,
+     "color": "#2456e6"
+    },
+    {
+     "label": "Sales",
+     "value": 13,
+     "color": "#f07a1a"
+    },
+    {
+     "label": "Marketing",
+     "value": 8,
+     "color": "#12a594"
+    },
+    {
+     "label": "Operations",
+     "value": 6,
+     "color": "#7a5cf0"
+    },
+    {
+     "label": "Support",
+     "value": 5,
+     "color": "#e2557a"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Tech leads with twenty seven.",
+     "cap": "Tech leads with 27.",
+     "show": 1
+    },
+    {
+     "say": "Sales, thirteen. Marketing, eight.",
+     "cap": "Sales, 13. Marketing, 8.",
+     "show": 3
+    },
+    {
+     "say": "Then operations and support.",
+     "show": 5
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "chapter": "Japanese",
+   "title": "Do you need Japanese?",
+   "sub": "All 71 remote listings",
+   "parts": [
+    {
+     "value": 35,
+     "label": "ask for business or fluent Japanese",
+     "note": "Stated in the posting",
+     "color": "#e2557a"
+    },
+    {
+     "value": 24,
+     "label": "don't state a level",
+     "note": "Our estimate: most need fluent Japanese",
+     "color": "#9aa8bc"
+    },
+    {
+     "value": 6,
+     "label": "say no Japanese needed",
+     "note": "Stated in the posting",
+     "color": "#12a594"
+    },
+    {
+     "value": 6,
+     "label": "more, by our estimate",
+     "note": "Likely none, but not stated",
+     "color": "#8fd6cc"
+    }
+   ],
+   "beats": [
+    {
+     "say": "The catch? Thirty five ask for business Japanese.",
+     "cap": "The catch? 35 ask for business Japanese.",
+     "show": 1
+    },
+    {
+     "say": "Twenty four don't state a level.",
+     "cap": "24 don't state a level.",
+     "show": 2
+    },
+    {
+     "say": "Only six say no Japanese is needed.",
+     "cap": "Only 6 say no Japanese is needed.",
+     "show": 3
+    },
+    {
+     "say": "We estimate six more.",
+     "cap": "We estimate 6 more.",
+     "show": 4
+    }
+   ]
+  },
+  {
+   "type": "jobs",
+   "chapter": "Open",
+   "title": "Two open today",
+   "sub": "What each listing itself says",
+   "jobs": [
+    {
+     "title": "Team Coordinator, part-time",
+     "company": "TSMG",
+     "where": "Remote in Japan",
+     "pay": "",
+     "pills": [
+      [
+       "Japanese not mandatory",
+       "g"
+      ],
+      [
+       "Local language preferred"
+      ]
+     ]
+    },
+    {
+     "title": "Business Development Rep",
+     "company": "GitLab",
+     "where": "Remote, Japan",
+     "pay": "",
+     "pills": [
+      [
+       "Business Japanese"
+      ],
+      [
+       "Must be based in Japan"
+      ]
+     ]
+    }
+   ],
+   "beats": [
+    {
+     "say": "Open today: a remote team coordinator at T S M G.",
+     "cap": "Open today: a remote team coordinator at TSMG.",
+     "show": 1
+    },
+    {
+     "say": "It says Japanese is preferred, not mandatory.",
+     "show": 1,
+     "hl": 1
+    },
+    {
+     "say": "GitLab's remote sales role? Business Japanese, and based in Japan.",
+     "show": 2
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "chapter": "Visa",
+   "title": "Before you apply",
+   "sub": "",
+   "points": [
+    {
+     "icon": "!",
+     "head": "58 don't mention visas",
+     "text": "10 say no sponsorship",
+     "warn": true
+    },
+    {
+     "icon": "3",
+     "head": "Only 3 say they support one",
+     "text": "63 of 71 name Japan as the location"
+    },
+    {
+     "icon": "⏱",
+     "head": "Listings close fast",
+     "text": "We check them every day"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Visas? Fifty eight don't mention them.",
+     "cap": "Visas? 58 don't mention them.",
+     "show": 1
+    },
+    {
+     "say": "Only three say they support one.",
+     "cap": "Only 3 say they support one.",
+     "show": 2
+    },
+    {
+     "say": "And listings close fast.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chapter": "All 71",
+   "url": "englishjobsjapan.com",
+   "path": "/remote-jobs-japan",
+   "why": "Every remote role, with its Japanese level. Free, no sign-up.",
+   "checks": [
+    "Checked every day",
+    "Visa notes on each job"
+   ],
+   "button": "Type it in your browser",
+   "ask": "Would you work remotely from Japan?",
+   "beats": [
+    {
+     "say": "See all seventy one at English Jobs Japan dot com.",
+     "cap": "See all 71 at englishjobsjapan.com",
+     "show": 4
+    },
+    {
+     "say": "Would you work remotely from Japan?",
+     "show": 5
+    }
+   ]
+  }
+ ]
+}
