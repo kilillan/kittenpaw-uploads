@@ -1,0 +1,304 @@
+{
+ "slug": "part-time-jobs-dec18-short",
+ "format": "vertical",
+ "title": "Part-Time Jobs in Japan: 53 Open, 13 Need No Japanese #shorts",
+ "accent": "#7c5cff",
+ "accent2": "#c6f24e",
+ "mode": "dark",
+ "vars": {
+  "--bg": "#121318",
+  "--card": "#1d1f29",
+  "--ink": "#f4f4f8",
+  "--mute": "#a4a7b8",
+  "--bd": "#2e3142",
+  "--soft": "#262938",
+  "--capbg": "#ffffff",
+  "--capfg": "#121318",
+  "--capdim": "#8a8da0",
+  "--warnfg": "#121318"
+ },
+ "tail": 2.6,
+ "data_note": "board.json updated 2026-12-18 (2906 listings). Part-time = et pt = 53 listings from 35 companies, the same set as englishjobsjapan.com/part-time-jobs-japan-english (18 isNew). Japanese: none 13 (9 stated, 4 est), conv 9 (all stated), n2 or n1 31 (17 stated, 14 est). Location text: Tokyo 23, Osaka 9, Niseko or Hakuba 5, Kyoto 4. Pay as posted on 24 of 53; 21 of those are hourly, starting rates from 1,200 to 2,000 yen (12 of 21 start at 1,300 or less; the top of a posted range is 2,500). Visa: ns 42, no 9, yes 2. Examples (jsrc stated): Mediabound Tour Guide for International Visitors, Tokyo, posted 2,000 to 2,250 yen an hour, 'Japanese: business level is a plus', chk 2026-12-17; Tokyo American Club Fitness Attendant (Azabudai, part-time), posted 1,300 yen an hour, 'japanese : not required', 'Required to hold an eligible work visa at the time of application', chk 2026-12-18. Student permit fact: Immigration Services Agency, https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00045.html (blanket permission covers Student status, up to 28 hours a week), read 2026-12-18.",
+ "scenes": [
+  {
+   "type": "stat",
+   "chapter": "53",
+   "number": 53,
+   "label": "part-time jobs in Japan on our board today",
+   "chips": [
+    "13 need no Japanese",
+    "35 companies",
+    "Data: 18 Dec 2026"
+   ],
+   "beats": [
+    {
+     "say": "Fifty three part-time jobs in Japan are on our board today.",
+     "cap": "53 part-time jobs in Japan are on our board today.",
+     "show": 1
+    },
+    {
+     "say": "Thirteen need no Japanese.",
+     "cap": "13 need no Japanese.",
+     "show": 4
+    }
+   ]
+  },
+  {
+   "type": "tiles",
+   "chapter": "Japanese",
+   "title": "How much Japanese?",
+   "sub": "All 53 part-time listings. 18 levels are our estimate.",
+   "tiles": [
+    {
+     "value": 13,
+     "label": "no Japanese",
+     "note": "9 say so, 4 are our estimate"
+    },
+    {
+     "value": 9,
+     "label": "conversational",
+     "note": "Stated in the posting"
+    },
+    {
+     "value": 31,
+     "label": "business or fluent",
+     "note": "17 stated, 14 our estimate"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Nine say it outright. Four more are our estimate.",
+     "cap": "9 say it outright. 4 more are our estimate.",
+     "show": 1
+    },
+    {
+     "say": "Nine more want conversational Japanese.",
+     "cap": "9 more want conversational Japanese.",
+     "show": 2
+    },
+    {
+     "say": "Thirty one want business level or fluent.",
+     "cap": "31 want business level or fluent.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "rank",
+   "chapter": "Where",
+   "title": "Where they are",
+   "sub": "By the location on each listing",
+   "items": [
+    {
+     "name": "Tokyo",
+     "value": 23,
+     "color": "#7c5cff"
+    },
+    {
+     "name": "Osaka",
+     "value": 9,
+     "color": "#ff7a59"
+    },
+    {
+     "name": "Niseko and Hakuba",
+     "value": 5,
+     "color": "#4cc9f0",
+     "note": "Ski resort towns"
+    },
+    {
+     "name": "Kyoto",
+     "value": 4,
+     "color": "#c6f24e"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Tokyo has twenty three.",
+     "cap": "Tokyo has 23.",
+     "show": 1
+    },
+    {
+     "say": "Osaka, nine.",
+     "cap": "Osaka, 9.",
+     "show": 2
+    },
+    {
+     "say": "Ski towns, five. Kyoto, four.",
+     "cap": "Ski towns, 5. Kyoto, 4.",
+     "show": 4
+    }
+   ]
+  },
+  {
+   "type": "dots",
+   "chapter": "Pay",
+   "title": "Hourly pay, as posted",
+   "sub": "Starting rate on the 21 listings that post one",
+   "min": 1200,
+   "max": 2000,
+   "ticks": [
+    1200,
+    1600,
+    2000
+   ],
+   "mark": 1300,
+   "values": [
+    1200,
+    1200,
+    1250,
+    1250,
+    1250,
+    1250,
+    1280,
+    1300,
+    1300,
+    1300,
+    1300,
+    1300,
+    1400,
+    1450,
+    1500,
+    1500,
+    1600,
+    1700,
+    1700,
+    2000,
+    2000
+   ],
+   "notes": [
+    {
+     "icon": "12",
+     "head": "12 of 21 start at ¥1,300 or less",
+     "text": "Top of a posted range: ¥2,500 an hour",
+     "warn": true
+    }
+   ],
+   "beats": [
+    {
+     "say": "Pay? Only twenty four post it.",
+     "cap": "Pay? Only 24 post it.",
+     "show": 1
+    },
+    {
+     "say": "Hourly rates start from twelve hundred yen.",
+     "cap": "Hourly rates start from ¥1,200.",
+     "show": 2
+    },
+    {
+     "say": "More than half start at thirteen hundred or less.",
+     "cap": "More than half start at ¥1,300 or less.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "jobs",
+   "chapter": "Examples",
+   "title": "Two on the board now",
+   "sub": "Pay and Japanese level as each posting states them",
+   "jobs": [
+    {
+     "title": "Tour Guide for International Visitors",
+     "company": "Mediabound",
+     "where": "Tokyo",
+     "pay": "¥2,000 to ¥2,250 an hour",
+     "pills": [
+      [
+       "Japanese is a plus",
+       "g"
+      ]
+     ]
+    },
+    {
+     "title": "Fitness Attendant, part-time",
+     "company": "Tokyo American Club",
+     "where": "Azabudai, Tokyo",
+     "pay": "¥1,300 an hour",
+     "pills": [
+      [
+       "Japanese not required",
+       "g"
+      ],
+      [
+       "Needs own work visa"
+      ]
+     ]
+    }
+   ],
+   "beats": [
+    {
+     "say": "One example: a Tokyo tour guide, two thousand yen an hour.",
+     "cap": "One example: a Tokyo tour guide, ¥2,000 an hour.",
+     "show": 1
+    },
+    {
+     "say": "Or a fitness attendant. Japanese not required.",
+     "show": 2
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "chapter": "Visa",
+   "title": "Check your visa first",
+   "sub": "",
+   "points": [
+    {
+     "icon": "!",
+     "head": "42 don't mention visas",
+     "text": "9 say no sponsorship, 2 mention support",
+     "warn": true
+    },
+    {
+     "icon": "28",
+     "head": "Student visa: permit needed",
+     "text": "Up to 28 hours a week. Source: Immigration Services Agency"
+    },
+    {
+     "icon": "⏱",
+     "head": "Part-time roles fill quickly",
+     "text": "We check every listing daily"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Now the visa part. Forty two don't mention one.",
+     "cap": "Now the visa part. 42 don't mention one.",
+     "show": 1
+    },
+    {
+     "say": "Student visa? You need a permit. Twenty eight hours a week, max.",
+     "cap": "Student visa? You need a permit. 28 hours a week, max.",
+     "show": 2
+    },
+    {
+     "say": "These roles fill quickly.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "chapter": "All 53",
+   "lead": "Find these jobs at",
+   "url": "englishjobsjapan.com",
+   "path": "/part-time-jobs-japan-english",
+   "reddit": "r/EnglishJobsJapan",
+   "why": "All 53, free, no sign-up.",
+   "checks": [],
+   "button": "Type it in your browser",
+   "ask": "What part-time job would you do in Japan?",
+   "beats": [
+    {
+     "say": "Find these jobs at English Jobs Japan dot com.",
+     "cap": "Find these jobs at englishjobsjapan.com",
+     "show": 2
+    },
+    {
+     "say": "What part-time job would you do in Japan?",
+     "show": 3
+    }
+   ]
+  }
+ ]
+}
