@@ -1,0 +1,119 @@
+{
+ "slug": "high-paying-jobs-dec19-short",
+ "format": "vertical",
+ "title": "Highest Paying Jobs in Japan: 122 Post ¥10M+, 17 No Japanese #shorts",
+ "accent": "#b0125b",
+ "accent2": "#e0a100",
+ "mode": "light",
+ "vars": {
+  "--bg": "#f7ece6",
+  "--card": "#fffaf6",
+  "--ink": "#33202a",
+  "--mute": "#7a6470",
+  "--bd": "#e6d3cb",
+  "--soft": "#f3e2da",
+  "--capbg": "#33202a",
+  "--capfg": "#fffaf6",
+  "--capdim": "#a48f99",
+  "--warnfg": "#33202a"
+ },
+ "tail": 2.8,
+ "data_note": "board.json updated 2026-12-19 (3282 listings, 441 with posted pay = 13.4%). High paying = the posting itself lists a yearly salary whose top reaches 10 million yen or more: 122 listings from 39 companies, the same set as englishjobsjapan.com/high-paying-jobs-japan (one more listing reaches 10M only with a target incentive and 12 more only when a monthly figure is multiplied by 12; none of those are counted). Japanese: n1 70 (60 stated, 10 est), n2 25 (stated), conv 10 (stated), none 17 (16 stated, 1 est). Category: Technical 60. Companies: Money Forward 29, Advantest 8, PowerX 8, Black Duck Software 7. Visa: ns 114, yes 7 (each vq read), no 1. The low end of the posted range is 10M or more on 57; on the other 65 only the top of the range reaches 10M. Examples (jsrc stated, pay as posted): Money Forward Staff AI Engineer (AI Agents Development), Tokyo, 11M to 20M a year, 'japanese: not required but nice to have', chk 2026-12-18; Recho Senior LLM Training Engineer (Post-training), Japan, 10M to 20M a year, 'japanese not required', 'we provide work visa sponsorship and relocation support', chk 2026-12-18; LY Corporation Backend Engineer / LINE Creators Market, Hakata, Fukuoka, 10M to 14M a year incl. fixed overtime pay, 'Business level verbal communication skills in Japanese or English', chk 2026-12-16.",
+ "scenes": [
+  {
+   "type": "stat",
+   "chapter": "122",
+   "number": 122,
+   "label": "jobs in Japan post pay that reaches ¥10M a year",
+   "chips": ["17 need no Japanese", "39 companies", "Data: 19 Dec 2026"],
+   "beats": [
+    {"say": "One hundred twenty two jobs in Japan post pay reaching ten million yen.", "cap": "122 jobs in Japan post pay reaching ¥10 million.", "show": 1},
+    {"say": "Seventeen need no Japanese.", "cap": "17 need no Japanese.", "show": 4}
+   ]
+  },
+  {
+   "type": "bars",
+   "chapter": "Japanese",
+   "title": "Japanese level asked",
+   "sub": "All 122. Eleven levels are our estimate.",
+   "rows": [
+    {"label": "Fluent (N1)", "value": 70, "color": "#b0125b", "note": "10 est."},
+    {"label": "Business (N2)", "value": 25, "color": "#3d4fb8"},
+    {"label": "Conversational (N3)", "value": 10, "color": "#0f8b8d"},
+    {"label": "No Japanese", "value": 17, "color": "#e0a100", "note": "1 est."}
+   ],
+   "beats": [
+    {"say": "Most want fluent Japanese. That's seventy.", "cap": "Most want fluent Japanese. That's 70.", "show": 1},
+    {"say": "N two, twenty five. N three, ten.", "cap": "N2, 25. N3, 10.", "show": 3},
+    {"say": "Zero Japanese: sixteen say so, one is our estimate.", "cap": "Zero Japanese: 16 say so, 1 is our estimate.", "show": 4}
+   ]
+  },
+  {
+   "type": "tiles",
+   "chapter": "Who",
+   "title": "Who pays it?",
+   "sub": "By category and company on each listing",
+   "tiles": [
+    {"value": 60, "label": "are tech roles", "note": "About half of the 122"},
+    {"value": 29, "label": "from Money Forward", "note": "It posts pay on most listings"},
+    {"value": 7, "label": "say they sponsor visas", "note": "114 don't mention visas"}
+   ],
+   "beats": [
+    {"say": "Who pays it? Half are tech roles.", "show": 1},
+    {"say": "One company, Money Forward, posts twenty nine.", "cap": "One company, Money Forward, posts 29.", "show": 2},
+    {"say": "Only seven mention visa sponsorship.", "cap": "Only 7 mention visa sponsorship.", "show": 3}
+   ]
+  },
+  {
+   "type": "ranges",
+   "chapter": "Examples",
+   "title": "Three with no Japanese",
+   "sub": "Yearly pay as each posting states it",
+   "min": 8,
+   "max": 20,
+   "ticks": [10, 15, 20],
+   "items": [
+    {"name": "Staff AI Engineer", "sub": "Money Forward · Tokyo", "lo": 11, "hi": 20, "color": "#b0125b"},
+    {"name": "Senior LLM Training Engineer", "sub": "Recho · says it sponsors visas", "lo": 10, "hi": 20, "color": "#3d4fb8"},
+    {"name": "Backend Engineer", "sub": "LY Corporation · Fukuoka · English or Japanese", "lo": 10, "hi": 14, "color": "#0f8b8d"}
+   ],
+   "beats": [
+    {"say": "Example: a staff A I engineer. Eleven to twenty million.", "cap": "Example: a staff AI engineer. ¥11M to ¥20M.", "show": 1},
+    {"say": "An L L M engineer, ten to twenty. Visa sponsored.", "cap": "An LLM engineer, ¥10M to ¥20M. Visa sponsored.", "show": 2},
+    {"say": "Or backend in Fukuoka, ten to fourteen.", "cap": "Or backend in Fukuoka, ¥10M to ¥14M.", "show": 3}
+   ]
+  },
+  {
+   "type": "points",
+   "chapter": "Catch",
+   "title": "The catch",
+   "sub": "",
+   "points": [
+    {"icon": "¥", "head": "Few jobs post pay at all", "text": "441 of 3,282 listings on our board", "warn": true},
+    {"icon": "65", "head": "¥10M is the top of the range", "text": "On 65 of the 122. The other 57 start there."},
+    {"icon": "⏱", "head": "Listings close fast", "text": "We check every listing daily"}
+   ],
+   "beats": [
+    {"say": "The catch? Only thirteen percent of listings post pay.", "cap": "The catch? Only 13% of listings post pay.", "show": 1},
+    {"say": "For sixty five, ten million is the top of the range.", "cap": "For 65, ¥10M is the top of the range.", "show": 2},
+    {"say": "And listings close fast.", "show": 3}
+   ]
+  },
+  {
+   "type": "cta",
+   "chapter": "All 122",
+   "lead": "Find these jobs at",
+   "url": "englishjobsjapan.com",
+   "path": "/high-paying-jobs-japan",
+   "reddit": "r/EnglishJobsJapan",
+   "why": "All 122, free, no sign-up.",
+   "checks": [],
+   "button": "Type it in your browser",
+   "ask": "What salary would you move to Japan for?",
+   "beats": [
+    {"say": "Find these jobs at English Jobs Japan dot com.", "cap": "Find these jobs at englishjobsjapan.com", "show": 2},
+    {"say": "What salary would you move to Japan for?", "show": 3}
+   ]
+  }
+ ]
+}

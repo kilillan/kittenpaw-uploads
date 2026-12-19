@@ -2,7 +2,7 @@
 <!-- Stage for English Jobs Japan videos: long-form (1920x1080) and vertical Shorts (1080x1920, spec "format":"vertical" adds body.v;
      everything stays out of the bottom 380 px and the right 130 px, where the Shorts and TikTok buttons sit). ejj_video.py loads this page, passes the spec and the
      timeline, then calls STAGE.seek(t) for every frame and screenshots it. Everything on screen is a pure function of t,
-     so renders are repeatable. Scene types: stat, bars, split, tiles, jobs, points, grid, tags, rank, dots, cta. Add new types in SCENES below. -->
+     so renders are repeatable. Scene types: stat, bars, split, tiles, jobs, points, grid, tags, rank, dots, ranges, cta. Add new types in SCENES below. -->
 <html><head><meta charset="utf-8"><style>
 @font-face{font-family:N;font-weight:600;src:url(fonts/nunito-latin-600-normal.woff2)}
 @font-face{font-family:N;font-weight:700;src:url(fonts/nunito-latin-700-normal.woff2)}
@@ -133,6 +133,13 @@ body.v .rank{grid-auto-flow:row;grid-template-columns:1fr;grid-template-rows:non
 .dots .d{position:absolute;width:40px;height:40px;border-radius:50%;margin-left:-20px;display:block}
 .dots .tk{position:absolute;bottom:0;transform:translateX(-50%);font-weight:900;font-size:36px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cta .lead{font-weight:900;font-size:50px;margin-bottom:14px}.cta .rd{font-weight:800;font-size:40px;margin-top:26px;color:var(--mute)}.cta .rd b{color:var(--ink);font-weight:900}
+/* ranges: a pay ladder, one floating bar per listing from the low to the high end of its posted range (added 2026-12-19): "min", "max", "ticks", "unit" (e.g. "M"), "items" of {name, sub, lo, hi, label, color, pills} */
+.ranges{display:grid;gap:18px}.rg{padding:22px 34px 26px}.rg .rh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.rg .rn{font-weight:900;font-size:44px;line-height:1.12}.rg .rc{font-weight:700;font-size:29px;color:var(--mute);margin-top:4px}.rg .rp{font-weight:900;font-size:46px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rg .rt{position:relative;height:34px;border-radius:17px;background:var(--soft);margin-top:16px;box-shadow:inset 0 0 0 2px var(--bd)}.rg .rt i{position:absolute;top:0;bottom:0;border-radius:17px;display:block}
+.rg .rt u{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1px;background:var(--bd);display:block}
+.rax{position:relative;height:44px;margin:0 34px}.rax span{position:absolute;top:0;transform:translateX(-50%);font-weight:900;font-size:32px;color:var(--mute);white-space:nowrap}
+body.v .ranges{gap:16px}body.v .rg{padding:16px 30px 20px}body.v .rg .rh{display:block}body.v .rg .rn{font-size:42px}body.v .rg .rc{font-size:28px;margin-top:2px}body.v .rg .rp{font-size:46px;margin-top:6px}body.v .rg .rt{height:30px;border-radius:15px;margin-top:10px}body.v .rg .rt i{border-radius:15px}body.v .rax{margin:0 30px;height:40px}body.v .rax span{font-size:32px}
 </style></head><body>
 <svg id="bgl" width="1920" height="1080"></svg>
 <div id="top"><div id="brand"><svg width="50" height="50" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="var(--acc)" stroke-width="5"/><circle cx="13" cy="13" r="3" fill="var(--acc)"/></svg><span>English Jobs Japan</span></div><div id="url">englishjobsjapan.com</div></div>
@@ -156,6 +163,7 @@ const SCENES={
  tags:s=>`<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="tags">${s.tags.map((t,i)=>R(i+1,esc(t),"tag","fade",`style="border-left-color:${LC[(i*3+(s.shift||0))%LC.length]}"`)).join("")}</div>`,
  rank:s=>{const mx=s.max||Math.max(...s.items.map(r=>r.value)),rows=s.rows||Math.ceil(s.items.length/2);return `<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="rank" style="grid-template-rows:repeat(${rows},1fr)">${s.items.map((r,i)=>{const c=r.color||LC[(i+(s.shift||0))%LC.length];return R(r.at||i+1,`<div class="no" style="background:${c}">${esc(r.rank||((s.start||1)+i))}</div><div><div class="nm2">${esc(r.name)}</div>${r.note?`<em>${esc(r.note)}</em>`:""}<div class="trk"><i class="rv" data-i="${r.at||i+1}" data-k="bar" data-w="${r.value/mx*100}" data-dur="0.5" style="background:${c}"></i></div></div><div class="ct" style="color:${c}">${esc(r.value)}</div>`,"rk card","slide")}).join("")}</div>`},
  dots:s=>{const mn=s.min,mx=s.max,cnt={};const ds=s.values.slice().sort((a,b)=>a-b).map(v=>{const k=Math.round(v/50),n=cnt[k]=(cnt[k]||0)+1;return `<i class="d rv" data-i="2" data-k="fade" style="left:${(v-mn)/(mx-mn)*100}%;bottom:${84+(n-1)*44}px;background:${v<=(s.mark||0)?"var(--acc2)":"var(--acc)"}"></i>`}).join("");return `<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="dots rv" data-i="1"><div class="ax"></div>${ds}${(s.ticks||[mn,mx]).map(v=>`<span class="tk" style="left:${(v-mn)/(mx-mn)*100}%">¥${fmt(v)}</span>`).join("")}</div><div class="points">${(s.notes||[]).map((p,i)=>R(i+3,`<div class="ic">${esc(p.icon||"¥")}</div><div><b>${esc(p.head)}</b><span>${esc(p.text||"")}</span></div>`,"pt card"+(p.warn?" warn":""),"slide")).join("")}</div>`},
+ ranges:s=>{const mn=s.min,mx=s.max,u=s.unit||"M",px=v=>(v-mn)/(mx-mn)*100,tk=s.ticks||[mn,mx];return `<h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||"")}</p><div class="ranges">${s.items.map((r,i)=>{const c=r.color||LC[(i*3+(s.shift||0))%LC.length];return R(i+1,`<div class="rh"><div><div class="rn">${esc(r.name)}</div><div class="rc">${esc(r.sub||"")}</div></div><div class="rp" style="color:${c}">${esc(r.label||`¥${r.lo}${u} to ¥${r.hi}${u}`)}</div></div><div class="rt">${tk.map(v=>`<u style="left:${px(v)}%"></u>`).join("")}<i class="rv" data-i="${i+1}" data-k="range" data-dur="0.6" data-w="${px(r.hi)-px(r.lo)}" style="left:${px(r.lo)}%;background:${c}"></i></div>${r.pills?`<div class="pills">${r.pills.map(p=>`<span class="pill ${p[1]||""}">${esc(p[0])}</span>`).join("")}</div>`:""}`,"rg card","slide")}).join("")}<div class="rax">${tk.map(v=>`<span style="left:${px(v)}%">¥${v}${u}</span>`).join("")}</div></div>`},
  cta:s=>`<div class="cta">${s.lead?R(1,esc(s.lead),"lead"):""}${R(1,esc(s.url),"big")}${s.path?R(1,esc(s.path),"path"):""}${s.reddit?R(1,`${esc(s.reddit_lead||"Questions?")} <b>${esc(s.reddit)}</b>`,"rd"):""}${s.why?R(1,esc(s.why),"why"):""}<div class="ck">${(s.checks||[]).map((c,i)=>R(i+2,"✓ "+esc(c),"chip")).join("")}</div>${R((s.checks||[]).length+2,esc(s.button||"Link in the description"),"dn")}${s.ask?R((s.checks||[]).length+3,esc(s.ask),"ask"):""}</div>`
 };
 let SPEC,TL,els=[];
@@ -182,7 +190,8 @@ window.STAGE={
    // spotlight: a beat with "hl":N lifts item N and dims the rest while that sentence is read
    const cb=bs.find(b=>t>=b.t0&&t<b.tEnd),hl=cb&&cb.hl?cb.hl:0,hf=hl?Math.min(ease((t-cb.t0)/.22),cb===bs[bs.length-1]?1:cl((cb.tEnd-t)/.12)):0;key.push(hl,hf.toFixed(2));
    for(const el2 of els[i]){const n=+el2.dataset.i,b=bs.find(b=>b.show>=n);const t0=b?b.t0+(b.show>n?0:0):1e9;const dur=+(el2.dataset.dur||.34);const top=!el2.parentElement.closest(".rv"),dim=top&&hl?(n===hl?1:1-.55*hf):1,sc2=top&&hl&&n===hl?1+.035*hf:1;const p=(i===0&&n===1)?1:ease((t-t0)/dur),k=el2.dataset.k;   /* the opening answer is on screen from the first frame */key.push(p.toFixed(2));
-    if(k==="bar"){el2.style.width=(+el2.dataset.w*p)+"%";el2.style.opacity=p>0?1:0}
+    if(k==="range"){el2.style.width=(+el2.dataset.w*p)+"%";el2.style.opacity=p>0?1:0}
+    else if(k==="bar"){el2.style.width=(+el2.dataset.w*p)+"%";el2.style.opacity=p>0?1:0}
     else if(k==="val"){el2.style.left=(+el2.dataset.w*p)+"%";el2.style.opacity=cl(p*2);const sm=el2.querySelector("small");el2.firstChild.nodeValue=fmt(+el2.dataset.v*p);}
     else if(k==="cell"){const q=cl((t-t0-(+el2.dataset.d))/.3);el2.style.background=q>0?el2.dataset.c:"";el2.style.opacity=q>0?(.35+.65*q)*(hl&&n!==hl?1-.5*hf:1):1;el2.style.transform=`scale(${(q>0?.7+.3*ease(q):1).toFixed(3)})`}
     else if(k==="seg"){el2.style.width=(+el2.dataset.w*p)+"%";el2.style.opacity=dim}
