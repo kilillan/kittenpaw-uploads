@@ -1,194 +1,277 @@
-"""Maintenance blueprint theme (ACE COMBAT 8: WINGS OF THEVE, PC: "Error 01" crash). English.
-Usage: blueprint_make.py
-Look: LIGHT, like a ground-crew maintenance sheet on drafting paper: cool off-white with a pale blue grid that drifts,
-faint compass arcs, navy ink for type, orange highlighter for the item to change, a red rubber stamp for the error and
-green only for 'done'. Archivo Black for headings, Anonymous Pro (typewriter mono) for the work-order rows, DM Sans
-for notes. (Deliberately the opposite of the dark night-runway look of the Japanese video made in the same run, and
-of the cockpit HUD look used for the earlier Ace Combat 8 video.)
-Layout: a WORK ORDER. TOP-LEFT the red stamp with the exact error text for the whole video. TOP-RIGHT four index tabs
-(current tab raised). CENTRE a full-width sheet: 'FIX n' and title, then three rows with tick boxes; each row WIPES in
-left to right and its box gets a tick; the row to change gets an orange HIGHLIGHTER stroke drawn across it. RIGHT a
-vertical memory gauge (RAM + virtual memory blocks) that fills one block per step. FOOT: the reason note.
-Motion: drifting grid, wipe-in rows, highlighter stroke, ticks drawing, gauge blocks filling, stamp wobble on entry.
-Music: soft electric-piano chords with a light shaker.
+"""Blueprint drawing theme (Switch 2: 「ゲームカードが読み込めませんでした」 game card read error). Japanese.
+Usage: blueprint_make.py [frames|voice]
+Look: a technical drawing sheet. Cobalt blueprint paper with a white grid that drifts very slowly, dimension lines,
+a compass rose that turns in the corner and small registration crosses. Everything is white LINE ART: an invented,
+blank game card (rounded rectangle, a row of contact pins, no label) and a plain slot. Yellow marker ONLY for the
+thing to do, orange-red ONLY for the error tag, mint for finished. Noto Sans CJK text, Anonymous Pro for numerals.
+No logos, characters, console art or real UI.
+Layout: TOP a full-width title block (like the corner block of a drawing) with the exact error message for the whole
+video. LEFT a drawing area where the line-art card ACTS OUT each fix (lifts out and clicks back in, receives an
+update, is wiped by a cloth, is swapped with a second card). RIGHT the fix number, title and the steps as rows that
+slide up one by one; the key row is marked in yellow and pulses. BOTTOM four slot notches that fill as fixes finish.
+Motion: drifting grid, turning compass, card animation per fix, rows sliding up, marker swipe on the key row, pulsing
+key row, ticks drawing themselves.
+Music: light sine plucks in A major over a soft pad, with a slow sub. No drums.
 """
 import sys, os, math
 sys.path.insert(0, "/home/claude/tts")
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 from kp_common import *
 
-NAME = "ace_combat_8_error_01_EN"
+NAME = "switch2_game_card_JA"
 O = f"{B}/{NAME}"; os.makedirs(O, exist_ok=True)
-def ab(s): return font(GF + "/archivoblack/ArchivoBlack-Regular.ttf", s)
-def ty(s): return font(GF + "/anonymouspro/AnonymousPro-Bold.ttf", s)
-def dm(s): return font(GF + "/dmsans/DMSans[opsz,wght].ttf", s, 600)
+AP = GF + "/anonymouspro/AnonymousPro-Bold.ttf"
+def ap(s): return font(AP, s)
+def nk(s): return font(CJK + "NotoSansCJK-Black.ttc", s)
+def nb(s): return font(CJK + "NotoSansCJK-Bold.ttc", s)
+def nm(s): return font(CJK + "NotoSansCJK-Medium.ttc", s)
 
 W, H = 1920, 1080
-PAPER = (236, 241, 248); GRID = (168, 196, 232); INK = (18, 38, 88); ORANGE = (255, 158, 36); RED = (208, 36, 44)
-GREEN = (22, 150, 92); SHEET = (252, 253, 255); MUTE = (104, 122, 160)
-ERR = "ERROR 01"
-VOICE, SPEED = "af_heart", 1.22
-STEPS = [
-    dict(tab="ASYNC", title="TURN OFF ASYNC COMPUTE", lines=["In game: open the SYSTEM menu", "Async Compute  ->  OFF", "Greyed out = your GPU does not use it"], key=1,
-         why="Official notice: setting it to OFF may improve crashes (added in Ver. 1.01.002).",
-         say="Ace Combat 8 crashing with error zero one on P C? Fix one. Open the System menu in the game and switch Async Compute to off. Bandai Namco added that switch in an update, and says turning it off may stop the crashes."),
-    dict(tab="MEMORY", title="RAISE VIRTUAL MEMORY", lines=["Advanced system settings > Performance", "Virtual memory > Change > Custom size", "16 GB RAM: 32 GB+   32 GB RAM: 16 GB+"], key=2,
-         why="Official numbers. More total memory means fewer memory crashes. A temporary workaround.",
-         say="Fix two. Give Windows more virtual memory. The official numbers: with sixteen gigabytes of RAM, set thirty two or more. With thirty two gigabytes of RAM, set sixteen or more. More total memory means fewer memory crashes."),
-    dict(tab="UPDATE", title="UPDATE GAME AND WINDOWS", lines=["Steam: game on Ver. 1.02.000 or newer", "Settings > Windows Update", "On 23H2 or older? Install the latest"], key=2,
-         why="1.02.000 cut memory use. The December notice says older Windows may crash more.",
-         say="Fix three. Update both sides. Let Steam bring the game to version one point oh two, which lowered its memory use. Then run Windows Update: the December notice says players on twenty three H two or older may see fewer crashes."),
-    dict(tab="DRIVER", title="DRIVER AND FREE SPACE", lines=["Install the driver the game recommends", "RAM + free SSD space = 48 GB or more", "Game installed on an SSD"], key=1,
-         why="From the official troubleshooting guide. Follow the driver warning shown at launch.",
-         say="Fix four. If a driver warning appears at launch, install the version it recommends. Then check your space: your RAM plus the free space on the game's S S D should add up to at least forty eight gigabytes."),
-]
-OUTRO = "No single switch is confirmed to end error zero one, so work down the list. Every step is on the blog below. Which one helped? Comment the number."
+BP0 = (18, 62, 150); BP1 = (10, 40, 110); WHITE = (240, 246, 255); FAINT = (120, 160, 230); YEL = (255, 222, 60)
+RED = (255, 112, 67); MINT = (120, 240, 190); INK = (8, 28, 80); GOLD = (255, 200, 90)
+MSG = "ゲームカードが読み込めませんでした"
+VOICE, SPEED = "jf_alpha", 1.28
 
-rng = np.random.default_rng(101)
-def _paper():
-    a = np.zeros((H + 120, W + 120, 3), "float32") + np.array(PAPER, "float32")
-    a += rng.normal(0, 1.4, a.shape)
-    im = Image.fromarray(np.clip(a, 0, 255).astype("uint8")); d = ImageDraw.Draw(im)
-    for x in range(0, W + 120, 30): d.line([(x, 0), (x, H + 120)], fill=GRID if x % 120 == 0 else (212, 226, 244), width=2 if x % 120 == 0 else 1)
-    for y in range(0, H + 120, 30): d.line([(0, y), (W + 120, y)], fill=GRID if y % 120 == 0 else (212, 226, 244), width=2 if y % 120 == 0 else 1)
-    return im
-PAPER_IM = _paper()
+STEPS = [
+    dict(short="抜いて再起動", title="カードを抜いて、本体を再起動", tl2=["カードを抜いて、", "本体を再起動"], key=3, span=(0.22, 0.80),
+         rows=["HOMEメニューでカードを抜く", "電源ボタンを3秒長押し", "電源オプション", "再起動", "カチッと鳴るまで差し直す"],
+         why="いちばん手軽で、任天堂の手順でも最初の確認です",
+         say="スイッチツーで、ゲームカードが読み込めませんでした、と出たら。ホームメニューに戻って、カードを抜きます。"
+             "電源ボタンを三秒長押しして、電源オプションから、再起動。起動したら、カチッと音がするまで、まっすぐ差し直してください。"),
+    dict(short="本体とソフトを更新", title="本体とソフトを最新に更新", key=2, span=(0.12, 0.72),
+         rows=["設定 › 本体", "本体の更新", "ソフトに合わせて ＋ボタン", "ソフトの更新 › インターネットで更新"],
+         why="本体の更新とソフトの更新は、別々に確認します",
+         say="つぎは更新です。設定から、本体、本体の更新、と進みます。ソフトのほうは、アイコンに合わせてプラスボタンを押し、"
+             "ソフトの更新、インターネットで更新、を選びます。本体とソフトは、別々に確認するのがポイントです。"),
+    dict(short="端子を乾いた布で拭く", title="カードの端子を、乾いた布で拭く", tl2=["カードの端子を、", "乾いた布で拭く"], key=1, span=(0.14, 0.70),
+         rows=["カードを抜く", "金色の端子を、乾いたやわらかい布で拭く", "水・アルコールなど液体は使わない", "差し直して確認"],
+         why="1枚だけ読めない時に、任天堂が案内している方法です",
+         say="みっつめ。カードを抜いて、裏にある金色の端子を、乾いたやわらかい布でそっと拭きます。"
+             "水やアルコールなど、液体は使わないでください。拭いたら、もう一度差し直して確かめます。"),
+    dict(short="別のカードで切り分け", title="別のカードで、原因を切り分ける", tl2=["別のカードで、", "原因を切り分ける"], key=0, span=(0.10, 0.62),
+         rows=["別のゲームカードを差してみる", "どれも読めない → 本体の修理へ", "1枚だけ読めない → カード側の問題"],
+         why="直らない時は、任天堂の修理受付に相談します",
+         say="最後は切り分けです。別のゲームカードがあれば、差してみてください。どのカードも読めないなら本体、"
+             "一枚だけ読めないなら、そのカードに原因があります。直らない時は、任天堂の修理受付に相談しましょう。"),
+]
+OUTRO = "よっつとも、任天堂のサポートが案内している確認です。何番で直ったか、コメントで教えてください。"
+
+rng = np.random.default_rng(1230)
+def mix(a, b, p): p = max(0.0, min(1.0, p)); return tuple(int(a[k] + (b[k] - a[k]) * p) for k in range(3))
+
+def _base():
+    y = np.linspace(0, 1, H)[:, None]; x = np.linspace(0, 1, W)[None, :]
+    q = np.clip(0.15 + 0.85 * ((x - 0.4) ** 2 + (y - 0.45) ** 2) * 1.6, 0, 1)[..., None]
+    arr = np.array(BP0, float) + (np.array(BP1, float) - np.array(BP0, float)) * q + rng.normal(0, 1.4, (H, W, 1))
+    return Image.fromarray(arr.clip(0, 255).astype("uint8"))
+BASE = _base()
 
 def backdrop(tg):
-    ox = int(tg * 9) % 120; oy = int(tg * 5) % 120
-    im = PAPER_IM.crop((ox, oy, ox + W, oy + H)).copy(); d = ImageDraw.Draw(im)
-    a = tg * 6
-    for r, c in ((520, (190, 208, 236)), (700, (204, 218, 240))):
-        d.arc((1500 - r, 980 - r, 1500 + r, 980 + r), 180 + a % 40, 290 + a % 40, fill=c, width=3)
-    for k in range(12):
-        an_ = math.radians(180 + k * 10 + (a % 10)); r0, r1 = 700, 724
-        d.line([(1500 + r0 * math.cos(an_), 980 + r0 * math.sin(an_)), (1500 + r1 * math.cos(an_), 980 + r1 * math.sin(an_))], fill=(190, 208, 236), width=3)
-    return im
+    im = BASE.copy(); d = ImageDraw.Draw(im, "RGBA")
+    ox = (tg * 6) % 60; oy = (tg * 3.5) % 60
+    for k in range(-1, W // 60 + 2):
+        x = k * 60 + ox; d.line((x, 0, x, H), fill=(170, 200, 255, 46 if (k % 4) else 80), width=1)
+    for k in range(-1, H // 60 + 2):
+        y = k * 60 + oy; d.line((0, y, W, y), fill=(170, 200, 255, 46 if (k % 4) else 80), width=1)
+    # compass rose, bottom right
+    cx, cy, r = 752, 282, 42; a = tg * 0.35
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(200, 220, 255, 120), width=2)
+    for j in range(8):
+        aa = a + j * math.pi / 4; rr = r + (16 if j % 2 == 0 else 6)
+        d.line((cx + (r - 14) * math.cos(aa), cy + (r - 14) * math.sin(aa), cx + rr * math.cos(aa), cy + rr * math.sin(aa)), fill=(200, 220, 255, 150), width=2)
+    d.line((cx, cy, cx + (r - 8) * math.cos(-a * 1.6), cy + (r - 8) * math.sin(-a * 1.6)), fill=YEL + (200,), width=3)
+    # registration crosses
+    for x, y in ((40, 200), (40, 900), (1880, 200), (860, 900)):
+        d.line((x - 12, y, x + 12, y), fill=(200, 220, 255, 150), width=2); d.line((x, y - 12, x, y + 12), fill=(200, 220, 255, 150), width=2)
+    return im, d
 
-def stamp(im, t_in, fixed=False):
-    col = GREEN if fixed else RED
-    S = Image.new("RGBA", (620, 250), (0, 0, 0, 0)); d = ImageDraw.Draw(S)
-    d.rounded_rectangle((6, 6, 613, 243), 18, outline=col + (255,), width=9)
-    d.rounded_rectangle((24, 24, 595, 225), 10, outline=col + (255,), width=3)
-    d.text((310, 62), "CHECKLIST DONE" if fixed else "ACE COMBAT 8  ·  PC CRASH", font=ty(32), fill=col + (255,), anchor="mm")
-    d.text((310, 148), ERR, font=fit(ERR, ab, 112, 540), fill=col + (255,), anchor="mm")
-    p = back(min(1, t_in / 0.35)) if t_in < 0.35 else 1.0
-    ang = -5 + (1 - p) * 10
-    S = S.rotate(ang, resample=Image.BICUBIC, expand=True)
-    im.paste(S, (50, 26), S)
+# ---------- title block with the error (top) ----------
+def titleblock(d, tg):
+    d.rectangle((50, 36, W - 50, 166), fill=INK + (200,), outline=WHITE + (255,), width=3)
+    d.line((330, 36, 330, 166), fill=WHITE + (255,), width=3)
+    g = 0.5 + 0.5 * math.sin(tg * 2.8)
+    d.rounded_rectangle((76, 60, 304, 142), 10, fill=mix((190, 70, 40), RED, g) + (255,))
+    d.text((190, 99), "Switch 2", font=nk(44), fill=INK, anchor="mm")
+    d.text((366, 99), "「" + MSG + "」", font=fit("「" + MSG + "」", nk, 68, W - 50 - 366 - 240), fill=WHITE, anchor="lm")
+    d.text((W - 76, 82), "エラーの", font=nb(26), fill=FAINT, anchor="rm"); d.text((W - 76, 122), "直し方 4つ", font=nb(34), fill=YEL, anchor="rm")
 
-TX0 = 760
-def tabs(im, idx, all_done=False):
-    d = ImageDraw.Draw(im); wd = 262; gap = 12
-    for k in range(4):
-        x0 = TX0 + k * (wd + gap); cur = k == idx and not all_done; done = k < idx or all_done
-        y0 = 150 if cur else 176
-        d.rounded_rectangle((x0, y0, x0 + wd, 300), 16, fill=INK if cur else SHEET, outline=INK, width=4)
-        tc = SHEET if cur else (GREEN if done else MUTE)
-        d.text((x0 + 22, y0 + 44), str(k + 1), font=ab(46), fill=ORANGE if cur else tc, anchor="lm")
-        d.text((x0 + 66, y0 + 46), STEPS[k]["tab"], font=ty(36), fill=tc, anchor="lm")
-        if done: check(d, x0 + wd - 34, y0 + 46, 22, 1, GREEN, 6)
+# ---------- progress notches (bottom) ----------
+def notches(d, idx, t, tg, final=False):
+    x0, x1, y = 60, 1660, 986; n = 4; gap = 22; w = (x1 - x0 - gap * (n - 1)) / n
+    for k, s in enumerate(STEPS):
+        xa = x0 + k * (w + gap); cur = (k == idx) and not final; done = k < idx or final
+        pd = (ease(t / 0.7) if (k == idx - 1 or (final and k == 3)) else 1.0) if done else 0.0
+        d.rounded_rectangle((xa, y - 44, xa + w, y + 44), 10, fill=(INK + (210,)), outline=(YEL if cur else MINT if done else FAINT) + (255,), width=4 if cur else 2)
+        d.text((xa + 44, y - 2), str(k + 1), font=ap(46), fill=YEL if cur else (MINT if done else FAINT), anchor="mm")
+        d.text((xa + 84, y - 2), s["short"], font=fit(s["short"], nb, 32, w - 150), fill=WHITE if cur else (MINT if done else FAINT), anchor="lm")
+        if done: check(d, xa + w - 40, y, 34, pd, MINT, 7)
 
-SX0, SY0, SX1, SY1 = 60, 262, 1560, 1030
-def sheet(im):
-    sh = Image.new("RGBA", (SX1 - SX0 + 40, SY1 - SY0 + 40), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((20, 26, SX1 - SX0 + 14, SY1 - SY0 + 26), 18, fill=(20, 40, 90, 60))
-    sh = sh.filter(ImageFilter.GaussianBlur(10)); im.paste(sh, (SX0 - 14, SY0 - 10), sh)
-    d = ImageDraw.Draw(im); d.rounded_rectangle((SX0, SY0, SX1, SY1), 18, fill=SHEET, outline=INK, width=5)
+# ---------- line-art pieces ----------
+def card_shape(d, cx, cy, s=1.0, ang=0.0, col=WHITE, pins=True, tag=None, w=5):
+    """Blank game card: rounded rect 200x250 with a notch line and contact pins."""
+    cw, ch = 200 * s, 250 * s
+    def R(px, py):
+        ca, sa = math.cos(ang), math.sin(ang); return (cx + px * ca - py * sa, cy + px * sa + py * ca)
+    pts = [(-cw / 2 + 18 * s, -ch / 2), (cw / 2 - 18 * s, -ch / 2), (cw / 2, -ch / 2 + 18 * s), (cw / 2, ch / 2), (-cw / 2, ch / 2), (-cw / 2, -ch / 2 + 18 * s)]
+    P = [R(*p) for p in pts]; d.line(P + [P[0]], fill=col + (255,), width=w, joint="curve")
+    d.line([R(-cw / 2 + 24 * s, -ch / 2 + 40 * s), R(cw / 2 - 24 * s, -ch / 2 + 40 * s)], fill=col + (150,), width=3)
+    if pins:
+        for j in range(8):
+            px = -cw / 2 + 26 * s + j * (cw - 52 * s) / 7
+            d.line([R(px, ch / 2 - 60 * s), R(px, ch / 2 - 14 * s)], fill=GOLD + (255,), width=max(4, int(9 * s)))
+    if tag:
+        d.text(R(0, -10 * s), tag, font=ap(int(80 * s)), fill=col + (255,), anchor="mm")
 
-GX0, GX1 = 1620, 1860
-def gauge(im, idx, t, all_done=False):
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle((GX0, 340, GX1, 1030), 18, fill=SHEET, outline=INK, width=5)
-    d.text(((GX0 + GX1) // 2, 380), "FIXES", font=ab(40), fill=INK, anchor="mm")
-    d.text(((GX0 + GX1) // 2, 422), "APPLIED", font=ty(30), fill=MUTE, anchor="mm")
-    for k in range(4):
-        y1 = 990 - k * 132; y0 = y1 - 116
-        done = k < idx or all_done; cur = k == idx and not all_done
-        d.rounded_rectangle((GX0 + 30, y0, GX1 - 30, y1), 12, outline=INK, width=4, fill=GREEN if done else SHEET)
-        if cur:
-            p = min(1.0, max(0.0, t / 6.0)); fh = int((y1 - y0 - 8) * p)
-            if fh > 4: d.rounded_rectangle((GX0 + 34, y1 - 4 - fh, GX1 - 34, y1 - 4), 8, fill=ORANGE)
-        d.text(((GX0 + GX1) // 2, (y0 + y1) // 2), str(k + 1), font=ab(60), fill=SHEET if done else INK, anchor="mm")
+def slot(d, cx, y, col=WHITE):
+    d.line((cx - 330, y, cx - 130, y), fill=col + (255,), width=6); d.line((cx + 130, y, cx + 330, y), fill=col + (255,), width=6)
+    d.line((cx - 130, y, cx - 130, y + 40), fill=col + (255,), width=6); d.line((cx + 130, y, cx + 130, y + 40), fill=col + (255,), width=6)
+    d.rounded_rectangle((cx - 330, y, cx + 330, y + 170), 24, outline=col + (140,), width=3)
+    d.text((cx + 310, y + 140), "本体", font=nb(26), fill=FAINT, anchor="rm")
 
+DX, DY = 440, 560   # centre of the drawing area
+def caption(d, txt, col=WHITE, y=868):
+    d.text((DX, y), txt, font=fit(txt, nb, 40, 720), fill=col, anchor="mm")
+
+def act0(d, t, D, tg):
+    p = t / D; slot(d, DX, 640)
+    if p < 0.30: lift = ease(p / 0.22) * 250; cap = "① HOMEメニューで抜く"
+    elif p < 0.72: lift = 250; cap = "② 電源オプション › 再起動"
+    else: lift = 250 * (1 - back(min(1, (p - 0.72) / 0.10))); cap = "③ カチッと鳴るまで差す"
+    card_shape(d, DX, 600 - lift, 1.0)
+    if 0.30 <= p < 0.72:
+        a = tg * 3.0; r = 70; cx, cy = DX + 230, 420
+        d.arc((cx - r, cy - r, cx + r, cy + r), math.degrees(a), math.degrees(a) + 280, fill=YEL + (255,), width=8)
+        ex, ey = cx + r * math.cos(a + math.radians(280)), cy + r * math.sin(a + math.radians(280))
+        d.ellipse((ex - 11, ey - 11, ex + 11, ey + 11), fill=YEL + (255,))
+    if p >= 0.80:
+        q = ease((p - 0.80) / 0.05); d.text((DX + 250, 560), "カチッ", font=nk(54), fill=YEL + (int(255 * q),), anchor="mm")
+        for j in (-1, 0, 1): d.line((DX + 150, 600 + j * 26, DX + 180, 600 + j * 36), fill=YEL + (int(255 * q),), width=5)
+    caption(d, cap, YEL)
+
+def act1(d, t, D, tg):
+    p = t / D; two = p > 0.45
+    for k, (nm_, cx) in enumerate((("本体", DX - 190), ("ソフト", DX + 190))):
+        on = (k == 0 and not two) or (k == 1 and two); col = WHITE if on else FAINT
+        d.rounded_rectangle((cx - 150, 400, cx + 150, 700), 22, outline=col + (255,), width=5 if on else 3)
+        d.text((cx, 440), nm_, font=nb(40), fill=col, anchor="mm")
+        q = min(1, p / 0.40) if k == 0 else max(0, min(1, (p - 0.50) / 0.38))
+        d.rounded_rectangle((cx - 110, 610, cx + 110, 640), 8, outline=col + (255,), width=3)
+        if q > 0: d.rounded_rectangle((cx - 106, 614, cx - 106 + 212 * q, 636), 6, fill=(MINT if q >= 1 else YEL) + (255,))
+        ay = 500 + (12 * math.sin(tg * 5) if on and q < 1 else 0)
+        if q >= 1: check(d, cx, 540, 70, 1, MINT, 10)
+        else:
+            d.line((cx, ay - 40, cx, ay + 40), fill=col + (255,), width=8); d.line((cx - 30, ay + 12, cx, ay + 42, cx + 30, ay + 12), fill=col + (255,), width=8)
+    caption(d, "本体 と ソフト、2か所を更新", YEL)
+
+def act2(d, t, D, tg):
+    p = t / D
+    card_shape(d, DX - 60, 560, 1.5)
+    if 0.16 < p < 0.62:
+        sx = DX - 60 + 110 * math.sin(tg * 5.0); y = 678
+        d.rounded_rectangle((sx - 80, y - 46, sx + 80, y + 46), 16, fill=(240, 246, 255, 60), outline=YEL + (255,), width=5)
+        for j in range(-2, 3): d.line((sx + j * 28 - 16, y + 30, sx + j * 28 + 16, y - 30), fill=YEL + (170,), width=3)
+        d.text((sx, y - 78), "乾いた布", font=nb(34), fill=YEL, anchor="mm")
+    if p >= 0.50:
+        q = back(min(1, (p - 0.50) / 0.08)); cx, cy, r = DX + 270, 470, int(78 * q)
+        if r > 6:
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=RED + (255,), width=8)
+            d.polygon([(cx, cy - 40 * q), (cx - 26 * q, cy + 10 * q), (cx, cy + 36 * q), (cx + 26 * q, cy + 10 * q)], outline=WHITE + (255,))
+            d.line((cx - r * 0.7, cy - r * 0.7, cx + r * 0.7, cy + r * 0.7), fill=RED + (255,), width=8)
+            d.text((cx, cy + 112), "液体は ×", font=nk(40), fill=RED, anchor="mm")
+    caption(d, "金色の端子を、そっと拭く", YEL)
+
+def act3(d, t, D, tg):
+    p = t / D; slot(d, DX, 660)
+    ph = (tg * 0.45) % 2; a_in = ph < 1; q = ease(min(1, (ph % 1) / 0.35))
+    ya = 620 - 230 * ((1 - q) if a_in else q); yb = 620 - 230 * (q if a_in else (1 - q))
+    card_shape(d, DX - 120, ya - 20 if not a_in else ya, 0.82, 0, WHITE, True, "A")
+    card_shape(d, DX + 120, yb - 20 if a_in else yb, 0.82, 0, YEL, True, "B")
+    caption(d, "別のカードと入れ替えて確認", YEL)
+ACTS = [act0, act1, act2, act3]
+
+# ---------- right column ----------
+RX0, RX1 = 900, 1860
 def step_drawer(i):
-    s = STEPS[i]
-    def draw(t, dur, tg):
-        im = backdrop(tg); tabs(im, i); sheet(im); gauge(im, i, t)
-        d = ImageDraw.Draw(im)
-        p = 1.0 if i == 0 else ease(t / 0.45)
-        d.rounded_rectangle((SX0 + 40, SY0 + 70, SX0 + 250, SY0 + 150), 10, fill=INK)
-        d.text((SX0 + 145, SY0 + 108), f"FIX {i + 1}/4", font=ab(46), fill=SHEET, anchor="mm")
-        f = fit(s["title"], ab, 78, SX1 - SX0 - 330)
-        d.text((SX0 + 280, SY0 + 110), s["title"], font=f, fill=tuple(int(SHEET[k] + (INK[k] - SHEET[k]) * p) for k in range(3)), anchor="lm")
-        d.line([(SX0 + 40, SY0 + 186), (SX1 - 40, SY0 + 186)], fill=INK, width=4)
-        n = len(s["lines"]); span = max(2.4, dur - 3.4)
-        for j, ln in enumerate(s["lines"]):
-            t0 = (0.3 if i else 0.0) + j * span / n * 0.78
-            el = t - t0
-            if i == 0 and j == 0: el = 9
-            if el <= 0: continue
-            q = ease(el / 0.55); key = j == s["key"]
-            y = SY0 + 280 + j * 128; x = SX0 + 150
-            f = fit(ln, ty, 56, SX1 - SX0 - 230); wtxt = tl(ln, f)
-            d.rounded_rectangle((SX0 + 50, y - 34, SX0 + 118, y + 34), 8, outline=INK, width=5, fill=SHEET)
-            check(d, SX0 + 86, y, 40, ease((el - 0.5) / 0.35), GREEN, 9)
+    s = STEPS[i]; n = len(s["rows"])
+    def draw(t, D, tg):
+        first = i == 0
+        im, d = backdrop(tg); titleblock(d, tg); notches(d, i, t, tg)
+        d.rounded_rectangle((60, 210, 820, 906), 6, outline=(200, 220, 255, 110), width=2)
+        d.text((80, 236), f"図{i + 1}", font=nb(28), fill=FAINT, anchor="lm")
+        ACTS[i](d, t, D, tg)
+        p = 1.0 if first else ease(t / 0.4)
+        d.text((RX0, 290), f"{i + 1}", font=ap(190), fill=YEL + (int(255 * p),), anchor="lm")
+        lines = s.get("tl2", [s["title"]]); f = fit(max(lines, key=len), nk, 62, RX1 - RX0 - 150)
+        for j, l in enumerate(lines):
+            d.text((RX0 + 140 + int(40 * (1 - p)), 290 + (j - (len(lines) - 1) / 2) * 76), l, font=f, fill=WHITE + (int(255 * p),), anchor="lm")
+        d.line((RX0, 392, RX1, 392), fill=WHITE + (int(200 * p),), width=3)
+        a, b = s["span"]; rh = 80 if n >= 5 else 98; y0 = 420
+        for k, c in enumerate(s["rows"]):
+            tk = (b * D * k / max(1, n - 1)) if first else a * D + (b - a) * D * k / max(1, n - 1)
+            q = 1.0 if (first and k == 0) else (ease(min(1, (t - tk) / 0.4)) if t >= tk else 0)
+            if q <= 0: continue
+            key = k == s["key"]; y = y0 + k * rh + int(46 * (1 - q)); al = int(255 * q)
+            fz = fit(c, nk if key else nb, 46, RX1 - RX0 - 110); tw = tl(c, fz)
             if key:
-                hp = ease((el - 0.6) / 0.6)
-                if hp > 0: d.rounded_rectangle((x - 14, y - 40, x - 14 + (wtxt + 28) * hp, y + 40), 12, fill=ORANGE)
-            row = Image.new("RGBA", (int(wtxt) + 20, 90), (0, 0, 0, 0)); ImageDraw.Draw(row).text((0, 45), ln, font=f, fill=INK + (255,), anchor="lm")
-            cw = max(1, int((wtxt + 20) * q)); rc = row.crop((0, 0, cw, 90)); im.paste(rc, (x, y - 47), rc)
-            d = ImageDraw.Draw(im)
-        pw = ease((t - ((0.3 if i else 0.0) + span * 0.86)) / 0.6)
-        if pw > 0:
-            fw, wl = wrap(s["why"], dm, 38, SX1 - SX0 - 250, lines=2)
-            d.text((SX0 + 50, SY1 - 84), "WHY", font=ab(40), fill=tuple(int(SHEET[k] + (RED[k] - SHEET[k]) * pw) for k in range(3)), anchor="lm")
-            for qn, l in enumerate(wl):
-                d.text((SX0 + 190, SY1 - 84 + qn * 46 - (23 if len(wl) > 1 else 0)), l, font=fw, fill=tuple(int(SHEET[k] + (INK[k] - SHEET[k]) * pw) for k in range(3)), anchor="lm")
-        stamp(im, 9 if i else 9)
+                sw = ease(min(1, (t - tk - 0.25) / 0.45)); g = 0.5 + 0.5 * math.sin(tg * 4.4)
+                if sw > 0:
+                    d.rounded_rectangle((RX0 + 70, y + 6, RX0 + 70 + (tw + 44) * sw, y + rh - 14), 8, fill=YEL + (255,))
+                    d.rounded_rectangle((RX0 + 62, y - 2, RX0 + 78 + (tw + 44) * sw, y + rh - 6), 12, outline=YEL + (int(50 + 150 * g),), width=3)
+                d.text((RX0 + 92, y + rh / 2 - 6), c, font=fz, fill=(INK if sw > 0.6 else WHITE) + (al,), anchor="lm")
+            else:
+                d.text((RX0 + 92, y + rh / 2 - 6), c, font=fz, fill=WHITE + (al,), anchor="lm")
+            d.rounded_rectangle((RX0, y + 14, RX0 + 52, y + rh - 22), 6, outline=(YEL if key else WHITE) + (al,), width=3)
+            d.text((RX0 + 26, y + rh / 2 - 6), str(k + 1), font=ap(34), fill=(YEL if key else WHITE) + (al,), anchor="mm")
+        q = ease((t - D * min(0.9, b + 0.08)) / 0.5)
+        if q > 0:
+            y = 868
+            d.rounded_rectangle((RX0, y - 38, RX0 + 150, y + 38), 8, fill=MINT + (int(255 * q),))
+            d.text((RX0 + 75, y - 3), "メモ", font=nk(38), fill=INK + (int(255 * q),), anchor="mm")
+            d.text((RX0 + 172 + int(24 * (1 - q)), y - 2), s["why"], font=fit(s["why"], nb, 38, RX1 - RX0 - 180), fill=WHITE + (int(255 * q),), anchor="lm")
         return im
     return draw
 
-def outro(t, dur, tg):
-    im = backdrop(tg); tabs(im, 4, True); sheet(im); gauge(im, 4, t, True); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((SX0 + 40, SY0 + 70, SX0 + 250, SY0 + 150), 10, fill=INK); d.text((SX0 + 145, SY0 + 108), "RECAP", font=ab(46), fill=SHEET, anchor="mm")
-    d.text((SX0 + 280, SY0 + 110), "WHICH FIX HELPED?", font=ab(78), fill=INK, anchor="lm")
-    d.line([(SX0 + 40, SY0 + 186), (SX1 - 40, SY0 + 186)], fill=INK, width=4)
-    for k, s in enumerate(STEPS):
-        p = ease((t - 0.2 - k * 0.3) / 0.4)
-        if p <= 0: continue
-        y = SY0 + 262 + k * 104
-        d.rounded_rectangle((SX0 + 50, y - 32, SX0 + 114, y + 32), 8, outline=INK, width=5)
-        check(d, SX0 + 84, y, 38, ease((t - 0.45 - k * 0.3) / 0.35), GREEN, 9)
-        d.text((SX0 + 150, y), f"{k + 1}  {s['title'].title()}", font=ty(56), fill=tuple(int(SHEET[q] + (INK[q] - SHEET[q]) * p) for q in range(3)), anchor="lm")
-    p = ease((t - 1.6) / 0.6)
-    if p > 0: d.text((SX0 + 50, SY1 - 70), "Comment the number  ·  full guide on the blog", font=dm(40), fill=tuple(int(SHEET[k] + (RED[k] - SHEET[k]) * p) for k in range(3)), anchor="lm")
-    stamp(im, t - 0.8 if t > 0.8 else 9, t > 0.8)
+def outro(t, D, tg):
+    im, d = backdrop(tg); titleblock(d, tg); notches(d, 4, t, tg, True)
+    d.text((W / 2, 330), "何番で直りましたか？", font=nk(110), fill=WHITE, anchor="mm")
+    d.text((W / 2, 450), "4つとも、任天堂サポートが案内している確認です", font=nb(44), fill=FAINT, anchor="mm")
+    hot = int(t / 0.7) % 4
+    for k in range(4):
+        q = back(min(1, max(0, (t - 0.2 - k * 0.15) / 0.4)))
+        if q <= 0: continue
+        cx = W / 2 - 480 + k * 320; cy = 660 + int(60 * (1 - q))
+        card_shape(d, cx, cy, 0.9, 0.05 * math.sin(tg * 2 + k), YEL if k == hot else WHITE, True, str(k + 1), 7 if k == hot else 5)
+    d.text((W / 2, 880), "コメントで教えてください", font=nb(50), fill=MINT, anchor="mm")
     return im
 
-def bed_epiano(tt):
-    chords = ((174.61, 220.0, 261.63, 329.63), (146.83, 174.61, 220.0, 293.66), (196.0, 246.94, 293.66, 349.23), (130.81, 164.81, 196.0, 246.94))
-    bar = 3.6; idx = (tt // bar).astype(int) % 4; ph = tt % bar
-    out = np.zeros_like(tt)
-    for j in range(4):
-        f = np.array([c[j] for c in chords])[idx]
-        hit = (ph - j * 0.09) % bar
-        out += (np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(2 * np.pi * f * 2 * tt) * np.exp(-hit * 4)) * np.exp(-hit * 0.9) * 0.3
-    sh = tt % 0.45; r = np.random.default_rng(7).normal(0, 1, len(tt))
-    shaker = r * np.exp(-sh * 40) * 0.12
-    return out + shaker
+def bed_plucks(tt):
+    roots = np.array((220.0, 164.81, 185.0, 146.83))   # A, E, F#m, D
+    thirds = np.array((277.18, 207.65, 220.0, 185.0)); fifths = np.array((329.63, 246.94, 277.18, 220.0))
+    bar = 3.2; idx = (tt // bar).astype(int) % 4; st = 0.4; k = (tt // st).astype(int) % 8; on = tt % st
+    pat = np.stack([roots * 2, fifths * 2, thirds * 2, fifths * 2, roots * 4, fifths * 2, thirds * 2, fifths])[k, idx]
+    pl = (np.sin(2 * np.pi * pat * tt) + 0.2 * np.sin(2 * np.pi * pat * 2 * tt)) * np.exp(-on * 6.5) * np.minimum(1, on / 0.008)
+    pad = np.sin(2 * np.pi * thirds[idx] * tt) * 0.5 + np.sin(2 * np.pi * fifths[idx] * 1.003 * tt) * 0.5
+    sub = np.sin(2 * np.pi * roots[idx] / 2 * tt) * (0.6 + 0.4 * np.sin(np.pi * (tt % bar) / bar))
+    return pl * 0.6 + pad * 0.2 + sub * 0.35
 
 def thumb(path):
-    im = backdrop(2.0).resize((1280, 720)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((60, 150, 1220, 470), 24, outline=RED, width=14)
-    d.text((640, 310), ERR, font=fit(ERR, ab, 240, 1100), fill=RED, anchor="mm")
-    d.rounded_rectangle((60, 40, 520, 116), 10, fill=INK); d.text((290, 78), "ACE COMBAT 8 · PC", font=ty(40), fill=SHEET, anchor="mm")
-    d.rounded_rectangle((60, 520, 620, 680), 16, fill=ORANGE); d.text((340, 600), "4 FIXES", font=ab(110), fill=INK, anchor="mm")
-    im.convert("RGB").save(path, quality=92)
+    im, d = backdrop(4.0); card_shape(d, 1500, 600, 2.2, 0.12)
+    d.text((80, 330), "ゲームカードが", font=nk(170), fill=WHITE, anchor="lm"); d.text((80, 540), "読み込めません", font=nk(170), fill=WHITE, anchor="lm")
+    d.text((80, 800), "直し方4つ", font=nk(190), fill=YEL, anchor="lm")
+    d.rounded_rectangle((80, 80, 420, 180), 16, fill=WHITE); d.text((250, 126), "Switch 2", font=nk(64), fill=INK, anchor="mm")
+    im.resize((1280, 720), Image.LANCZOS).convert("RGB").save(path, quality=92)
 
 if __name__ == "__main__":
     thumb(f"{O}/{NAME}_pil_thumb.jpg")
-    segs = [seg(say(s["say"], VOICE, SPEED, "EN"), 0.05 if i == 0 else 0.25, 0.3) for i, s in enumerate(STEPS)]
-    segs.append(seg(say(OUTRO, VOICE, SPEED, "EN"), 0.25, 0.9))
-    out, tot, marks = render(O, NAME, W, H, segs, [step_drawer(i) for i in range(4)] + [outro], bed_epiano, -29)
-    print(out, round(tot, 1), [f"{int(x // 60)}:{int(x % 60):02d}" for x in marks])
+    if len(sys.argv) > 1 and sys.argv[1] == "frames":
+        STATE["total"] = 55
+        for nm_, fn, t, D in (("a", step_drawer(0), 0.0, 14), ("a2", step_drawer(0), 6.0, 14), ("b", step_drawer(0), 12.5, 14), ("c", step_drawer(1), 10.0, 13), ("d", step_drawer(2), 9.0, 12), ("e", step_drawer(3), 11.0, 13), ("f", outro, 3.0, 6)):
+            fn(t, D, t + 11).save(f"{O}/test_{nm_}.jpg", quality=85)
+        sys.exit()
+    segs = [seg(say(s["say"], VOICE, SPEED, "JA"), 0.05 if i == 0 else 0.2, 0.25) for i, s in enumerate(STEPS)]
+    segs.append(seg(say(OUTRO, VOICE, SPEED, "JA"), 0.2, 1.1))
+    print("segments", [round(len(a) / SR, 1) for a in segs], round(sum(len(a) for a in segs) / SR, 1))
+    if len(sys.argv) > 1 and sys.argv[1] == "voice": sys.exit()
+    out, tot, marks = render(O, NAME, W, H, segs, [step_drawer(i) for i in range(4)] + [outro], bed_plucks, -30)
+    print(out, round(tot, 1), [f"{int(x // 60)}:{int(x % 60):02d}" for x in marks], [round(x, 2) for x in marks])
